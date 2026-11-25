@@ -766,6 +766,9 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
   --lg-thumb-inset: -6.45px;
   --lg-tab-width: calc((var(--tb-w) - 2 * var(--lg-tab-inset)) / 4);
   --lg-tab-height: calc(var(--tb-h) - 2 * var(--lg-tab-inset)); }
+/* Darker than Glisse's grey glass: the theme's background at 80%, so it reads as
+   black (navy-black on Midnight) with what's behind still faintly showing. */
+#tabbar .lg-tab-bar-glass { background-color: color-mix(in srgb, var(--bg) 80%, transparent); }
 /* A tap anywhere on the bar lands on a tab, up to its rim, as on iOS. */
 #tabbar .lg-tab::before { content: ''; position: absolute; top: calc(-1 * var(--lg-tab-inset)); bottom: calc(-1 * var(--lg-tab-inset)); left: 0; right: 0; }
 #tabbar .lg-tab:first-child::before { left: calc(-1 * var(--lg-tab-inset)); }
