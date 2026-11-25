@@ -49,8 +49,6 @@ FACE_PULL = ex("Face Pull", "I", {"Shoulders": 1, "Back": .5}, "Pull to your for
 INC_CURL = ex("Incline Dumbbell Curl", "I", {"Biceps": 1}, "Arms hang behind the body for a big stretch. No swinging.")
 EZ_CURL = ex("EZ-Bar Curl", "I", {"Biceps": 1}, "Elbows still, no hip swing, 2-3 s on the way down.")
 SKULL = ex("EZ-Bar Skull Crusher", "I", {"Triceps": 1}, "Lower the bar behind your head, elbows pointing at the ceiling.")
-OH_CABLE_EXT = ex("Overhead Cable Triceps Extension", "I", {"Triceps": 1},
-                  "Deep stretch behind the head. This trains the long head, the biggest part of the arm.")
 DIPS_W = ex("Weighted Dips", "C", {"Chest": 1, "Triceps": .5, "Shoulders": .5},
             "Lean forward slightly to work the chest. Only go as deep as your shoulders are comfortable.")
 BACK_EXT = ex("45° Back Extension", "C", {"Glutes": 1, "Hamstrings": .5},
@@ -70,7 +68,7 @@ Q1 = {
         ("3", ex("Incline Dumbbell Press (30°)", "C", {"Chest": 1, "Shoulders": .5, "Triceps": .5},
                  "Upper-chest builder. Elbows at about 45°, deep stretch at the bottom.", spec=True)),
         ("4a", CABLE_LAT), ("4b", ROPE_PD),
-        ("5a", PEC_DECK), ("5b", OH_CABLE_EXT),
+        ("5", PEC_DECK),
         ("6a", ex("Hanging Knee Raise", "X", {"Abs": 1},
                   "No swinging. Curl the pelvis up at the top (posterior tilt).",
                   abs_rx=["3×10", "3×12", "3×15"])),

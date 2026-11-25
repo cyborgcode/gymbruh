@@ -42,8 +42,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 3 | Incline Dumbbell Press (30°) | 3×10-12 | RIR 2 | 90 s | Upper-chest builder. Elbows at about 45°, deep stretch at the bottom. |
 | 4a | Cable Lateral Raise | 3×12-15 | RIR 2 | 60 s after the superset | Lead with the elbow, stop at shoulder height, no swinging. |
 | 4b | Rope Triceps Pushdown | 3×12-15 | RIR 2 | 60 s after the superset | Elbows pinned to your sides, spread the rope at the bottom. |
-| 5a | Pec Deck Fly | 3×12-15 | RIR 2 | 60 s after the superset | Slight bend in the elbows, deep stretch, squeeze 1 s with the hands together. |
-| 5b | Overhead Cable Triceps Extension | 3×12-15 | RIR 2 | 60 s after the superset | Deep stretch behind the head. This trains the long head, the biggest part of the arm. |
+| 5 | Pec Deck Fly | 3×12-15 | RIR 2 | 60 s | Slight bend in the elbows, deep stretch, squeeze 1 s with the hands together. |
 | 6a | Abs: Hanging Knee Raise | 3×12 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | No swinging. Curl the pelvis up at the top (posterior tilt). |
 | 6b | Abs: Cable Crunch | 3×15 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Round the spine and bring the ribs to the pelvis. Hips stay still. |
 

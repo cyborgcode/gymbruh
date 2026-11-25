@@ -302,7 +302,7 @@ Example: 75 kg, 180 cm, age 20, male. $BMR = 750 + 1125 - 100 + 5 = 1780$ kcal a
 - **Missed 1 session:** do it on your next training day and keep the Push → Pull → Legs order.
 - **Missed a full week:** repeat the last week you completed.
 - **Sick for 2+ weeks:** take the next flex week early, then restart from the last week you completed with loads 10% lighter.
-- **Short on time:** drop the last isolation superset (5a/5b/5c, or 4a/4b/4c on Legs day). Never drop the main lifts or the abs: those are the core of what you asked for.
+- **Short on time:** drop the last isolation exercise or superset before the abs (5, or 5a/5b/5c; 4a/4b/4c on Legs day). Never drop the main lifts or the abs: those are the core of what you asked for.
 
 ## Substitutions (still no squats or deadlifts)
 
