@@ -1,4 +1,4 @@
-// Settings sheet: colour theme, plan position, offline status, backup, reset.
+// Settings sheet: colour theme and animated background, plan position, offline status, backup, reset.
 import { state, save, plan, replaceState, BACKUP_KEY } from './store.js';
 import { sheet, toast, dkey, ICON } from './util.js';
 import { ACCENTS, BACKGROUNDS, applyTheme } from './theme.js';
@@ -59,6 +59,11 @@ function body() {
       <div class="bgs">${Object.entries(BACKGROUNDS).map(([k, b]) => `
         <button class="bgopt ${t.bg === k ? 'on' : ''}" data-bg="${k}" aria-pressed="${t.bg === k}"><i style="background:${b.card}"></i>${b.label}</button>`).join('')}
       </div>
+      <div class="toggle-row">
+        <label for="bgfxToggle">Animated background</label>
+        <input type="checkbox" id="bgfxToggle" data-lg-switch ${t.blobs ? 'checked' : ''}>
+      </div>
+      <small>Moving color blobs behind the app, in your theme's colors.</small>
     </div>
 
     <p class="muted small center">GymBruh · 12-month strength &amp; aesthetics plan</p>`;
@@ -123,6 +128,13 @@ function wire(sh) {
       sh.close();
       rerender();
     }
+  };
+
+  // Not refreshed: the switch finishes its own movement.
+  sh.el.querySelector('#bgfxToggle').onchange = (ev) => {
+    state.theme = { ...state.theme, blobs: ev.target.checked };
+    save();
+    applyTheme(state.theme);
   };
 
   sh.el.querySelector('#importFile').onchange = async (ev) => {

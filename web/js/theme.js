@@ -28,7 +28,8 @@ export const BACKGROUNDS = {
   },
 };
 
-export const DEFAULT_THEME = { accent: 'blue', bg: 'dark' };
+// blobs: the animated background (off until turned on in Settings).
+export const DEFAULT_THEME = { accent: 'blue', bg: 'dark', blobs: false };
 
 const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const rgbToHex = (rgb) => `#${rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
@@ -77,6 +78,7 @@ export function applyTheme(theme = DEFAULT_THEME) {
     lv4: accent,
   };
   blobColours(accent).forEach((c, i) => { vars[`blob${i + 1}`] = c; });
+  document.documentElement.classList.toggle('bgfx-on', !!theme.blobs);
   const root = document.documentElement.style;
   Object.entries(vars).forEach(([k, v]) => root.setProperty(`--${k}`, v));
   const meta = document.querySelector('meta[name="theme-color"]');

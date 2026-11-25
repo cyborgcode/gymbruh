@@ -11,7 +11,7 @@ const blank = () => ({
   timer: null,   // running rest timer
   hideInstall: false,
   sample: false, // true while sample data is loaded
-  theme: { accent: 'blue', bg: 'dark' },
+  theme: { accent: 'blue', bg: 'dark', blobs: false },
 });
 
 export const state = (() => {
