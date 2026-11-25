@@ -38,6 +38,28 @@ const luminance = (h) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
+// The animated background's four blobs: a set palette (purple, teal, pink, blue),
+// turned round the colour wheel by however far the accent is from the default
+// blue, so blue shows it exactly as designed and every accent gets the same mix.
+const BLOBS = ['#7f77dd', '#1d9e75', '#d4537e', '#378add'];
+function hsl(hex) {
+  const [r, g, b] = hexToRgb(hex).map((v) => v / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s, l];
+}
+function fromHsl(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return rgbToHex([r + m, g + m, b + m].map((v) => v * 255));
+}
+function blobColours(accent) {
+  const turn = hsl(accent)[0] - hsl(ACCENTS.blue[1])[0];
+  return BLOBS.map((c) => { const [h, s, l] = hsl(c); return fromHsl((h + turn + 360) % 360, s, l); });
+}
+
 export function applyTheme(theme = DEFAULT_THEME) {
   const accent = (ACCENTS[theme.accent] || ACCENTS.blue)[1];
   const bg = BACKGROUNDS[theme.bg] || BACKGROUNDS.dark;
@@ -54,6 +76,7 @@ export function applyTheme(theme = DEFAULT_THEME) {
     lv3: mix(bg.bg, accent, 0.7),
     lv4: accent,
   };
+  blobColours(accent).forEach((c, i) => { vars[`blob${i + 1}`] = c; });
   const root = document.documentElement.style;
   Object.entries(vars).forEach(([k, v]) => root.setProperty(`--${k}`, v));
   const meta = document.querySelector('meta[name="theme-color"]');

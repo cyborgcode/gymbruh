@@ -27,6 +27,8 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   /* Space above every screen: keeps titles clear of iOS 26's blur under the status bar. */
   --top-pad: 28px;
+  /* the animated background's blobs (theme.js turns them to the accent) */
+  --blob1: #7f77dd; --blob2: #1d9e75; --blob3: #d4537e; --blob4: #378add;
   color-scheme: dark;
 }
 
@@ -403,6 +405,48 @@ svg text { font-family: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- animated background: a dim backdrop with blurred colour blobs moving
+   fast behind everything. The colours come from the theme (theme.js sets --blob1-4
+   from the accent; the base and the dimming are the theme's background).
+   Each blob is a radial gradient shaped exactly like a circle blurred by --blur
+   (the edge of a Gaussian-blurred disc, worked out for a phone in portrait), so the
+   animation only moves and scales it: no blur is redrawn each frame, which keeps it
+   smooth on phones and keeps the glass in front (the dock) light. */
+#bgfx {
+  --speed: 1.3; --blur: 92px; --dim: 0.56;
+  position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0;
+  z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg);
+}
+#bgfx .bgfx-dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) calc(var(--dim) * 100%), transparent); }
+#bgfx .b {
+  position: absolute; border-radius: 50%; opacity: 0.65; mix-blend-mode: screen; will-change: transform;
+  --r: calc(var(--d) / 2); width: calc(var(--d) + 6 * var(--blur)); aspect-ratio: 1; /* room for the blurred edge */
+  animation: ease-in-out infinite alternate;
+}
+#bgfx .b1 { --c: var(--blob1); --d: 60vmax; top: calc(-15% - 3 * var(--blur)); left: calc(-13% - 3 * var(--blur));
+  animation-name: bgfx1; animation-duration: calc(2.2s / var(--speed)); }
+#bgfx .b2 { --c: var(--blob2); --d: 55vmax; bottom: calc(-18% - 3 * var(--blur)); right: calc(-10% - 3 * var(--blur));
+  animation-name: bgfx2; animation-duration: calc(2.7s / var(--speed)); }
+#bgfx .b3 { --c: var(--blob3); --d: 47vmax; top: calc(35% - 3 * var(--blur)); left: calc(35% - 3 * var(--blur));
+  animation-name: bgfx3; animation-duration: calc(3.1s / var(--speed)); }
+#bgfx .b4 { --c: var(--blob4); --d: 45vmax; top: calc(-9% - 3 * var(--blur)); right: calc(-5% - 3 * var(--blur));
+  animation-name: bgfx4; animation-duration: calc(3.6s / var(--speed)); }
+#bgfx .b1 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 98.3%, transparent) 0, color-mix(in srgb, var(--c) 97.8%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 95.3%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 89.2%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 78.1%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 61.9%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 42.9%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 25.3%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 12.4%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 5.0%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.6%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
+#bgfx .b2 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 96.7%, transparent) 0, color-mix(in srgb, var(--c) 96.6%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 94.5%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 88.4%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 77.3%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 61.0%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 42.2%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 24.9%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 12.2%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 4.9%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.6%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
+#bgfx .b3 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 91.7%, transparent) 0, color-mix(in srgb, var(--c) 91.7%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 91.2%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 86.0%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 75.2%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 59.2%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 40.8%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 23.9%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 11.7%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 4.7%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.5%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
+#bgfx .b4 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 89.8%, transparent) 0, color-mix(in srgb, var(--c) 89.8%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 89.6%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 85.0%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 74.5%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 58.6%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 40.4%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 23.7%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 11.6%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 4.6%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.5%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
+@keyframes bgfx1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(58vw, 18vh) scale(1.3); } 100% { transform: translate(21vw, 59vh) scale(0.9); } }
+@keyframes bgfx2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-60vw, -12vh) scale(1.2); } 100% { transform: translate(-24vw, -62vh) scale(1.1); } }
+@keyframes bgfx3 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-42vw, -35vh) scale(0.7); } 100% { transform: translate(29vw, 29vh) scale(1.3); } }
+@keyframes bgfx4 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-58vw, 35vh) scale(1.35); } 100% { transform: translate(-16vw, 70vh) scale(0.85); } }
+/* Reduce motion: the blobs drift slowly instead (the rule above stops every other animation). */
+@media (prefers-reduced-motion: reduce) {
+  #bgfx .b1 { animation: bgfx1 22s ease-in-out infinite alternate !important; }
+  #bgfx .b2 { animation: bgfx2 27s ease-in-out infinite alternate !important; }
+  #bgfx .b3 { animation: bgfx3 31s ease-in-out infinite alternate !important; }
+  #bgfx .b4 { animation: bgfx4 36s ease-in-out infinite alternate !important; }
 }
 
 /* ---------- settings: themes */
