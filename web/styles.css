@@ -766,9 +766,19 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
   --lg-thumb-inset: -6.45px;
   --lg-tab-width: calc((var(--tb-w) - 2 * var(--lg-tab-inset)) / 4);
   --lg-tab-height: calc(var(--tb-h) - 2 * var(--lg-tab-inset)); }
-/* Darker than Glisse's grey glass: the theme's background at 80%, so it reads as
-   black (navy-black on Midnight) with what's behind still faintly showing. */
-#tabbar .lg-tab-bar-glass { background-color: color-mix(in srgb, var(--bg) 80%, transparent); }
+/* The dock's colours, as Outlook's iOS 26 tab bar (measured from a screenshot of it):
+   a neutral grey glass, about rgb(38 38 38) and nearly solid, a shade lighter at the
+   top, with a bright rim (its edge about 115/255; Glisse's dark rim is about 78); the
+   selected tab a darker capsule, about rgb(19 19 19), under its label rather than
+   Glisse's light one over it. The capsule is the tint that carries the selected
+   label's colour, so it turns into the clear lens while the selection moves, as iOS's. */
+#tabbar { --lg-selection: transparent; }
+#tabbar .lg-tab-bar-glass {
+  --lg-rim-shine: 0.35;
+  background-color: rgb(38 38 38 / 0.92);
+  background-image: var(--lg-rim, none), linear-gradient(rgb(255 255 255 / 0.025), transparent 45%);
+}
+#tabbar .lg-tab-tint { background: linear-gradient(rgb(0 0 0 / 0.52), rgb(0 0 0 / 0.44)); }
 /* A tap anywhere on the bar lands on a tab, up to its rim, as on iOS. */
 #tabbar .lg-tab::before { content: ''; position: absolute; top: calc(-1 * var(--lg-tab-inset)); bottom: calc(-1 * var(--lg-tab-inset)); left: 0; right: 0; }
 #tabbar .lg-tab:first-child::before { left: calc(-1 * var(--lg-tab-inset)); }
