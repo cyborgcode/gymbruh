@@ -778,7 +778,10 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
   background-color: rgb(38 38 38 / 0.92);
   background-image: var(--lg-rim, none), linear-gradient(rgb(255 255 255 / 0.025), transparent 45%);
 }
-#tabbar .lg-tab-tint { background: linear-gradient(rgb(0 0 0 / 0.52), rgb(0 0 0 / 0.44)); }
+/* Solid, so the labels beneath it don't show through: while the selection glides
+   between tabs both drawings of a label are on screen, and the coloured copy, on
+   its own layer, lands a little off the label beneath. */
+#tabbar .lg-tab-tint { background: linear-gradient(rgb(18 18 18), rgb(22 22 22)); }
 /* A tap anywhere on the bar lands on a tab, up to its rim, as on iOS. */
 #tabbar .lg-tab::before { content: ''; position: absolute; top: calc(-1 * var(--lg-tab-inset)); bottom: calc(-1 * var(--lg-tab-inset)); left: 0; right: 0; }
 #tabbar .lg-tab:first-child::before { left: calc(-1 * var(--lg-tab-inset)); }
