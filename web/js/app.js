@@ -66,22 +66,14 @@ document.addEventListener('click', (ev) => {
 // spot (instead of the top, where you'd have to find your exercise again).
 const inToday = (hash) => !hash || hash === '#' || hash.startsWith('#/today');
 let workoutScroll = null; // { id: workout start, y }
-// The new page is drawn just after the next frame. By then the tab bar's selection
-// has started gliding to its tab, on the browser's animation thread (see glisse.js),
-// so drawing the page can't stop it halfway; the page itself comes a frame later.
-let routing = 0;
+// The page is drawn at once; the tab bar's selection sets off for its tab just after
+// (see glisse.js), so drawing the page can't stop it halfway.
 window.addEventListener('hashchange', (ev) => {
   if (state.active && inToday(new URL(ev.oldURL).hash)) workoutScroll = { id: state.active.start, y: scroller().scrollTop };
   document.querySelectorAll('.sheet-wrap').forEach((el) => el.remove());
-  const turn = ++routing;
-  const draw = () => {
-    if (turn !== routing) return; // a later change of page draws instead
-    route();
-    const back = state.active && inToday(location.hash) && workoutScroll && workoutScroll.id === state.active.start;
-    scroller().scrollTop = back ? workoutScroll.y : 0;
-  };
-  if (document.hidden) draw(); // no frames are drawn in the background
-  else requestAnimationFrame(() => setTimeout(draw));
+  route();
+  const back = state.active && inToday(location.hash) && workoutScroll && workoutScroll.id === state.active.start;
+  scroller().scrollTop = back ? workoutScroll.y : 0;
 });
 window.addEventListener('rerender', route);
 // iOS only shows :active press styles when the page listens for touches.

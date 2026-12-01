@@ -2,7 +2,7 @@
 
 iOS 26's Liquid Glass for any web app: plain HTML, CSS and JavaScript, no framework and no build step.
 
-The glass is [Glisse](https://github.com/0kzh/glisse)'s own code (MIT). Glisse ships it as React components; this kit carries the same code in a form any page can use. Every component here was compared with the real Glisse component on the same background and matches it pixel for pixel, at rest and while pressed, dragged and released. The one difference is on purpose: a quick tap on the tab bar glides the selection without lifting it, as an iPhone's does (see Tab bar below).
+The glass is [Glisse](https://github.com/0kzh/glisse)'s own code (MIT). Glisse ships it as React components; this kit carries the same code in a form any page can use. Every component here was compared with the real Glisse component on the same background and matches it pixel for pixel, at rest and while pressed, dragged and released. The one difference is on purpose: a quick tap on the tab bar plays the whole lift, hop and landing on its own, as an iPhone's does, instead of lifting only as long as the finger is down (see Tab bar below).
 
 **See it:** open [`demo.html`](demo.html) (every component, with the markup under each one). **Start from it:** [`starter.html`](starter.html) is a small app shell (docked tab bar, pages, a sheet) to copy for a new project. Both need a web server, because browsers don't load JavaScript modules from `file://`:
 
@@ -87,7 +87,7 @@ Held, a button grows under the finger, leans after it and springs back. Two extr
 - Links make it navigation; use `<button data-value="…">` children for tabs that don't navigate. Leave the icons out for a text-only bar.
 - `data-lg-tabs="route"` keeps the selection on the link that matches the address (`/plan` also matches `/plan/week-3`; `#/plan` links work the same way). Without it, mark the selected tab with `data-selected`.
 - `lg-dock` pins the bar to the bottom of the screen, centred, clear of the iPhone's home indicator. Leave room under your content: `padding-bottom: var(--lg-dock-space)`.
-- A tap works as an iPhone's tab bar does: the selection glides to the tab without lifting. The glass lifts into a lens once a press is held (150 ms) or slides along the bar. The glide runs on the browser's animation thread, so a page drawn when the tab opens doesn't stall it. If your app draws its pages on the address change, draw them a frame later (`requestAnimationFrame(() => setTimeout(draw))`) so the glide has started first.
+- A tap works as an iPhone's tab bar does: the selection lifts into the glass lens, carries over to the tab and sets down, all on its own, however short the tap. A press held 150 ms, or a slide along the bar, lifts the lens under the finger instead, to follow it. When the tab is a link to another address on the page (`#/plan`), the hop sets off once the page's `hashchange` listeners have run, so draw the new page there (at once, not later) and drawing it can't stall the hop.
 
 ```js
 const tabs = tabBar(document.querySelector('nav'), {

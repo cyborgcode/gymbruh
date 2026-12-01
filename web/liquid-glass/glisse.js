@@ -13,11 +13,11 @@
  * handlers, and the effects of Menu, Slider and Switch are functions
  * (attachMenu, attachSlider, attachSwitch) of the refs they read. For speed,
  * attach() paints the bar once per frame and steps its label lens's bend in
- * twentieths. And a tab bar's tap is an iPhone's: the lens lifts only once a
- * press is held or moves, and a tap glides the selection to its tab with Web
- * Animations (Glisse's settle spring, sampled), off the main thread. Nothing
- * else. (Don't shrink a lens filter's region to the lens: Safari then draws the
- * start of the label row inside the lens.)
+ * twentieths. And a tab bar's tap is an iPhone's: a quick tap lifts the
+ * selection into the lens, carries it to the tab and sets it down, on its own,
+ * after the page the tap opens has drawn; the lens follows the finger only once
+ * a press is held or moves. Nothing else. (Don't shrink a lens filter's region
+ * to the lens: Safari then draws the start of the label row inside the lens.)
  *
  * MIT License
  *
@@ -1710,6 +1710,11 @@ const REST = [
 	47.8
 ];
 const UNDER = .5;
+const HOP = [
+	500,
+	42
+];
+const HOP_LAND = .3;
 const DRAG = [
 	2500,
 	94,
@@ -1755,8 +1760,13 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 	const refraction = createLens(lens, lensed, options, labels);
 	const backdrop = bendsBackdrop && refractsBackdrop() ? createBackdropLens(lens, options) : null;
 	let lensing = false;
-	let gliding = null;
-	const mark = () => bar.toggleAttribute("data-away", !!gliding || active < 0 || Math.abs(state.x - active * slot) > .5);
+	let hop = null;
+	let hopTo = null;
+	let hopFrame = 0;
+	let hopTimer = 0;
+	let hopWait = null;
+	let opening = false;
+	const mark = () => bar.toggleAttribute("data-away", active < 0 || Math.abs(state.x - active * slot) > .5);
 	const measure = () => {
 		const style = getComputedStyle(bar);
 		padding = parseFloat(style.paddingLeft) || 0;
@@ -1768,6 +1778,7 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		growY = parseFloat(style.getPropertyValue("--lg-lens-grow-y")) || 0;
 	};
 	const paint = () => {
+		if (hop && Math.abs(hop.to - state.x) <= Math.abs(hop.to - hop.from) * HOP_LAND) land();
 		const { x, lift } = state;
 		const sx = 1 + growX / width * lift;
 		const sy = 1 + growY / height * lift;
@@ -1816,59 +1827,65 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		x.set(target, instant);
 		lift.set(lifted ? 1 : 0, instant);
 	};
-	const visualX = () => gliding ? new DOMMatrixReadOnly(getComputedStyle(lens).transform).m41 : state.x;
-	const stopGlide = () => {
-		if (!gliding) return;
-		const at = visualX();
-		const { animations } = gliding;
-		gliding = null;
-		animations.forEach((animation) => animation.cancel());
-		x.set(at, true);
-		mark();
+	const cancelHop = () => {
+		cancelAnimationFrame(hopFrame);
+		clearTimeout(hopTimer);
+		if (hopWait) window.removeEventListener("hashchange", hopWait);
+		hopFrame = hopTimer = 0;
+		hopWait = null;
+		hopTo = null;
+		hop = null;
 	};
-	const glide = (to) => {
-		if (gliding && gliding.to === to) return;
-		const from = visualX();
-		stopGlide();
-		x.set(to, true);
-		lift.set(0, true);
-		if (Math.abs(to - from) < .5 || document.hidden || prefersReducedMotion()) {
-			mark();
+	const land = () => {
+		hop = null;
+		delete bar.dataset.lifted;
+		lift.tune(REST[2], REST[3]);
+		lift.set(0);
+	};
+	const startHop = (to) => {
+		cancelHop();
+		if (gesture) return;
+		if (Math.abs(to - state.x) < .5 && state.lift < .01) return;
+		if (document.hidden || prefersReducedMotion()) {
+			move(to, false, true);
 			return;
 		}
-		const spring = {
-			value: 0,
-			target: 1,
-			velocity: 0,
-			stiffness: REST[0],
-			damping: REST[1]
+		hop = {
+			from: state.x,
+			to
 		};
-		const path = [0];
-		while (path.length < 120 && (Math.abs(1 - spring.value) > 1e-3 || Math.abs(spring.velocity) > .01)) {
-			advance(spring, 1 / 120);
-			path.push(spring.value);
+		bar.dataset.lifted = "";
+		bar.dataset.refracting = "";
+		delete lens.dataset.pressed;
+		glass.style.setProperty("--lg-x", `${clamp((padding + to + slot / 2) / bar.clientWidth * 100, 0, 100)}%`);
+		lens.style.setProperty("--lg-x", "50%");
+		x.tune(HOP[0], HOP[1]);
+		lift.tune(REST[2], REST[3]);
+		x.set(to);
+		lift.set(1);
+	};
+	const scheduleHop = (to) => {
+		if (hop) {
+			if (hop.to !== to) {
+				hop.from = state.x;
+				hop.to = to;
+				x.set(to);
+			}
+			return;
 		}
-		path[path.length - 1] = 1;
-		const frames = (draw) => path.map((p) => ({ transform: draw(from + (to - from) * p) }));
-		const timing = {
-			duration: (path.length - 1) / 120 * 1e3,
-			easing: "linear"
+		if (hopTo === to) return;
+		cancelHop();
+		hopTo = to;
+		if (!opening) {
+			hopFrame = requestAnimationFrame(() => startHop(to));
+			return;
+		}
+		hopWait = () => {
+			hopWait = null;
+			startHop(to);
 		};
-		const animations = [
-			lens.animate(frames((at) => `translateX(${at}px) scale(1, 1)`), timing),
-			tint.animate(frames((at) => `translateX(${at}px) scale(1, 1)`), timing),
-			row.animate(frames((at) => `scale(1, 1) translate(${-at}px, 0px)`), timing)
-		];
-		gliding = {
-			to,
-			animations
-		};
-		mark();
-		animations[0].finished.then(() => {
-			if (gliding?.animations !== animations) return;
-			gliding = null;
-			mark();
-		}, () => {});
+		window.addEventListener("hashchange", hopWait, { once: true });
+		hopTimer = setTimeout(() => startHop(to), 150);
 	};
 	const settle = (instant = false) => {
 		mark();
@@ -1876,9 +1893,9 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		const show = active >= 0;
 		if (show) delete bar.dataset.hidden;
 		else bar.dataset.hidden = "";
-		if (show && !thumb && !instant && shown && state.lift < .01) glide(active * slot);
+		if (show && !thumb && !instant && shown && (hop || state.lift < .01)) scheduleHop(active * slot);
 		else if (show) {
-			stopGlide();
+			cancelHop();
 			move(active * slot, false, instant || !shown);
 		}
 		shown = show;
@@ -1925,7 +1942,7 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		if (!gesture || gesture.lifted) return;
 		clearTimeout(gesture.timer);
 		gesture.lifted = true;
-		stopGlide();
+		cancelHop();
 		bar.dataset.lifted = "";
 		bar.dataset.refracting = "";
 		delete bar.dataset.hidden;
@@ -1978,7 +1995,9 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		const index = tabs.indexOf(tab);
 		if (tab instanceof HTMLAnchorElement) {
 			active = index;
+			opening = !!tab.hash && tab.hash !== location.hash && tab.pathname === location.pathname;
 			settle();
+			opening = false;
 		}
 		select(index);
 	};
@@ -2026,7 +2045,7 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		},
 		destroy() {
 			cancelAnimationFrame(settleFrame);
-			stopGlide();
+			cancelHop();
 			if (gesture) clearTimeout(gesture.timer);
 			x.stop();
 			lift.stop();
