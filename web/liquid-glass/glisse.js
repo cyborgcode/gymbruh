@@ -1711,10 +1711,14 @@ const REST = [
 ];
 const UNDER = .5;
 const HOP = [
-	500,
-	42
+	400,
+	38
 ];
-const HOP_LAND = .3;
+const HOP_RISE = [
+	900,
+	55
+];
+const HOP_LAND = .15;
 const DRAG = [
 	2500,
 	94,
@@ -1778,7 +1782,7 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		growY = parseFloat(style.getPropertyValue("--lg-lens-grow-y")) || 0;
 	};
 	const paint = () => {
-		if (hop && Math.abs(hop.to - state.x) <= Math.abs(hop.to - hop.from) * HOP_LAND) land();
+		if (hop && state.lift >= .99 && Math.abs(hop.to - state.x) <= Math.abs(hop.to - hop.from) * HOP_LAND) land();
 		const { x, lift } = state;
 		const sx = 1 + growX / width * lift;
 		const sy = 1 + growY / height * lift;
@@ -1839,6 +1843,7 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 	const land = () => {
 		hop = null;
 		delete bar.dataset.lifted;
+		delete lens.dataset.pressed;
 		lift.tune(REST[2], REST[3]);
 		lift.set(0);
 	};
@@ -1856,11 +1861,11 @@ function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options,
 		};
 		bar.dataset.lifted = "";
 		bar.dataset.refracting = "";
-		delete lens.dataset.pressed;
+		lens.dataset.pressed = "";
 		glass.style.setProperty("--lg-x", `${clamp((padding + to + slot / 2) / bar.clientWidth * 100, 0, 100)}%`);
 		lens.style.setProperty("--lg-x", "50%");
 		x.tune(HOP[0], HOP[1]);
-		lift.tune(REST[2], REST[3]);
+		lift.tune(HOP_RISE[0], HOP_RISE[1]);
 		x.set(to);
 		lift.set(1);
 	};

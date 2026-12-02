@@ -116,10 +116,10 @@ segments = swap(segments, """		refraction.update(amount);""", """		refraction.up
 # leaves, so a quick tap lifts it only part way, like a short drag. A tab bar (a
 # bar with no thumb; segmented controls are left as they are) now does that only
 # once a press is held 150 ms (Glisse's own hold, see held()) or moves. A tap plays
-# the whole move on its own: the selection lifts into the lens, carries over to the
-# tab (HOP, a spring a little softer than REST, so the lens is seen on its way) and
-# sets down on REST's lift spring once it's within HOP_LAND of the trip from the
-# tab. A tab that's a link to another address on the page (#/plan) opens a page,
+# the whole move on its own: the selection lifts all the way into the lens, as far
+# and as bright as under a held press (HOP_RISE), carries over to the tab (HOP, a
+# spring softer than REST, so the lens is seen on its way) and sets down on REST's
+# lift spring once it's fully lifted and within HOP_LAND of the trip from the tab. A tab that's a link to another address on the page (#/plan) opens a page,
 # drawn on hashchange: the hop sets off from a listener added at the tap, so after
 # the page's own listeners have drawn it, and that drawing can't stop it halfway.
 # Otherwise (a button, the keyboard, a page that selects a tab) it sets off on the
@@ -133,7 +133,7 @@ segments = swap(segments, """	let lensing = false;""", """	let lensing = false;
 	let opening = false;""")
 segments = swap(segments, """	const paint = () => {
 		const { x, lift } = state;""", """	const paint = () => {
-		if (hop && Math.abs(hop.to - state.x) <= Math.abs(hop.to - hop.from) * HOP_LAND) land();
+		if (hop && state.lift >= .99 && Math.abs(hop.to - state.x) <= Math.abs(hop.to - hop.from) * HOP_LAND) land();
 		const { x, lift } = state;""")
 segments = swap(segments, """	const settle = (instant = false) => {
 		mark();
@@ -155,6 +155,7 @@ segments = swap(segments, """	const settle = (instant = false) => {
 	const land = () => {
 		hop = null;
 		delete bar.dataset.lifted;
+		delete lens.dataset.pressed;
 		lift.tune(REST[2], REST[3]);
 		lift.set(0);
 	};
@@ -172,11 +173,11 @@ segments = swap(segments, """	const settle = (instant = false) => {
 		};
 		bar.dataset.lifted = "";
 		bar.dataset.refracting = "";
-		delete lens.dataset.pressed;
+		lens.dataset.pressed = "";
 		glass.style.setProperty("--lg-x", `${clamp((padding + to + slot / 2) / bar.clientWidth * 100, 0, 100)}%`);
 		lens.style.setProperty("--lg-x", "50%");
 		x.tune(HOP[0], HOP[1]);
-		lift.tune(REST[2], REST[3]);
+		lift.tune(HOP_RISE[0], HOP_RISE[1]);
 		x.set(to);
 		lift.set(1);
 	};
@@ -287,10 +288,14 @@ segments = swap(segments, """		if (tab instanceof HTMLAnchorElement) {
 		}""")
 segments = swap(segments, """const UNDER = .5;""", """const UNDER = .5;
 const HOP = [
-	500,
-	42
+	400,
+	38
 ];
-const HOP_LAND = .3;""")
+const HOP_RISE = [
+	900,
+	55
+];
+const HOP_LAND = .15;""")
 
 parts = [
     cut(23, 106, '// src/internal/spring.ts', '}'),
