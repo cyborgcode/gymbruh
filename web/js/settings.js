@@ -1,4 +1,4 @@
-// Settings sheet: plan position, offline status, backup, reset.
+// Settings sheet: plan position, offline status, backup, reset, light mode.
 import { state, save, plan, replaceState, BACKUP_KEY } from './store.js';
 import { sheet, toast, dkey, ICON } from './util.js';
 
@@ -46,6 +46,14 @@ function body() {
     </div>
 
     <button class="btn danger" data-act="reset">Reset all data</button>
+
+    <div class="field theme-field">
+      <div class="toggle-row">
+        <label for="lightToggle">Light mode</label>
+        <input type="checkbox" id="lightToggle" data-lg-switch ${state.light ? 'checked' : ''}>
+      </div>
+      <small>Teal on white instead of black.</small>
+    </div>
 
     <p class="muted small center">GymBruh · 12-month strength &amp; aesthetics plan</p>`;
 }
@@ -97,6 +105,12 @@ function wire(sh) {
     }
   };
 
+  sh.el.querySelector('#lightToggle').onchange = (ev) => {
+    state.light = ev.target.checked;
+    save();
+    applyAppearance();
+  };
+
   sh.el.querySelector('#importFile').onchange = async (ev) => {
     const file = ev.target.files[0];
     if (!file) return;
@@ -113,6 +127,18 @@ function wire(sh) {
       toast('That file is not a GymBruh backup');
     }
   };
+}
+
+// Light or dark: Glisse's glass and the app's colours follow data-theme on <html>.
+// The page's head does the same before anything is drawn (index.html), so the app
+// opens in the right one; iOS reads the status bar's style when the app opens.
+export function applyAppearance() {
+  const light = !!state.light;
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  const meta = (name, value) => document.querySelector(`meta[name="${name}"]`)?.setAttribute('content', value);
+  meta('theme-color', light ? '#f2f2f7' : '#000000');
+  meta('color-scheme', light ? 'light' : 'dark');
+  meta('apple-mobile-web-app-status-bar-style', light ? 'default' : 'black');
 }
 
 export function removeSample(sh) {

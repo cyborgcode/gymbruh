@@ -4,8 +4,10 @@ import { renderToday, renderPlan, renderSession, updateElapsed } from './workout
 import { renderHistory, renderStats } from './stats.js';
 import { tick } from './timer.js';
 import { ICON, dkey, toast, scroller } from './util.js';
-import { removeSample } from './settings.js';
+import { removeSample, applyAppearance } from './settings.js';
 import { initGlass, tabBar } from './glass.js';
+
+applyAppearance();
 
 const view = document.getElementById('view');
 const tabbar = document.getElementById('tabbar');

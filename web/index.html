@@ -11,6 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="GymBruh">
   <meta name="format-detection" content="telephone=no">
+  <!-- Light mode, set before anything is drawn (see applyAppearance in js/settings.js). -->
+  <script>try { if ((JSON.parse(localStorage.getItem('gymbruh:v1')) || {}).light) { document.documentElement.dataset.theme = 'light'; for (const [n, v] of [['theme-color', '#f2f2f7'], ['color-scheme', 'light'], ['apple-mobile-web-app-status-bar-style', 'default']]) document.querySelector('meta[name="' + n + '"]').content = v; } } catch (e) {}</script>
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">

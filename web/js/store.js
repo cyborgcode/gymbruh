@@ -11,6 +11,7 @@ const blank = () => ({
   timer: null,   // running rest timer
   hideInstall: false,
   sample: false, // true while sample data is loaded
+  light: false,  // light mode (Settings)
 });
 
 export const state = (() => {
@@ -29,10 +30,11 @@ export function save() {
   }
 }
 
-// Replace all data.
+// Replace all data; light mode is a preference and is kept.
 export function replaceState(next) {
+  const { light } = state;
   Object.keys(state).forEach((k) => delete state[k]);
-  Object.assign(state, blank(), next);
+  Object.assign(state, blank(), next, { light });
   delete state.theme; // backups from when the app had colour themes
   save();
 }

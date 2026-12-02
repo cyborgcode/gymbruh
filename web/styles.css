@@ -1,5 +1,5 @@
 :root {
-  /* The app's one theme: Teal on Black. */
+  /* Teal on black; light mode is below. */
   --bg: #000000;
   --card: #111113;
   --card2: #1c1c1f;
@@ -26,9 +26,34 @@
   --tab: 58px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
+  /* Colours with a light-mode value (html[data-theme="light"] below). */
+  --text-2: #d4d4d8; --placeholder: #5f5f67; --faint: #66666e; --grab: #3a3a40;
+  --prev: #6b6b73; --plan-edge: #55555c; --purple-text: #d68cff; --down: #ff7b72;
+  --scrim: rgb(0 0 0 / 0.42); --scrim-strong: rgb(0 0 0 / 0.5);
+  --dock: rgb(38 38 38 / 0.92); --dock-sheen: rgb(255 255 255 / 0.025); --dock-pill: rgb(18 18 18), rgb(22 22 22);
+  --inner: rgb(255 255 255 / 0.06); --card-rim: rgb(255 255 255 / 0.12); --card-rim-2: rgb(255 255 255 / 0.065);
   /* Space above every screen: keeps titles clear of iOS 26's blur under the status bar. */
   --top-pad: 28px;
   color-scheme: dark;
+}
+
+/* ---------- light mode (Settings → Light mode): teal on white, iOS's light grey
+   behind the cards. Glisse's glass follows data-theme on <html> by itself. */
+html[data-theme="light"] {
+  --bg: #f2f2f7; --card: #ffffff; --card2: #e9e9ee; --line: #dcdce1;
+  --text: #1c1c1e; --muted: #6e6e74;
+  --accent: #30b0c7; --accent-2: #12869b; --accent-ink: #101012;
+  --accent-soft: rgba(48, 176, 199, 0.14); --accent-fill: rgba(48, 176, 199, 0.26);
+  --sheet: #ffffff; --bar: rgba(250, 250, 252, 0.9); --blur: rgba(242, 242, 247, 0.86);
+  --purple: #af52de; --warn: #d97706; --danger: #ff3b30;
+  --lv0: #e3e3e8; --lv1: #c2e2eb; --lv2: #9bd4e1; --lv3: #6ac4d5; --lv4: #30b0c7;
+  --text-2: #3a3a3f; --placeholder: #a1a1a8; --faint: #a1a1aa; --grab: #c7c7cc;
+  --prev: #9a9aa2; --plan-edge: #b4b4bc; --purple-text: #9b3fd6; --down: #d70015;
+  --scrim: rgb(0 0 0 / 0.2); --scrim-strong: rgb(0 0 0 / 0.25);
+  --dock: rgb(250 250 252 / 0.92); --dock-sheen: rgb(255 255 255 / 0.6); --dock-pill: rgb(232 232 236), rgb(226 226 231);
+  --inner: rgb(0 0 0 / 0.045); --card-rim: rgb(0 0 0 / 0.08); --card-rim-2: rgb(0 0 0 / 0.02);
+  --glass-tint: rgb(255 255 255 / 0.92);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -102,9 +127,9 @@ small { display: block; color: var(--muted); font-size: 13px; }
 .pill .ic { width: 16px; height: 16px; }
 .pill.ok { background: var(--accent-soft); color: var(--accent); }
 .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--card2); color: var(--muted); vertical-align: middle; }
-.badge.deload, .badge.flex { background: rgba(191, 90, 242, 0.16); color: #d68cff; }
+.badge.deload, .badge.flex { background: rgba(191, 90, 242, 0.16); color: var(--purple-text); }
 .badge.test, .badge.final { background: rgba(255, 159, 10, 0.15); color: var(--warn); }
-.note { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: #d4d4d8; margin: 0 0 12px; }
+.note { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--text-2); margin: 0 0 12px; }
 details.note summary { font-weight: 600; color: var(--text); list-style: none; cursor: pointer; }
 details.note summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 details.note summary::after { content: ''; width: 7px; height: 7px; flex: none; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
@@ -160,7 +185,7 @@ details.note[open] summary { margin-bottom: 6px; }
 .tag { flex: none; min-width: 32px; height: 28px; padding: 0 6px; border-radius: 9px; background: var(--card2); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); }
 .tag.m { background: var(--accent-soft); color: var(--accent); }
 .tag.x { background: rgba(255, 159, 10, 0.14); color: var(--warn); }
-.tag.c { background: rgba(191, 90, 242, 0.16); color: #d68cff; }
+.tag.c { background: rgba(191, 90, 242, 0.16); color: var(--purple-text); }
 
 /* ---------- live workout (compact rows that open for weight logging) */
 .tip { font-size: 13px; color: var(--muted); margin: 4px 2px 10px; }
@@ -193,8 +218,8 @@ details.note[open] summary { margin-bottom: 6px; }
   color: var(--text); font: 600 17px/1 inherit; font-family: inherit; text-align: left; padding: 0 34px 0 12px;
   -webkit-appearance: none; appearance: none; outline: none;
 }
-.in::placeholder { color: #5f5f67; font-weight: 500; }
-.cue { background: var(--card2); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 10px 0 0; color: #d4d4d8; }
+.in::placeholder { color: var(--placeholder); font-weight: 500; }
+.cue { background: var(--card2); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 10px 0 0; color: var(--text-2); }
 .ex-hint { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
 .btn.done-btn { margin-top: 10px; width: 100%; min-height: 44px; }
 .ssgroup { margin: 4px 0 10px; }
@@ -212,7 +237,7 @@ details.note[open] summary { margin-bottom: 6px; }
 #timer {
   position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0; z-index: 40; display: grid; place-items: center; padding: 24px;
   grid-template-columns: minmax(0, 340px); justify-content: center;
-  background: rgb(0 0 0 / 0.5);
+  background: var(--scrim-strong);
   animation: fade-in 0.2s ease-out;
 }
 #timer[hidden] { display: none; }
@@ -253,7 +278,7 @@ details.note[open] summary { margin-bottom: 6px; }
 .wk-days { display: flex; gap: 8px; }
 .dchip { width: 44px; height: 44px; border-radius: 13px; background: var(--card2); font-weight: 700; display: grid; place-items: center; }
 .dchip.done { background: var(--accent); color: var(--accent-ink); }
-.dchip.skipped { color: #66666e; text-decoration: line-through; }
+.dchip.skipped { color: var(--faint); text-decoration: line-through; }
 .dchip.next { box-shadow: 0 0 0 2px var(--accent) inset; color: var(--accent); }
 .dchip.mini { width: 14px; height: 14px; border-radius: 4px; }
 
@@ -270,7 +295,7 @@ details.note[open] summary { margin-bottom: 6px; }
 .sheet-body h3 { padding-right: 44px; }
 .sheet-wrap.open .sheet-bg { opacity: 1; }
 .sheet-wrap.open .sheet { transform: none; }
-.grab { width: 40px; height: 5px; border-radius: 9px; background: #3a3a40; margin: 0 auto 14px; }
+.grab { width: 40px; height: 5px; border-radius: 9px; background: var(--grab); margin: 0 auto 14px; }
 .field { margin: 0 0 18px; }
 .field > span { display: block; font-weight: 600; margin-bottom: 8px; }
 .field .row { display: flex; gap: 8px; }
@@ -322,11 +347,11 @@ svg text { font-family: inherit; }
 .legend span { margin: 0 3px; }
 .dot { border-radius: 50% !important; margin-left: 8px; }
 .dot.cur { background: var(--accent); }
-.dot.prev { background: #6b6b73; }
+.dot.prev { background: var(--prev); }
 .dot.fresh { background: var(--accent); }
 .dot.recovering { background: var(--warn); }
 .dot.fatigued { background: var(--danger); }
-.dot.planbox { background: transparent; box-shadow: 0 0 0 1.5px #55555c inset; }
+.dot.planbox { background: transparent; box-shadow: 0 0 0 1.5px var(--plan-edge) inset; }
 
 .bars { width: 100%; height: auto; display: block; }
 .bars .grid { stroke: var(--line); stroke-dasharray: 3 4; }
@@ -341,7 +366,7 @@ svg text { font-family: inherit; }
 .r-ring { fill: none; stroke: var(--line); }
 .r-axis { stroke: var(--line); }
 .r-cur { fill: var(--accent-fill); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
-.r-prev { fill: rgba(150, 150, 160, 0.14); stroke: #6b6b73; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.r-prev { fill: color-mix(in srgb, var(--prev) 20%, transparent); stroke: var(--prev); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .r-label { fill: var(--muted); font-size: 12px; }
 .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
 .cmp { border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
@@ -349,7 +374,7 @@ svg text { font-family: inherit; }
 .cmp b { font-size: 22px; font-variant-numeric: tabular-nums; }
 .delta { font-size: 13px; color: var(--muted); }
 .delta.up { color: var(--accent); }
-.delta.down { color: #ff7b72; }
+.delta.down { color: var(--down); }
 
 .mlist { display: flex; flex-direction: column; gap: 10px; }
 .mrow { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
@@ -363,7 +388,7 @@ svg text { font-family: inherit; }
 .mbar i.fresh { background: var(--accent); }
 .mbar i.recovering { background: var(--warn); }
 .mbar i.fatigued { background: var(--danger); }
-.vbar i.plan { background: transparent; box-shadow: 0 0 0 1.5px #55555c inset; }
+.vbar i.plan { background: transparent; box-shadow: 0 0 0 1.5px var(--plan-edge) inset; }
 .vbar i.done { background: var(--accent); }
 
 .slist { display: flex; flex-direction: column; }
@@ -407,6 +432,10 @@ svg text { font-family: inherit; }
 }
 
 /* ---------- settings */
+.theme-field { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toggle-row label { font-weight: 600; }
+.toggle-row .lg-switch { --lg-on: var(--accent); }
 .sample-on { display: flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent-2); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 
 /* ---------- UX polish */
@@ -490,14 +519,14 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .heat .h-sel { stroke: var(--text); stroke-width: 1.5; }
 
 /* ---------- UX round: intro, terms, finish-screen progress */
-.intro ol { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; color: #d4d4d8; }
+.intro ol { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; color: var(--text-2); }
 .intro ol .ic { width: 15px; height: 15px; vertical-align: -2px; color: var(--accent-2); }
 .intro .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .tip .link.sm, .card-title .link.sm { padding: 0; font-size: 13px; }
 .card-title.row-between { display: flex; }
 .terms { margin: 0; display: grid; gap: 12px; }
 .terms dt { font-weight: 700; color: var(--accent-2); }
-.terms dd { margin: 2px 0 0; color: #d4d4d8; font-size: 15px; }
+.terms dd { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
 .changes { text-align: left; background: var(--card); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }
 .changes .card-title { margin-bottom: 8px; }
 .chg { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
@@ -505,7 +534,7 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .chg span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chg b { font-variant-numeric: tabular-nums; }
 .chg .up { color: var(--accent-2); font-weight: 700; }
-.chg .down { color: #ff7b72; font-weight: 700; }
+.chg .down { color: var(--down); font-weight: 700; }
 .chg .pr { color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 2px 8px; font-size: 12px; font-weight: 800; }
 
 /* ---------- offline status */
@@ -585,7 +614,7 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .ss-title .xnext, .ss-title .xdone { margin-left: 6px; vertical-align: 1px; }
 /* Done: dimmed, same size (nothing jumps), still tappable. */
 .xrow.done > .xhead .xname, .xrow.done > .xhead .xchips, .xrow.done > .xhead .xeyebrow > :not(.xdone) { opacity: 0.45; }
-.xrow.done > .xhead .xeyebrow { color: rgba(154, 154, 163, 0.6); }
+.xrow.done > .xhead .xeyebrow { color: color-mix(in srgb, var(--muted) 60%, transparent); }
 .xrow.done:not(.open) .tround-ic, .ssgroup.done .ss-head .tround-ic { color: var(--muted); }
 
 /* Inside an opened card: fix the count, then close. */
@@ -603,7 +632,7 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .ssgroup { position: relative; box-shadow: none; }
 .ssgroup::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--warn); }
 .ssgroup.done .ss-head small { opacity: 0.45; }
-.ssgroup.done .ss-title { color: rgba(255, 159, 10, 0.55); }
+.ssgroup.done .ss-title { color: color-mix(in srgb, var(--warn) 55%, transparent); }
 
 /* ---------- muscle map (Stats -> Balance): front and back body */
 .bmap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -709,17 +738,18 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
    top, with a bright rim (its edge about 115/255; Glisse's dark rim is about 78); the
    selected tab a darker capsule, about rgb(19 19 19), under its label rather than
    Glisse's light one over it. The capsule is the tint that carries the selected
-   label's colour, so it turns into the clear lens while the selection moves, as iOS's. */
+   label's colour, so it turns into the clear lens while the selection moves, as iOS's.
+   In light mode: white glass with a light grey capsule (--dock, --dock-pill). */
 #tabbar { --lg-selection: transparent; }
 #tabbar .lg-tab-bar-glass {
   --lg-rim-shine: 0.35;
-  background-color: rgb(38 38 38 / 0.92);
-  background-image: var(--lg-rim, none), linear-gradient(rgb(255 255 255 / 0.025), transparent 45%);
+  background-color: var(--dock);
+  background-image: var(--lg-rim, none), linear-gradient(var(--dock-sheen), transparent 45%);
 }
 /* Solid, so the white labels beneath it never show through: wherever the selection
    isn't settled on its tab, both drawings of a label are on screen, and the coloured
    copy, on its own layer, lands a little off the label beneath. */
-#tabbar .lg-tab-tint { background: linear-gradient(rgb(18 18 18), rgb(22 22 22)); }
+#tabbar .lg-tab-tint { background: linear-gradient(var(--dock-pill)); }
 /* A tap anywhere on the bar lands on a tab, up to its rim, as on iOS. */
 #tabbar .lg-tab::before { content: ''; position: absolute; top: calc(-1 * var(--lg-tab-inset)); bottom: calc(-1 * var(--lg-tab-inset)); left: 0; right: 0; }
 #tabbar .lg-tab:first-child::before { left: calc(-1 * var(--lg-tab-inset)); }
@@ -745,7 +775,7 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
   border-radius: 34px; padding-bottom: 22px; max-height: calc(100% - var(--safe-t) - 40px);
   transform: translateY(calc(100% + 40px));
 }
-.sheet-bg { background: rgb(0 0 0 / 0.42); }
+.sheet-bg { background: var(--scrim); }
 .t-card { border-radius: 34px; }
 
 /* ---------- cards and the other boxes on the page: Liquid Glass.
@@ -759,13 +789,13 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 :root { --glass-tint: color-mix(in srgb, var(--card2) 58%, transparent); }
 .card { border-radius: 22px; }
 .card, .xrow:not(.ssgroup .xrow), .ssgroup, .note:not(.card .note), .tip {
-  position: relative; background-color: var(--glass-tint); --card2: rgb(255 255 255 / 0.06);
+  position: relative; background-color: var(--glass-tint); --card2: var(--inner);
 }
 .card.install, .card.done-card { background-color: var(--accent-soft); }
 :is(.card, .xrow:not(.ssgroup .xrow), .ssgroup, .note:not(.card .note), .tip)::after {
   --c: 20px; /* about the box's corner radius */
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12), inset 0 0 0 1.22px rgb(255 255 255 / 0.065);
+  box-shadow: inset 0 0 0 0.5px var(--card-rim), inset 0 0 0 1.22px var(--card-rim-2);
   -webkit-mask: radial-gradient(circle at 100% 0, rgb(0 0 0 / 0.45) calc(var(--c) * 0.41), #000 var(--c)),
                 radial-gradient(circle at 0 100%, rgb(0 0 0 / 0.45) calc(var(--c) * 0.41), #000 var(--c));
   -webkit-mask-composite: source-in;
