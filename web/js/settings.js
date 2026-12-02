@@ -1,10 +1,8 @@
-// Settings sheet: colour theme and animated background, plan position, offline status, backup, reset.
+// Settings sheet: plan position, offline status, backup, reset.
 import { state, save, plan, replaceState, BACKUP_KEY } from './store.js';
 import { sheet, toast, dkey, ICON } from './util.js';
-import { ACCENTS, BACKGROUNDS, applyTheme } from './theme.js';
 
 const rerender = () => window.dispatchEvent(new Event('rerender'));
-const isLight = (hex) => ['#ffd60a', '#40c8e0', '#30d158', '#ff9f0a'].includes(hex);
 
 export function openSettings() {
   const sh = sheet(body());
@@ -12,7 +10,6 @@ export function openSettings() {
 }
 
 function body() {
-  const t = state.theme || {};
   const nextWeek = plan.sessions.find((s) => !state.status[s.id])?.week || 1;
   return `
     <h3>Settings</h3>
@@ -50,30 +47,7 @@ function body() {
 
     <button class="btn danger" data-act="reset">Reset all data</button>
 
-    <div class="field theme-field">
-      <span>Color theme</span>
-      <div class="swatches">${Object.entries(ACCENTS).map(([k, [label, hex]]) => `
-        <button class="swatch ${t.accent === k ? 'on' : ''} ${isLight(hex) ? 'light' : ''}" data-accent="${k}"
-          style="background:${hex}" aria-label="${label}" aria-pressed="${t.accent === k}">${ICON.check}</button>`).join('')}
-      </div>
-      <div class="bgs">${Object.entries(BACKGROUNDS).map(([k, b]) => `
-        <button class="bgopt ${t.bg === k ? 'on' : ''}" data-bg="${k}" aria-pressed="${t.bg === k}"><i style="background:${b.card}"></i>${b.label}</button>`).join('')}
-      </div>
-      <div class="toggle-row">
-        <label for="bgfxToggle">Animated background</label>
-        <input type="checkbox" id="bgfxToggle" data-lg-switch ${t.blobs ? 'checked' : ''}>
-      </div>
-      <small>Moving color blobs behind the app, in your theme's colors.</small>
-    </div>
-
     <p class="muted small center">GymBruh · 12-month strength &amp; aesthetics plan</p>`;
-}
-
-function refresh(sh) {
-  const top = sh.panel.scrollTop;
-  sh.el.innerHTML = body();
-  sh.panel.scrollTop = top;
-  wire(sh);
 }
 
 // Is a complete offline copy of this version stored on the phone?
@@ -97,15 +71,8 @@ async function showOfflineStatus(sh) {
 function wire(sh) {
   showOfflineStatus(sh);
   sh.el.onclick = async (ev) => {
-    const b = ev.target.closest('[data-act],[data-accent],[data-bg]');
+    const b = ev.target.closest('[data-act]');
     if (!b) return;
-    if (b.dataset.accent || b.dataset.bg) {
-      state.theme = { ...state.theme, ...(b.dataset.accent ? { accent: b.dataset.accent } : { bg: b.dataset.bg }) };
-      save();
-      applyTheme(state.theme);
-      refresh(sh);
-      return;
-    }
     const act = b.dataset.act;
     if (act === 'jump') {
       const wk = +sh.el.querySelector('#startWeek').value;
@@ -128,13 +95,6 @@ function wire(sh) {
       sh.close();
       rerender();
     }
-  };
-
-  // Not refreshed: the switch finishes its own movement.
-  sh.el.querySelector('#bgfxToggle').onchange = (ev) => {
-    state.theme = { ...state.theme, blobs: ev.target.checked };
-    save();
-    applyTheme(state.theme);
   };
 
   sh.el.querySelector('#importFile').onchange = async (ev) => {

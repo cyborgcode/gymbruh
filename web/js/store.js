@@ -11,13 +11,12 @@ const blank = () => ({
   timer: null,   // running rest timer
   hideInstall: false,
   sample: false, // true while sample data is loaded
-  theme: { accent: 'blue', bg: 'dark', blobs: false },
 });
 
 export const state = (() => {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.v === 1) return { ...blank(), ...s };
+    if (s && s.v === 1) { delete s.theme; return { ...blank(), ...s }; } // theme: from when the app had colour themes
   } catch (e) { /* corrupted: start fresh */ }
   return blank();
 })();
@@ -30,11 +29,11 @@ export function save() {
   }
 }
 
-// Replace all data; the colour theme is a preference and is kept.
+// Replace all data.
 export function replaceState(next) {
-  const theme = state.theme;
   Object.keys(state).forEach((k) => delete state[k]);
-  Object.assign(state, blank(), next, { theme });
+  Object.assign(state, blank(), next);
+  delete state.theme; // backups from when the app had colour themes
   save();
 }
 

@@ -1,34 +1,33 @@
 :root {
-  --bg: #0a0a0b;
-  --card: #161618;
-  --card2: #222225;
-  --line: #2b2b30;
+  /* The app's one theme: Teal on Black. */
+  --bg: #000000;
+  --card: #111113;
+  --card2: #1c1c1f;
+  --line: #26262a;
   --text: #f5f5f7;
   --muted: #9a9aa3;
-  --accent: #0091ff;
-  --accent-2: #4ea3ff;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(0, 145, 255, 0.15);
-  --accent-fill: rgba(0, 145, 255, 0.3);
-  --sheet: #1a1a1d;
-  --bar: rgba(18, 18, 20, 0.88);
-  --blur: rgba(10, 10, 11, 0.86);
+  --accent: #40c8e0;
+  --accent-2: #75d7e9;
+  --accent-ink: #101012;
+  --accent-soft: rgba(64, 200, 224, 0.15);
+  --accent-fill: rgba(64, 200, 224, 0.3);
+  --sheet: #141416;
+  --bar: rgba(8, 8, 9, 0.9);
+  --blur: rgba(0, 0, 0, 0.86);
   --purple: #bf5af2;
   --warn: #ff9f0a;
   --danger: #ff453a;
-  --lv0: #262629;
-  --lv1: #0d2c50;
-  --lv2: #11498a;
-  --lv3: #1567c6;
-  --lv4: #0091ff;
+  --lv0: #1f1f22;
+  --lv1: #103238;
+  --lv2: #1d5a65;
+  --lv3: #2d8c9d;
+  --lv4: #40c8e0;
   --r: 20px;
   --tab: 58px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   /* Space above every screen: keeps titles clear of iOS 26's blur under the status bar. */
   --top-pad: 28px;
-  /* the animated background's blobs (theme.js turns them to the accent) */
-  --blob1: #7f77dd; --blob2: #1d9e75; --blob3: #d4537e; --blob4: #378add;
   color-scheme: dark;
 }
 
@@ -407,67 +406,7 @@ svg text { font-family: inherit; }
   * { transition: none !important; animation: none !important; }
 }
 
-/* ---------- animated background: a dim backdrop with blurred colour blobs moving
-   fast behind everything. The colours come from the theme (theme.js sets --blob1-4
-   from the accent; the base and the dimming are the theme's background).
-   Each blob is a radial gradient shaped exactly like a circle blurred by --blur
-   (the edge of a Gaussian-blurred disc, worked out for a phone in portrait), so the
-   animation only moves and scales it: no blur is redrawn each frame, which keeps it
-   smooth on phones and keeps the glass in front (the dock) light.
-   It's off until turned on in Settings (theme.js puts .bgfx-on on <html>); off, it
-   isn't drawn at all. */
-#bgfx {
-  --speed: 1.3; --blur: 92px; --dim: 0.56;
-  position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0;
-  z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg);
-  display: none;
-}
-.bgfx-on #bgfx { display: block; animation: bgfx-in 0.6s ease-out; }
-@keyframes bgfx-in { from { opacity: 0; } }
-#bgfx .bgfx-dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) calc(var(--dim) * 100%), transparent); }
-#bgfx .b {
-  position: absolute; border-radius: 50%; opacity: 0.65; mix-blend-mode: screen; will-change: transform;
-  --r: calc(var(--d) / 2); width: calc(var(--d) + 6 * var(--blur)); aspect-ratio: 1; /* room for the blurred edge */
-  animation: ease-in-out infinite alternate;
-}
-#bgfx .b1 { --c: var(--blob1); --d: 60vmax; top: calc(-15% - 3 * var(--blur)); left: calc(-13% - 3 * var(--blur));
-  animation-name: bgfx1; animation-duration: calc(2.2s / var(--speed)); }
-#bgfx .b2 { --c: var(--blob2); --d: 55vmax; bottom: calc(-18% - 3 * var(--blur)); right: calc(-10% - 3 * var(--blur));
-  animation-name: bgfx2; animation-duration: calc(2.7s / var(--speed)); }
-#bgfx .b3 { --c: var(--blob3); --d: 47vmax; top: calc(35% - 3 * var(--blur)); left: calc(35% - 3 * var(--blur));
-  animation-name: bgfx3; animation-duration: calc(3.1s / var(--speed)); }
-#bgfx .b4 { --c: var(--blob4); --d: 45vmax; top: calc(-9% - 3 * var(--blur)); right: calc(-5% - 3 * var(--blur));
-  animation-name: bgfx4; animation-duration: calc(3.6s / var(--speed)); }
-#bgfx .b1 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 98.3%, transparent) 0, color-mix(in srgb, var(--c) 97.8%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 95.3%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 89.2%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 78.1%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 61.9%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 42.9%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 25.3%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 12.4%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 5.0%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.6%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
-#bgfx .b2 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 96.7%, transparent) 0, color-mix(in srgb, var(--c) 96.6%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 94.5%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 88.4%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 77.3%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 61.0%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 42.2%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 24.9%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 12.2%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 4.9%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.6%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
-#bgfx .b3 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 91.7%, transparent) 0, color-mix(in srgb, var(--c) 91.7%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 91.2%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 86.0%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 75.2%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 59.2%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 40.8%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 23.9%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 11.7%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 4.7%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.5%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
-#bgfx .b4 { background: radial-gradient(circle, color-mix(in srgb, var(--c) 89.8%, transparent) 0, color-mix(in srgb, var(--c) 89.8%, transparent) calc(var(--r) - 2.5 * var(--blur)), color-mix(in srgb, var(--c) 89.6%, transparent) calc(var(--r) - 2 * var(--blur)), color-mix(in srgb, var(--c) 85.0%, transparent) calc(var(--r) - 1.5 * var(--blur)), color-mix(in srgb, var(--c) 74.5%, transparent) calc(var(--r) - 1 * var(--blur)), color-mix(in srgb, var(--c) 58.6%, transparent) calc(var(--r) - 0.5 * var(--blur)), color-mix(in srgb, var(--c) 40.4%, transparent) calc(var(--r) + 0 * var(--blur)), color-mix(in srgb, var(--c) 23.7%, transparent) calc(var(--r) + 0.5 * var(--blur)), color-mix(in srgb, var(--c) 11.6%, transparent) calc(var(--r) + 1 * var(--blur)), color-mix(in srgb, var(--c) 4.6%, transparent) calc(var(--r) + 1.5 * var(--blur)), color-mix(in srgb, var(--c) 1.5%, transparent) calc(var(--r) + 2 * var(--blur)), color-mix(in srgb, var(--c) 0.4%, transparent) calc(var(--r) + 2.5 * var(--blur)), transparent calc(var(--r) + 3 * var(--blur))); }
-@keyframes bgfx1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(58vw, 18vh) scale(1.3); } 100% { transform: translate(21vw, 59vh) scale(0.9); } }
-@keyframes bgfx2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-60vw, -12vh) scale(1.2); } 100% { transform: translate(-24vw, -62vh) scale(1.1); } }
-@keyframes bgfx3 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-42vw, -35vh) scale(0.7); } 100% { transform: translate(29vw, 29vh) scale(1.3); } }
-@keyframes bgfx4 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-58vw, 35vh) scale(1.35); } 100% { transform: translate(-16vw, 70vh) scale(0.85); } }
-/* Reduce motion: the blobs drift slowly instead (the rule above stops every other animation). */
-@media (prefers-reduced-motion: reduce) {
-  #bgfx .b1 { animation: bgfx1 22s ease-in-out infinite alternate !important; }
-  #bgfx .b2 { animation: bgfx2 27s ease-in-out infinite alternate !important; }
-  #bgfx .b3 { animation: bgfx3 31s ease-in-out infinite alternate !important; }
-  #bgfx .b4 { animation: bgfx4 36s ease-in-out infinite alternate !important; }
-}
-
-/* ---------- settings: themes */
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 10px; }
-.swatch { width: 44px; height: 44px; border-radius: 50%; position: relative; justify-self: center; }
-.swatch.on { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--text); }
-.swatch .ic { position: absolute; inset: 0; margin: auto; width: 20px; height: 20px; color: #fff; opacity: 0; }
-.swatch.on .ic { opacity: 1; }
-.swatch.light .ic { color: #111; }
-.bgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-.bgopt { border-radius: 14px; padding: 12px 8px 10px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 600; text-align: center; }
-.bgopt i { display: block; height: 26px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(255, 255, 255, 0.12); }
-.bgopt.on { border-color: var(--accent); color: var(--accent-2); }
-.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
-.toggle-row label { font-weight: 600; }
-.toggle-row .lg-switch { --lg-on: var(--accent); }
+/* ---------- settings */
 .sample-on { display: flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent-2); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 
 /* ---------- UX polish */
@@ -575,7 +514,6 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .offline-status .ic { width: 18px; height: 18px; flex: none; }
 
 /* ---------- settings: color theme sits last */
-.theme-field { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 
 /* ---------- exercise cards v2: label, big name, chips, round timer */
 .xhead { align-items: center; gap: 14px; padding: 14px 0; }
@@ -811,27 +749,19 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .t-card { border-radius: 34px; }
 
 /* ---------- cards and the other boxes on the page: Liquid Glass.
-   Tinted with the theme's card colour, so on a plain background a box looks as it
-   always did, and over the animated background its colours show through, frosted
-   and saturated as Glisse's surfaces. The rim is Glisse's rim light (paintRim):
+   Tinted with the card colour, so on the black background a box looks as a card
+   always did, with Glisse's rim light (paintRim):
    a 1.22px line lit to --lg-rim-shine along the edges and round the top-left and
    bottom-right corners, dark round the other two, over the 0.5px edge line. It's
    drawn in CSS here because Glisse paints it pixel by pixel for each size (30-130 ms
    for a card) and boxes change size as they open. What's inside uses a clear tint
-   instead of the solid --card2, so it sits on the glass.
-   Over the animated background the glass saturates what's behind it, as Glisse's
-   surfaces do, without their blur: all that's behind a box is the background, already
-   a blur, so blurring it again changes nothing you can see (0.2/255 on average) but
-   would be redone every frame. Over a plain background there's nothing to filter. */
+   instead of the solid --card2, so it sits on the glass. */
 :root { --glass-tint: color-mix(in srgb, var(--card2) 58%, transparent); }
 .card { border-radius: 22px; }
 .card, .xrow:not(.ssgroup .xrow), .ssgroup, .note:not(.card .note), .tip {
   position: relative; background-color: var(--glass-tint); --card2: rgb(255 255 255 / 0.06);
 }
 .card.install, .card.done-card { background-color: var(--accent-soft); }
-.bgfx-on :is(.card, .xrow:not(.ssgroup .xrow), .ssgroup, .note:not(.card .note), .tip) {
-  -webkit-backdrop-filter: saturate(1.9); backdrop-filter: saturate(1.9);
-}
 :is(.card, .xrow:not(.ssgroup .xrow), .ssgroup, .note:not(.card .note), .tip)::after {
   --c: 20px; /* about the box's corner radius */
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -845,4 +775,3 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 }
 :is(.note, .tip)::after { --c: 14px; }
 .stat { border-radius: 18px; }
-.bgopt { border-radius: 20px; }
