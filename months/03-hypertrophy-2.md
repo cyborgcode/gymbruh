@@ -40,11 +40,11 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 1 | **Barbell Bench Press** (main) | Main-lift table | Main-lift table | 2 min | Shoulder blades squeezed and down, feet planted, bar to mid-chest, press up and slightly back. |
 | 2 | **Standing Overhead Press** (main) | Main-lift table | Main-lift table | 2 min | Squeeze glutes and abs, bar travels straight up, push your head through at lockout. |
 | 3 | Incline Dumbbell Press (30°) | 4×8-10 | RIR 1-2 | 90 s | Upper-chest builder. Elbows at about 45°, deep stretch at the bottom. |
-| 4a | Cable Lateral Raise | 3×10-15 | RIR 1 | 60 s after the superset | Lead with the elbow, stop at shoulder height, no swinging. |
-| 4b | Rope Triceps Pushdown | 3×10-15 | RIR 1 | 60 s after the superset | Elbows pinned to your sides, spread the rope at the bottom. |
-| 5 | Pec Deck Fly | 3×10-15 | RIR 1 | 60 s | Slight bend in the elbows, deep stretch, squeeze 1 s with the hands together. |
-| 6a | Abs: Hanging Knee Raise | 3×15 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | No swinging. Curl the pelvis up at the top (posterior tilt). |
-| 6b | Abs: Cable Crunch | 4×12 (heavier) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Round the spine and bring the ribs to the pelvis. Hips stay still. |
+| 4 | Cable Lateral Raise | 3×10-15 | RIR 1 | 60 s | Lead with the elbow, stop at shoulder height, no swinging. |
+| 5 | Rope Triceps Pushdown | 3×10-15 | RIR 1 | 60 s | Elbows pinned to your sides, spread the rope at the bottom. |
+| 6 | Pec Deck Fly | 3×10-15 | RIR 1 | 60 s | Slight bend in the elbows, deep stretch, squeeze 1 s with the hands together. |
+| 7a | Abs: Hanging Knee Raise | 3×15 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | No swinging. Curl the pelvis up at the top (posterior tilt). |
+| 7b | Abs: Cable Crunch | 4×12 (heavier) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Round the spine and bring the ribs to the pelvis. Hips stay still. |
 
 ## Day B: Pull (back, rear delts, biceps)
 
@@ -53,12 +53,12 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 1 | **Barbell Row** (main) | Main-lift table | Main-lift table | 2 min | Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs. |
 | 2 | **Pull-up (add weight once 3×10 is easy)** (main) | Main-lift table | Main-lift table | 2 min | Dead hang to chin over the bar. Can't hit the reps? Use the assisted machine or a band. |
 | 3 | Lat Pulldown (wide grip) | 4×8-10 | RIR 1-2 | 90 s | Chest up, drive the elbows down to your ribs, control the way up. |
-| 4a | Face Pull | 3×10-15 | RIR 1 | 60 s after the superset | Pull to your forehead, thumbs back, squeeze the rear delts. |
-| 4b | Incline Dumbbell Curl | 3×10-15 | RIR 1 | 60 s after the superset | Arms hang behind the body for a big stretch. No swinging. |
-| 5a | Dumbbell Lateral Raise | 3×10-15 | RIR 1 | 60 s after the superset | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
-| 5b | Hammer Curl | 3×10-15 | RIR 1 | 60 s after the superset | Neutral grip trains the brachialis for thicker arms. |
-| 6a | Abs: Kneeling Ab Wheel Rollout | 3×10-12 (full range) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Ribs down, glutes tight. Roll out only as far as your lower back stays flat. |
-| 6b | Abs: Plank Shoulder Tap | 3×15/side (slow) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | High plank, feet wide. Tap the opposite shoulder slowly without letting the hips rock or twist. |
+| 4 | Face Pull | 3×10-15 | RIR 1 | 60 s | Pull to your forehead, thumbs back, squeeze the rear delts. |
+| 5 | Incline Dumbbell Curl | 3×10-15 | RIR 1 | 60 s | Arms hang behind the body for a big stretch. No swinging. |
+| 6 | Dumbbell Lateral Raise | 3×10-15 | RIR 1 | 60 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
+| 7 | Hammer Curl | 3×10-15 | RIR 1 | 60 s | Neutral grip trains the brachialis for thicker arms. |
+| 8a | Abs: Kneeling Ab Wheel Rollout | 3×10-12 (full range) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Ribs down, glutes tight. Roll out only as far as your lower back stays flat. |
+| 8b | Abs: Plank Shoulder Tap | 3×15/side (slow) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | High plank, feet wide. Tap the opposite shoulder slowly without letting the hips rock or twist. |
 
 ## Day C: Legs (quads, glutes, hamstrings, calves)
 
@@ -66,15 +66,15 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 |---|---|---|---|---|---|
 | 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 2 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
 | 2 | Dumbbell Walking Lunge | 4×8-10 | RIR 1-2 | 90 s | Long stride, slight forward lean, back knee lightly touches the floor. |
-| 3a | Leg Extension | 3×10-15 | RIR 1 | 60 s after the superset | 1 s squeeze at the top, 3 s on the way down. |
-| 3b | Standing Calf Raise | 3×10-15 | RIR 1 | 60 s after the superset | 2 s pause in the full stretch at the bottom. |
-| 4a | 45° Back Extension | 4×8-10 | RIR 1-2 | 90 s after the superset | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
-| 4b | Seated Leg Curl | 3×10-15 | RIR 1 | 90 s after the superset | Lean your torso forward a little for a bigger stretch. |
-| 4c | Seated Calf Raise | 3×10-15 | RIR 1 | 90 s after the superset | 2 s pause at the bottom, 1 s squeeze at the top. |
-| 5a | Abs: Reverse Crunch | 3×15 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Curl the hips off the bench toward your chest, lower slowly. |
-| 5b | Abs: Side Plank | 3×40 s/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Straight line from ear to hip to ankle, hips high. |
+| 3 | Leg Extension | 3×10-15 | RIR 1 | 60 s | 1 s squeeze at the top, 3 s on the way down. |
+| 4 | Standing Calf Raise | 3×10-15 | RIR 1 | 60 s | 2 s pause in the full stretch at the bottom. |
+| 5 | 45° Back Extension | 4×8-10 | RIR 1-2 | 90 s | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 6 | Seated Leg Curl | 3×10-15 | RIR 1 | 60 s | Lean your torso forward a little for a bigger stretch. |
+| 7 | Seated Calf Raise | 3×10-15 | RIR 1 | 60 s | 2 s pause at the bottom, 1 s squeeze at the top. |
+| 8a | Abs: Reverse Crunch | 3×15 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Curl the hips off the bench toward your chest, lower slowly. |
+| 8b | Abs: Side Plank | 3×40 s/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Straight line from ear to hip to ankle, hips high. |
 
-> Exercises with the same number and a letter (4a/4b/4c, 5a/5b/5c) are a **superset**: do one set of each back to back, then rest.
+> The two ab exercises (the same number with a letter, e.g. 7a/7b) are a **superset**: do one set of each back to back, then rest. Everything else is straight sets.
 
 ### Week 4
 

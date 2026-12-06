@@ -61,10 +61,10 @@ Tue/Thu/Sat or Sun/Tue/Thu work just as well. Keep at least one rest day between
 |---|---|---|
 | 1. Warm-up | 10 min | Easy bike or rower, mobility, ramp-up sets ([details](#warm-up-10-min)) |
 | 2. Main lifts | 20-30 min | 2 heavy compound lifts (1 on Legs day) |
-| 3. Accessories | 20-30 min | Supersets, to save time |
+| 3. Accessories | 25-40 min | Straight sets, one exercise at a time |
 | 4. Abs | 8-10 min | 2 exercises, done as a superset |
 
-**Total: about 1 h to 1 h 30** (leg day in the strength months is the longest).
+**Total: about 1 h to 1 h 30** (Push and Pull days in the strength months are the longest).
 
 ---
 
@@ -119,7 +119,7 @@ The five main lifts stay the same all year so you can track your strength. Acces
 | **RIR** | Reps in reserve: how many more clean reps you could have done. RIR 2 means 2 left in the tank. |
 | **RPE** | Rate of perceived exertion, where RPE = 10 − RIR. |
 | **1RM / e1RM** | One-rep max / *estimated* one-rep max (from the formula below) |
-| **Superset** | Exercises with the same number (4a/4b) are done back to back, then you rest. |
+| **Superset** | Exercises with the same number and a letter (the two ab exercises, e.g. 7a/7b) are done back to back, then you rest. |
 | **Drop set** | Finish the set, drop the weight about 25%, and keep going to RIR 0-1. |
 | **Rest-pause** | Finish the set, rest 15 s, rep out again, and repeat once more. |
 | **Myo-reps** | One set to RIR 1, then 3-4 mini-sets of 3-5 reps with 15 s rest between them. |
@@ -302,7 +302,7 @@ Example: 75 kg, 180 cm, age 20, male. $BMR = 750 + 1125 - 100 + 5 = 1780$ kcal a
 - **Missed 1 session:** do it on your next training day and keep the Push → Pull → Legs order.
 - **Missed a full week:** repeat the last week you completed.
 - **Sick for 2+ weeks:** take the next flex week early, then restart from the last week you completed with loads 10% lighter.
-- **Short on time:** drop the last isolation exercise or superset before the abs (5, or 5a/5b/5c; 4a/4b/4c on Legs day). Never drop the main lifts or the abs: those are the core of what you asked for.
+- **Short on time:** drop the last isolation exercise before the abs. Never drop the main lifts or the abs: those are the core of what you asked for.
 
 ## Substitutions (still no squats or deadlifts)
 

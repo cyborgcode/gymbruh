@@ -40,13 +40,13 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 1 | **Barbell Bench Press** (main) | Main-lift table | Main-lift table | 2 min | Shoulder blades squeezed and down, feet planted, bar to mid-chest, press up and slightly back. |
 | 2 | **Standing Overhead Press** (main) | Main-lift table | Main-lift table | 2 min | Squeeze glutes and abs, bar travels straight up, push your head through at lockout. |
 | 3 | Incline Dumbbell Press (30°) | 4×10-12 | RIR 1-2 | 90 s | Upper-chest priority. Deep stretch, 3 s on the way down. |
-| 4a | Cable Y-Raise | 3×12-15 | RIR 1 | 60 s after the superset | Cable low, sweep the arm up in a Y in front of the body. Targets the side delts. |
-| 4b | Overhead Rope Triceps Extension | 3×12-15 | RIR 1 | 60 s after the superset | Face away from the stack, deep stretch. |
-| 5a | Low-to-High Cable Fly | 3×12-15 | RIR 1 | 60 s after the superset | Cables low, sweep the hands up to chin height. Targets the upper chest. |
-| 5b | Single-Arm Cable Pushdown | 3×12-15 | RIR 1 | 60 s after the superset | Reverse or neutral grip, full lockout. |
-| 5c | Lean-Away Cable Lateral Raise | 3×12-15 | RIR 1 | 60 s after the superset | Hold the post and lean away. Keeps tension on the delt at the bottom. |
-| 6a | Abs: Toes-to-Bar (or Hanging Leg Raise) | 3×6 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Controlled. Use the lats to stay still and curl the pelvis up. |
-| 6b | Abs: Weighted Decline Crunch | 3×10 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on your chest, crunch, don't sit all the way up. |
+| 4 | Cable Y-Raise | 3×12-15 | RIR 1 | 60 s | Cable low, sweep the arm up in a Y in front of the body. Targets the side delts. |
+| 5 | Overhead Rope Triceps Extension | 3×12-15 | RIR 1 | 60 s | Face away from the stack, deep stretch. |
+| 6 | Low-to-High Cable Fly | 3×12-15 | RIR 1 | 60 s | Cables low, sweep the hands up to chin height. Targets the upper chest. |
+| 7 | Single-Arm Cable Pushdown | 3×12-15 | RIR 1 | 60 s | Reverse or neutral grip, full lockout. |
+| 8 | Lean-Away Cable Lateral Raise | 3×12-15 | RIR 1 | 60 s | Hold the post and lean away. Keeps tension on the delt at the bottom. |
+| 9a | Abs: Toes-to-Bar (or Hanging Leg Raise) | 3×6 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Controlled. Use the lats to stay still and curl the pelvis up. |
+| 9b | Abs: Weighted Decline Crunch | 3×10 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on your chest, crunch, don't sit all the way up. |
 
 ## Day B: Pull (back, rear delts, biceps)
 
@@ -55,12 +55,12 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 1 | **Barbell Row** (main) | Main-lift table | Main-lift table | 2 min | Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs. |
 | 2 | **Weighted Pull-up** (main) | Main-lift table | Main-lift table | 2 min | Load with a dip belt. The % covers bodyweight + added weight (see the pull-up formula in the README). |
 | 3 | Wide-Grip Lat Pulldown | 4×10-12 | RIR 1-2 | 90 s | Width builder. Pull the elbows down and out, squeeze the lats at the bottom. |
-| 4a | Straight-Arm Cable Pulldown | 3×12-15 | RIR 1 | 60 s after the superset | Arms nearly straight, sweep the bar down to your thighs. Isolates the lats for width. |
-| 4b | Bayesian Cable Curl | 3×12-15 | RIR 1 | 60 s after the superset | Face away from a low cable with the arm behind the body for a full stretch. |
-| 5a | Rear-Delt Cable Fly | 3×12-15 | RIR 1 | 60 s after the superset | Cross the cables, sweep the arms wide at shoulder height. |
-| 5b | Preacher Curl | 3×12-15 | RIR 1 | 60 s after the superset | Full stretch at the bottom, don't let the elbows lift. |
-| 6a | Abs: Ab Wheel Rollout (from feet, shortened range) | 3×4-5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Roll toward a wall or up an incline to limit the range. Not ready? Kneeling with a 3 s pause. |
-| 6b | Abs: Cable Woodchopper (high to low) | 3×12/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Rotate through the trunk, arms stay long. |
+| 4 | Straight-Arm Cable Pulldown | 3×12-15 | RIR 1 | 60 s | Arms nearly straight, sweep the bar down to your thighs. Isolates the lats for width. |
+| 5 | Bayesian Cable Curl | 3×12-15 | RIR 1 | 60 s | Face away from a low cable with the arm behind the body for a full stretch. |
+| 6 | Rear-Delt Cable Fly | 3×12-15 | RIR 1 | 60 s | Cross the cables, sweep the arms wide at shoulder height. |
+| 7 | Preacher Curl | 3×12-15 | RIR 1 | 60 s | Full stretch at the bottom, don't let the elbows lift. |
+| 8a | Abs: Ab Wheel Rollout (from feet, shortened range) | 3×4-5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Roll toward a wall or up an incline to limit the range. Not ready? Kneeling with a 3 s pause. |
+| 8b | Abs: Cable Woodchopper (high to low) | 3×12/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Rotate through the trunk, arms stay long. |
 
 ## Day C: Legs (quads, glutes, hamstrings, calves)
 
@@ -68,15 +68,15 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 |---|---|---|---|---|---|
 | 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 2 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
 | 2 | High-Box Dumbbell Step-up | 4×10-12 | RIR 1-2 | 90 s | Box a bit above knee height for more glute. Control the way down. |
-| 3a | Leg Extension | 3×12-15 | RIR 1 | 60 s after the superset | 1 s squeeze at the top, 3 s on the way down. |
-| 3b | Seated Calf Raise | 3×12-15 | RIR 1 | 60 s after the superset | 2 s pause at the bottom, 1 s squeeze at the top. |
-| 4a | 45° Back Extension | 4×10-12 | RIR 1-2 | 90 s after the superset | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
-| 4b | Seated Leg Curl | 3×12-15 | RIR 1 | 90 s after the superset | Lean your torso forward a little for a bigger stretch. |
-| 4c | Standing Calf Raise | 3×12-15 | RIR 1 | 90 s after the superset | 2 s pause in the full stretch at the bottom. |
-| 5a | Abs: Dragon Flag Negative | 3×3 (5 s down) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Grip the bench behind your head, body rigid, lower over 5 s. |
-| 5b | Abs: Hollow Body Hold | 3×20 s | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Lower back pressed into the floor, arms and legs long. |
+| 3 | Leg Extension | 3×12-15 | RIR 1 | 60 s | 1 s squeeze at the top, 3 s on the way down. |
+| 4 | Seated Calf Raise | 3×12-15 | RIR 1 | 60 s | 2 s pause at the bottom, 1 s squeeze at the top. |
+| 5 | 45° Back Extension | 4×10-12 | RIR 1-2 | 90 s | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 6 | Seated Leg Curl | 3×12-15 | RIR 1 | 60 s | Lean your torso forward a little for a bigger stretch. |
+| 7 | Standing Calf Raise | 3×12-15 | RIR 1 | 60 s | 2 s pause in the full stretch at the bottom. |
+| 8a | Abs: Dragon Flag Negative | 3×3 (5 s down) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Grip the bench behind your head, body rigid, lower over 5 s. |
+| 8b | Abs: Hollow Body Hold | 3×20 s | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Lower back pressed into the floor, arms and legs long. |
 
-> Exercises with the same number and a letter (4a/4b/4c, 5a/5b/5c) are a **superset**: do one set of each back to back, then rest.
+> The two ab exercises (the same number with a letter, e.g. 7a/7b) are a **superset**: do one set of each back to back, then rest. Everything else is straight sets.
 
 ### Week 4
 

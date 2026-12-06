@@ -61,10 +61,10 @@ Tue/Thu/Sat or Sun/Tue/Thu work just as well. Keep at least one rest day between
 |---|---|---|
 | 1. Warm-up | 10 min | Easy bike or rower, mobility, ramp-up sets ([details](#warm-up-10-min)) |
 | 2. Main lifts | 20-30 min | 2 heavy compound lifts (1 on Legs day) |
-| 3. Accessories | 20-30 min | Supersets, to save time |
+| 3. Accessories | 25-40 min | Straight sets, one exercise at a time |
 | 4. Abs | 8-10 min | 2 exercises, done as a superset |
 
-**Total: about 1 h to 1 h 30** (leg day in the strength months is the longest).
+**Total: about 1 h to 1 h 30** (Push and Pull days in the strength months are the longest).
 
 ---
 
@@ -107,10 +107,10 @@ The five main lifts stay the same all year so you can track your strength. Acces
 
 | Quarter | Day A: Push | Day B: Pull | Day C: Legs |
 |---|---|---|---|
-| **Q1**<br>Build the Base: Foundation & Hypertrophy | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4a. Cable Lateral Raise<br>4b. Rope Triceps Pushdown<br>5. Pec Deck Fly<br>6a. Hanging Knee Raise<br>6b. Cable Crunch | 1. Barbell Row<br>2. Pull-up (add weight once 3×10 is easy)<br>3. Lat Pulldown (wide grip)<br>4a. Face Pull<br>4b. Incline Dumbbell Curl<br>5a. Dumbbell Lateral Raise<br>5b. Hammer Curl<br>6a. Kneeling Ab Wheel Rollout<br>6b. Plank Shoulder Tap | 1. Leg Press<br>2. Dumbbell Walking Lunge<br>3a. Leg Extension<br>3b. Standing Calf Raise<br>4a. 45° Back Extension<br>4b. Seated Leg Curl<br>4c. Seated Calf Raise<br>5a. Reverse Crunch<br>5b. Side Plank |
-| **Q2**<br>Get Strong: Strength | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Barbell Press (30°)<br>4a. Cable Lateral Raise<br>4b. Straight-Bar Triceps Pushdown<br>5a. Cable Crossover<br>5b. EZ-Bar Skull Crusher<br>6a. Hanging Leg Raise (straight legs)<br>6b. Weighted Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4a. Reverse Pec Deck<br>4b. Hammer Curl<br>5a. Dumbbell Lateral Raise<br>5b. EZ-Bar Curl<br>6a. Ab Wheel Rollout (kneeling, full range)<br>6b. Suitcase Carry | 1. Leg Press<br>2. Dumbbell Reverse Lunge<br>3a. Leg Extension<br>3b. Seated Leg Curl<br>3c. Seated Calf Raise<br>4a. 45° Back Extension<br>4b. Standing Calf Raise<br>5a. Incline Reverse Crunch<br>5b. Weighted Side Plank |
-| **Q3**<br>Build the Look: Hypertrophy & Aesthetics | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4a. Cable Y-Raise<br>4b. Overhead Rope Triceps Extension<br>5a. Low-to-High Cable Fly<br>5b. Single-Arm Cable Pushdown<br>5c. Lean-Away Cable Lateral Raise<br>6a. Toes-to-Bar (or Hanging Leg Raise)<br>6b. Weighted Decline Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Wide-Grip Lat Pulldown<br>4a. Straight-Arm Cable Pulldown<br>4b. Bayesian Cable Curl<br>5a. Rear-Delt Cable Fly<br>5b. Preacher Curl<br>6a. Ab Wheel Rollout (from feet, shortened range)<br>6b. Cable Woodchopper (high to low) | 1. Leg Press<br>2. High-Box Dumbbell Step-up<br>3a. Leg Extension<br>3b. Seated Calf Raise<br>4a. 45° Back Extension<br>4b. Seated Leg Curl<br>4c. Standing Calf Raise<br>5a. Dragon Flag Negative<br>5b. Hollow Body Hold |
-| **Q4**<br>Peak & Reveal: Strength Peak & Definition | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Low-Incline Barbell Press (15-30°)<br>4a. Cable Lateral Raise<br>4b. Rope Triceps Pushdown<br>5a. Weighted Dips<br>5b. EZ-Bar Skull Crusher<br>6a. Weighted Hanging Leg Raise<br>6b. Heavy Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Neutral-Grip Lat Pulldown<br>4a. Face Pull<br>4b. Incline Dumbbell Curl<br>5a. Machine Chest-Supported Row<br>5b. EZ-Bar Curl<br>5c. Dumbbell Lateral Raise<br>6a. Ab Wheel Rollout (from feet)<br>6b. Renegade Row | 1. Leg Press<br>2. Deficit Dumbbell Reverse Lunge<br>3a. Leg Extension<br>3b. Seated Leg Curl<br>3c. Standing Calf Raise<br>4a. 45° Back Extension<br>4b. Seated Calf Raise<br>5a. Dragon Flag<br>5b. L-Sit Hold (dip bars or parallettes) |
+| **Q1**<br>Build the Base: Foundation & Hypertrophy | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Pec Deck Fly<br>7a. Hanging Knee Raise<br>7b. Cable Crunch | 1. Barbell Row<br>2. Pull-up (add weight once 3×10 is easy)<br>3. Lat Pulldown (wide grip)<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Dumbbell Lateral Raise<br>7. Hammer Curl<br>8a. Kneeling Ab Wheel Rollout<br>8b. Plank Shoulder Tap | 1. Leg Press<br>2. Dumbbell Walking Lunge<br>3. Leg Extension<br>4. Standing Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Seated Calf Raise<br>8a. Reverse Crunch<br>8b. Side Plank |
+| **Q2**<br>Get Strong: Strength | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Barbell Press (30°)<br>4. Cable Lateral Raise<br>5. Straight-Bar Triceps Pushdown<br>6. Cable Crossover<br>7. EZ-Bar Skull Crusher<br>8a. Hanging Leg Raise (straight legs)<br>8b. Weighted Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4. Reverse Pec Deck<br>5. Hammer Curl<br>6. Dumbbell Lateral Raise<br>7. EZ-Bar Curl<br>8a. Ab Wheel Rollout (kneeling, full range)<br>8b. Suitcase Carry | 1. Leg Press<br>2. Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Seated Calf Raise<br>6. 45° Back Extension<br>7. Standing Calf Raise<br>8a. Incline Reverse Crunch<br>8b. Weighted Side Plank |
+| **Q3**<br>Build the Look: Hypertrophy & Aesthetics | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Y-Raise<br>5. Overhead Rope Triceps Extension<br>6. Low-to-High Cable Fly<br>7. Single-Arm Cable Pushdown<br>8. Lean-Away Cable Lateral Raise<br>9a. Toes-to-Bar (or Hanging Leg Raise)<br>9b. Weighted Decline Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Wide-Grip Lat Pulldown<br>4. Straight-Arm Cable Pulldown<br>5. Bayesian Cable Curl<br>6. Rear-Delt Cable Fly<br>7. Preacher Curl<br>8a. Ab Wheel Rollout (from feet, shortened range)<br>8b. Cable Woodchopper (high to low) | 1. Leg Press<br>2. High-Box Dumbbell Step-up<br>3. Leg Extension<br>4. Seated Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Standing Calf Raise<br>8a. Dragon Flag Negative<br>8b. Hollow Body Hold |
+| **Q4**<br>Peak & Reveal: Strength Peak & Definition | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Low-Incline Barbell Press (15-30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Weighted Dips<br>7. EZ-Bar Skull Crusher<br>8a. Weighted Hanging Leg Raise<br>8b. Heavy Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Neutral-Grip Lat Pulldown<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Machine Chest-Supported Row<br>7. EZ-Bar Curl<br>8. Dumbbell Lateral Raise<br>9a. Ab Wheel Rollout (from feet)<br>9b. Renegade Row | 1. Leg Press<br>2. Deficit Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Standing Calf Raise<br>6. 45° Back Extension<br>7. Seated Calf Raise<br>8a. Dragon Flag<br>8b. L-Sit Hold (dip bars or parallettes) |
 
 ## The five main lifts
 
@@ -137,7 +137,7 @@ The five main lifts stay the same all year so you can track your strength. Acces
 | **RIR** | Reps in reserve: how many more clean reps you could have done. RIR 2 means 2 left in the tank. |
 | **RPE** | Rate of perceived exertion, where RPE = 10 − RIR. |
 | **1RM / e1RM** | One-rep max / *estimated* one-rep max (from the formula below) |
-| **Superset** | Exercises with the same number (4a/4b) are done back to back, then you rest. |
+| **Superset** | Exercises with the same number and a letter (the two ab exercises, e.g. 7a/7b) are done back to back, then you rest. |
 | **Drop set** | Finish the set, drop the weight about 25%, and keep going to RIR 0-1. |
 | **Rest-pause** | Finish the set, rest 15 s, rep out again, and repeat once more. |
 | **Myo-reps** | One set to RIR 1, then 3-4 mini-sets of 3-5 reps with 15 s rest between them. |
@@ -331,7 +331,7 @@ Example: 75 kg, 180 cm, age 20, male. $BMR = 750 + 1125 - 100 + 5 = 1780$ kcal a
 - **Missed 1 session:** do it on your next training day and keep the Push → Pull → Legs order.
 - **Missed a full week:** repeat the last week you completed.
 - **Sick for 2+ weeks:** take the next flex week early, then restart from the last week you completed with loads 10% lighter.
-- **Short on time:** drop the last isolation exercise or superset before the abs (5, or 5a/5b/5c; 4a/4b/4c on Legs day). Never drop the main lifts or the abs: those are the core of what you asked for.
+- **Short on time:** drop the last isolation exercise before the abs. Never drop the main lifts or the abs: those are the core of what you asked for.
 
 ## Substitutions (still no squats or deadlifts)
 
