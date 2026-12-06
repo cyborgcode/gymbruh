@@ -635,10 +635,13 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .btn.close-btn { margin-top: 10px; width: 100%; min-height: 44px; }
 .cue .link.sm { display: inline; padding: 0; font-size: 14px; white-space: nowrap; }
 
-/* Superset: an orange glow down the left edge (the bar, blurred into light), stopping
-   short of the rounded corners; dimmer once the superset is done. */
+/* Superset: an orange glow down the left edge (the bar, blurred into light), cut off
+   at the card's edge so it shines inwards only, stopping short of the rounded corners;
+   dimmer once the superset is done. The bar is centred on the edge, and its clip-path
+   (applied after the blur) keeps what's right of the edge. */
 .ssgroup { position: relative; box-shadow: none; }
-.ssgroup::before { content: ''; position: absolute; left: -1px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px; background: var(--warn); filter: blur(7px); opacity: 0.95; pointer-events: none; transition: opacity 0.3s; }
+.ssgroup::before { content: ''; position: absolute; left: -2px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px; background: var(--warn); filter: blur(7px); opacity: 0.95; pointer-events: none; transition: opacity 0.3s;
+  clip-path: inset(-40px -40px -40px 2px); }
 .ssgroup.done::before { opacity: 0.4; }
 .ssgroup.done .ss-head small { opacity: 0.45; }
 .ssgroup.done .ss-title { color: color-mix(in srgb, var(--warn) 55%, transparent); }
