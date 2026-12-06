@@ -8,7 +8,7 @@ A 52-week gym program: **3 days a week** (Push / Pull / Legs), **no cardio**, **
 |---|---|
 | No cardio | Sessions start with a 10-min warm-up instead of a cardio block, so you lift fresh and sessions take about 1 h to 1 h 30. Walking 7-10k steps a day covers heart health and helps with fat loss. |
 | No squats | Quads are trained with the leg press, lunges, step-ups and leg extensions. |
-| No deadlifts | The posterior chain is trained with back extensions and leg curls. Rows are unracked from safeties, so you never pull a bar off the floor. |
+| No deadlifts | The posterior chain is trained with back extensions, Nordic hamstring curls and leg curls. Rows are unracked from safeties, so you never pull a bar off the floor. |
 | No hip thrusts | Glutes are trained with back extensions, the leg press and lunges or step-ups. |
 | 3 days per week | **Push / Pull / Legs**: Push (chest, shoulders, triceps), Pull (back, rear delts, biceps), Legs (quads, glutes, hamstrings, calves). Side delts get work on Push and Pull days, and abs every session. |
 | Works your abs | 2 ab exercises every session (≈ 18 hard sets a week). They progress from knee raises and planks to dragon flags, ab wheel from the feet and L-sits. |
@@ -313,6 +313,7 @@ Example: 75 kg, 180 cm, age 20, male. $BMR = 750 + 1125 - 100 + 5 = 1780$ kcal a
 | Standing Overhead Press | Seated dumbbell shoulder press · machine shoulder press |
 | Pull-up | Assisted pull-up · band-assisted pull-up · lat pulldown |
 | Bench Press | Dumbbell bench press · machine chest press |
+| Nordic Hamstring Curl | Glute-ham raise · seated leg curl lowered over 3-5 s |
 | Dips | Machine dip · decline dumbbell press · close-grip push-up |
 | Leg curls | Assisted Nordic curl · Swiss-ball leg curl · slider leg curl |
 | 45° Back Extension | Reverse hyperextension · cable pull-through |

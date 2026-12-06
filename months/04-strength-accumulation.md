@@ -67,13 +67,14 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 |---|---|---|---|---|---|
 | 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
 | 2 | Dumbbell Reverse Lunge | 3×8-10 | RIR 2 | 2 min | Step back, keep the front shin close to vertical. Easier on the knees than forward lunges. |
-| 3 | Leg Extension | 3×10-12 | RIR 2 | 60-75 s | 1 s squeeze at the top, 3 s on the way down. |
-| 4 | Seated Leg Curl | 3×10-12 | RIR 2 | 60-75 s | Lean your torso forward a little for a bigger stretch. |
-| 5 | Seated Calf Raise | 3×10-12 | RIR 2 | 60-75 s | 2 s pause at the bottom, 1 s squeeze at the top. |
-| 6 | 45° Back Extension | 3×8-10 | RIR 2 | 2 min | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
-| 7 | Standing Calf Raise | 3×10-12 | RIR 2 | 60-75 s | 2 s pause in the full stretch at the bottom. |
-| 8a | Abs: Incline Reverse Crunch | 3×10 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Head at the top of an incline bench, curl the hips up and over. |
-| 8b | Abs: Weighted Side Plank | 3×30 s/side (bodyweight) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on the top hip, body in one straight line. |
+| 3 | Nordic Hamstring Curl | 3×3-5 | Slow lowering, 3-5 s | 2 min | Kneel with your ankles anchored, body straight from knees to head, and lower yourself forward as slowly as you can; catch yourself with your hands and push back up. Too hard? Lower only partway, or use a band. |
+| 4 | Leg Extension | 3×10-12 | RIR 2 | 60-75 s | 1 s squeeze at the top, 3 s on the way down. |
+| 5 | Seated Leg Curl | 3×10-12 | RIR 2 | 60-75 s | Lean your torso forward a little for a bigger stretch. |
+| 6 | Seated Calf Raise | 3×10-12 | RIR 2 | 60-75 s | 2 s pause at the bottom, 1 s squeeze at the top. |
+| 7 | 45° Back Extension | 3×8-10 | RIR 2 | 2 min | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 8 | Standing Calf Raise | 3×10-12 | RIR 2 | 60-75 s | 2 s pause in the full stretch at the bottom. |
+| 9a | Abs: Incline Reverse Crunch | 3×10 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Head at the top of an incline bench, curl the hips up and over. |
+| 9b | Abs: Weighted Side Plank | 3×30 s/side (bodyweight) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on the top hip, body in one straight line. |
 
 > The two ab exercises (the same number with a letter, e.g. 7a/7b) are a **superset**: do one set of each back to back, then rest. Everything else is straight sets.
 

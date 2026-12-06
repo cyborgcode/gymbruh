@@ -18,8 +18,10 @@ MUSCLES = ["Chest", "Back", "Shoulders", "Biceps", "Triceps",
            "Quads", "Hamstrings", "Glutes", "Calves", "Abs"]
 
 
-def ex(name, slot, muscles, cue, spec=False, abs_rx=None):
-    return dict(name=name, slot=slot, muscles=muscles, cue=cue, spec=spec, abs_rx=abs_rx)
+def ex(name, slot, muscles, cue, spec=False, abs_rx=None, extra=0, fixed=None):
+    """extra: sets added to the month's usual number for this exercise.
+    fixed: (sets, [reps for months 1-3 of a quarter], effort, rest) instead of the month's scheme."""
+    return dict(name=name, slot=slot, muscles=muscles, cue=cue, spec=spec, abs_rx=abs_rx, extra=extra, fixed=fixed)
 
 
 # ---------------------------------------------------------------- exercises
@@ -40,11 +42,18 @@ LEG_EXT = ex("Leg Extension", "I", {"Quads": 1}, "1 s squeeze at the top, 3 s on
 CALF_ST = ex("Standing Calf Raise", "I", {"Calves": 1}, "2 s pause in the full stretch at the bottom.")
 CALF_SE = ex("Seated Calf Raise", "I", {"Calves": 1}, "2 s pause at the bottom, 1 s squeeze at the top.")
 SEATED_CURL = ex("Seated Leg Curl", "I", {"Hamstrings": 1}, "Lean your torso forward a little for a bigger stretch.")
+# Hamstrings without a hip hinge (the plan has no deadlifts of any kind): slow lowering
+# from the knees, a few hard reps, building each month of a quarter.
+NORDIC = ex("Nordic Hamstring Curl", "C", {"Hamstrings": 1},
+            "Kneel with your ankles anchored, body straight from knees to head, and lower yourself forward as slowly as you can; catch yourself with your hands and push back up. Too hard? Lower only partway, or use a band.",
+            fixed=(3, ["3-5", "4-6", "5-6"], "Slow lowering, 3-5 s", "2 min"))
 CABLE_LAT = ex("Cable Lateral Raise", "I", {"Shoulders": 1},
                "Lead with the elbow, stop at shoulder height, no swinging.", spec=True)
 DB_LAT = ex("Dumbbell Lateral Raise", "I", {"Shoulders": 1},
             "Lean forward slightly, pinkies level with thumbs, slow and controlled.", spec=True)
 ROPE_PD = ex("Rope Triceps Pushdown", "I", {"Triceps": 1}, "Elbows pinned to your sides, spread the rope at the bottom.")
+# Months 1-3 have no other triceps isolation on Push day: one more set keeps triceps near 10 a week.
+ROPE_PD_Q1 = dict(ROPE_PD, extra=1)
 FACE_PULL = ex("Face Pull", "I", {"Shoulders": 1, "Back": .5}, "Pull to your forehead, thumbs back, squeeze the rear delts.")
 INC_CURL = ex("Incline Dumbbell Curl", "I", {"Biceps": 1}, "Arms hang behind the body for a big stretch. No swinging.")
 EZ_CURL = ex("EZ-Bar Curl", "I", {"Biceps": 1}, "Elbows still, no hip swing, 2-3 s on the way down.")
@@ -67,7 +76,7 @@ Q1 = {
         ("1", BENCH), ("2", OHP),
         ("3", ex("Incline Dumbbell Press (30°)", "C", {"Chest": 1, "Shoulders": .5, "Triceps": .5},
                  "Upper-chest builder. Elbows at about 45°, deep stretch at the bottom.", spec=True)),
-        ("4", CABLE_LAT), ("5", ROPE_PD),
+        ("4", CABLE_LAT), ("5", ROPE_PD_Q1),
         ("6", PEC_DECK),
         ("7a", ex("Hanging Knee Raise", "X", {"Abs": 1},
                   "No swinging. Curl the pelvis up at the top (posterior tilt).",
@@ -93,12 +102,13 @@ Q1 = {
         ("1", LEGPRESS),
         ("2", ex("Dumbbell Walking Lunge", "C", {"Quads": 1, "Glutes": .5},
                  "Long stride, slight forward lean, back knee lightly touches the floor.")),
-        ("3", LEG_EXT), ("4", CALF_ST),
-        ("5", BACK_EXT), ("6", SEATED_CURL), ("7", CALF_SE),
-        ("8a", ex("Reverse Crunch", "X", {"Abs": 1},
+        ("3", NORDIC),
+        ("4", LEG_EXT), ("5", CALF_ST),
+        ("6", BACK_EXT), ("7", SEATED_CURL), ("8", CALF_SE),
+        ("9a", ex("Reverse Crunch", "X", {"Abs": 1},
                   "Curl the hips off the bench toward your chest, lower slowly.",
                   abs_rx=["3×10", "3×12", "3×15"])),
-        ("8b", ex("Side Plank", "X", {"Abs": 1}, "Straight line from ear to hip to ankle, hips high.",
+        ("9b", ex("Side Plank", "X", {"Abs": 1}, "Straight line from ear to hip to ankle, hips high.",
                   abs_rx=["3×20 s/side", "3×30 s/side", "3×40 s/side"])),
     ],
 }
@@ -137,12 +147,13 @@ Q2 = {
         ("1", LEGPRESS),
         ("2", ex("Dumbbell Reverse Lunge", "C", {"Quads": 1, "Glutes": .5},
                  "Step back, keep the front shin close to vertical. Easier on the knees than forward lunges.")),
-        ("3", LEG_EXT), ("4", SEATED_CURL), ("5", CALF_SE),
-        ("6", BACK_EXT), ("7", CALF_ST),
-        ("8a", ex("Incline Reverse Crunch", "X", {"Abs": 1},
+        ("3", NORDIC),
+        ("4", LEG_EXT), ("5", SEATED_CURL), ("6", CALF_SE),
+        ("7", BACK_EXT), ("8", CALF_ST),
+        ("9a", ex("Incline Reverse Crunch", "X", {"Abs": 1},
                   "Head at the top of an incline bench, curl the hips up and over.",
                   abs_rx=["3×10", "3×12", "3×15"])),
-        ("8b", ex("Weighted Side Plank", "X", {"Abs": 1}, "Plate on the top hip, body in one straight line.",
+        ("9b", ex("Weighted Side Plank", "X", {"Abs": 1}, "Plate on the top hip, body in one straight line.",
                   abs_rx=["3×30 s/side (bodyweight)", "3×30 s/side + 5 kg", "3×40 s/side + 5-10 kg"])),
     ],
 }
@@ -186,12 +197,13 @@ Q3 = {
         ("1", LEGPRESS),
         ("2", ex("High-Box Dumbbell Step-up", "C", {"Quads": 1, "Glutes": .5},
                  "Box a bit above knee height for more glute. Control the way down.")),
-        ("3", LEG_EXT), ("4", CALF_SE),
-        ("5", BACK_EXT), ("6", SEATED_CURL), ("7", CALF_ST),
-        ("8a", ex("Dragon Flag Negative", "X", {"Abs": 1},
+        ("3", NORDIC),
+        ("4", LEG_EXT), ("5", CALF_SE),
+        ("6", BACK_EXT), ("7", SEATED_CURL), ("8", CALF_ST),
+        ("9a", ex("Dragon Flag Negative", "X", {"Abs": 1},
                   "Grip the bench behind your head, body rigid, lower over 5 s.",
                   abs_rx=["3×3 (5 s down)", "3×4 (5 s down)", "3×5 (5 s down)"])),
-        ("8b", ex("Hollow Body Hold", "X", {"Abs": 1}, "Lower back pressed into the floor, arms and legs long.",
+        ("9b", ex("Hollow Body Hold", "X", {"Abs": 1}, "Lower back pressed into the floor, arms and legs long.",
                   abs_rx=["3×20 s", "3×30 s", "3×40 s"])),
     ],
 }
@@ -225,11 +237,12 @@ Q4 = {
         ("1", LEGPRESS),
         ("2", ex("Deficit Dumbbell Reverse Lunge", "C", {"Quads": 1, "Glutes": .5},
                  "Front foot on a 5-10 cm plate for a deeper stretch.")),
-        ("3", LEG_EXT), ("4", SEATED_CURL), ("5", CALF_ST),
-        ("6", BACK_EXT), ("7", CALF_SE),
-        ("8a", ex("Dragon Flag", "X", {"Abs": 1}, "Full rep: lower under control, raise back up as one rigid piece.",
+        ("3", NORDIC),
+        ("4", LEG_EXT), ("5", SEATED_CURL), ("6", CALF_ST),
+        ("7", BACK_EXT), ("8", CALF_SE),
+        ("9a", ex("Dragon Flag", "X", {"Abs": 1}, "Full rep: lower under control, raise back up as one rigid piece.",
                   abs_rx=["3×3-5", "3×5", "3×5-6"])),
-        ("8b", ex("L-Sit Hold (dip bars or parallettes)", "X", {"Abs": 1}, "Shoulders pushed down, legs straight (tuck if needed).",
+        ("9b", ex("L-Sit Hold (dip bars or parallettes)", "X", {"Abs": 1}, "Shoulders pushed down, legs straight (tuck if needed).",
                   abs_rx=["3×10-15 s (tuck OK)", "3×15-20 s", "3×20-30 s"])),
     ],
 }
@@ -382,9 +395,14 @@ def rx(m, e):
     if e["slot"] == "X":
         s = e["abs_rx"][month_in_q(m)]
         return int(s.split("×")[0]), s, "Strict; stop 1-2 reps (or 5-10 s) short of failure", "45-60 s after the superset"
+    if e.get("fixed"):
+        sets, reps, effort, rest = e["fixed"]
+        reps = reps[month_in_q(m)]
+        return sets, f"{sets}×{reps}", effort, rest
     sets, reps, effort, rest = m[e["slot"]]
     if m.get("spec") and e["spec"]:
         sets += 1
+    sets += e.get("extra", 0)
     return sets, f"{sets}×{reps}", effort, rest
 
 
@@ -702,13 +720,13 @@ def app_session(m, k, day, wk, kind):
                 sets, summary = app_main_sets(m, k, lift)
             rest = rest_sec(m["main_rest"])
         else:
-            n, sr, eff, _ = rx(m, e)
+            n, sr, eff, rx_rest = rx(m, e)
             reps = sr.split("×", 1)[1]
             if e["slot"] == "X":
                 eff, rest = "Strict", 60
                 n = 2 if kind != "normal" else n
             else:
-                rest = group_rest.get(group) or rest_sec(m[e["slot"]][3])
+                rest = group_rest.get(group) or rest_sec(rx_rest)
                 if kind == "deload":
                     n, eff = min(n, 2), "RIR 4+, lighter"
                 elif kind in ("test", "final"):
@@ -733,7 +751,7 @@ EXERCISES = {}
 # Pure bodyweight moves: the app shows no weight logger for these.
 BODYWEIGHT = re.compile(r"^(Hanging Knee Raise|Hanging Leg Raise \(straight|Toes-to-Bar|Reverse Crunch|"
                         r"Incline Reverse Crunch|Side Plank|Hollow Body Hold|Dragon Flag|L-Sit|"
-                        r"Kneeling Ab Wheel|Ab Wheel Rollout)")
+                        r"Kneeling Ab Wheel|Ab Wheel Rollout|Nordic Hamstring Curl)")
 
 
 def exercise_id(e):

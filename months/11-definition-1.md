@@ -68,13 +68,14 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 |---|---|---|---|---|---|
 | 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 2-3 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
 | 2 | Deficit Dumbbell Reverse Lunge | 3×10-12 | RIR 1 | 60 s | Front foot on a 5-10 cm plate for a deeper stretch. |
-| 3 | Leg Extension | 3×15 | RIR 1 | 30-45 s | 1 s squeeze at the top, 3 s on the way down. |
-| 4 | Seated Leg Curl | 3×15 | RIR 1 | 30-45 s | Lean your torso forward a little for a bigger stretch. |
-| 5 | Standing Calf Raise | 3×15 | RIR 1 | 30-45 s | 2 s pause in the full stretch at the bottom. |
-| 6 | 45° Back Extension | 3×10-12 | RIR 1 | 60 s | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
-| 7 | Seated Calf Raise | 3×15 | RIR 1 | 30-45 s | 2 s pause at the bottom, 1 s squeeze at the top. |
-| 8a | Abs: Dragon Flag | 3×5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full rep: lower under control, raise back up as one rigid piece. |
-| 8b | Abs: L-Sit Hold (dip bars or parallettes) | 3×15-20 s | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Shoulders pushed down, legs straight (tuck if needed). |
+| 3 | Nordic Hamstring Curl | 3×4-6 | Slow lowering, 3-5 s | 2 min | Kneel with your ankles anchored, body straight from knees to head, and lower yourself forward as slowly as you can; catch yourself with your hands and push back up. Too hard? Lower only partway, or use a band. |
+| 4 | Leg Extension | 3×15 | RIR 1 | 30-45 s | 1 s squeeze at the top, 3 s on the way down. |
+| 5 | Seated Leg Curl | 3×15 | RIR 1 | 30-45 s | Lean your torso forward a little for a bigger stretch. |
+| 6 | Standing Calf Raise | 3×15 | RIR 1 | 30-45 s | 2 s pause in the full stretch at the bottom. |
+| 7 | 45° Back Extension | 3×10-12 | RIR 1 | 60 s | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 8 | Seated Calf Raise | 3×15 | RIR 1 | 30-45 s | 2 s pause at the bottom, 1 s squeeze at the top. |
+| 9a | Abs: Dragon Flag | 3×5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full rep: lower under control, raise back up as one rigid piece. |
+| 9b | Abs: L-Sit Hold (dip bars or parallettes) | 3×15-20 s | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Shoulders pushed down, legs straight (tuck if needed). |
 
 > The two ab exercises (the same number with a letter, e.g. 7a/7b) are a **superset**: do one set of each back to back, then rest. Everything else is straight sets.
 
