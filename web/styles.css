@@ -233,25 +233,21 @@ details.note[open] summary { margin-bottom: 6px; }
 .complete h1 { margin-bottom: 6px; }
 .complete .stat-grid { margin: 20px 0; text-align: left; }
 
-/* ---------- rest timer: full screen, over a gradient of the accent colour. Its top
-   colour (--timer-top) is flat across the screen, so the status bar, which iOS fills
-   with #edge's colour, matches it (see body:has(#timer...) #edge below). When the
-   rest is over the gradient brightens. --tm is how much accent is in it. */
+/* ---------- rest timer: full screen, over a gradient of the accent colour rising from
+   the bottom into the background at the top (so the status bar, the background's
+   colour, matches it). When the rest is over the gradient brightens. --tm is how
+   much accent is in it. */
 #timer {
   --tm: 30%;
-  --timer-top: color-mix(in srgb, var(--accent) var(--tm), var(--bg));
   position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0; z-index: 40;
   display: flex; justify-content: center;
   background:
     radial-gradient(70% 38% at 50% 44%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%),
-    linear-gradient(180deg, var(--timer-top) 0%, color-mix(in srgb, var(--accent) calc(var(--tm) * 0.4), var(--bg)) 46%, var(--bg) 100%);
+    linear-gradient(0deg, color-mix(in srgb, var(--accent) var(--tm), var(--bg)) 0%, color-mix(in srgb, var(--accent) calc(var(--tm) * 0.4), var(--bg)) 54%, var(--bg) 100%);
   animation: timer-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 #timer.over { --tm: 46%; }
 #timer[hidden] { display: none; }
-/* #edge isn't inside #timer, so it gets the same colours written out. */
-body:has(#timer:not([hidden]):not(.mini)) #edge { background-color: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
-body:has(#timer.over:not([hidden]):not(.mini)) #edge { background-color: color-mix(in srgb, var(--accent) 46%, var(--bg)); }
 .t-card {
   width: 100%; max-width: 440px; height: 100%; text-align: center;
   display: flex; flex-direction: column;
@@ -639,9 +635,11 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .btn.close-btn { margin-top: 10px; width: 100%; min-height: 44px; }
 .cue .link.sm { display: inline; padding: 0; font-size: 14px; white-space: nowrap; }
 
-/* Superset: a clean orange bar on the left that stops short of the rounded corners. */
+/* Superset: an orange glow down the left edge (the bar, blurred into light), stopping
+   short of the rounded corners; dimmer once the superset is done. */
 .ssgroup { position: relative; box-shadow: none; }
-.ssgroup::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--warn); }
+.ssgroup::before { content: ''; position: absolute; left: -1px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px; background: var(--warn); filter: blur(7px); opacity: 0.95; pointer-events: none; transition: opacity 0.3s; }
+.ssgroup.done::before { opacity: 0.4; }
 .ssgroup.done .ss-head small { opacity: 0.45; }
 .ssgroup.done .ss-title { color: color-mix(in srgb, var(--warn) 55%, transparent); }
 
