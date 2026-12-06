@@ -247,6 +247,7 @@ details.note[open] summary { margin-bottom: 6px; }
   animation: timer-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 #timer.over { --tm: 46%; }
+#timer:not(.mini) { touch-action: none; overscroll-behavior: contain; } /* drags stay on the timer (see timer.js) */
 #timer[hidden] { display: none; }
 .t-card {
   width: 100%; max-width: 440px; height: 100%; text-align: center;

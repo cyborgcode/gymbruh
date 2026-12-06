@@ -83,6 +83,12 @@ function build(el) {
     else if (t === 'show') setMini(false);
     else adjust(+t);
   };
+  // Full screen, the timer keeps a finger's drag to itself: otherwise it reaches the
+  // page behind it (kept a hair taller than the screen) and iOS rubber-bands the whole
+  // screen, timer and all. Minimised, the page underneath scrolls as usual.
+  el.addEventListener('touchmove', (ev) => {
+    if (!el.classList.contains('mini') && ev.cancelable) ev.preventDefault();
+  }, { passive: false });
   el.dataset.built = '1';
 }
 
