@@ -233,33 +233,44 @@ details.note[open] summary { margin-bottom: 6px; }
 .complete h1 { margin-bottom: 6px; }
 .complete .stat-grid { margin: 20px 0; text-align: left; }
 
-/* ---------- rest timer popup */
+/* ---------- rest timer: full screen, over a gradient of the accent colour. Its top
+   colour (--timer-top) is flat across the screen, so the status bar, which iOS fills
+   with #edge's colour, matches it (see body:has(#timer...) #edge below). When the
+   rest is over the gradient brightens. --tm is how much accent is in it. */
 #timer {
-  position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0; z-index: 40; display: grid; place-items: center; padding: 24px;
-  grid-template-columns: minmax(0, 340px); justify-content: center;
-  background: var(--scrim-strong);
-  animation: fade-in 0.2s ease-out;
+  --tm: 30%;
+  --timer-top: color-mix(in srgb, var(--accent) var(--tm), var(--bg));
+  position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0; z-index: 40;
+  display: flex; justify-content: center;
+  background:
+    radial-gradient(70% 38% at 50% 44%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--timer-top) 0%, color-mix(in srgb, var(--accent) calc(var(--tm) * 0.4), var(--bg)) 46%, var(--bg) 100%);
+  animation: timer-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
+#timer.over { --tm: 46%; }
 #timer[hidden] { display: none; }
+/* #edge isn't inside #timer, so it gets the same colours written out. */
+body:has(#timer:not([hidden]):not(.mini)) #edge { background-color: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+body:has(#timer.over:not([hidden]):not(.mini)) #edge { background-color: color-mix(in srgb, var(--accent) 46%, var(--bg)); }
 .t-card {
-  width: 100%; padding: 22px 20px 20px; text-align: center;
-  animation: pop-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  width: 100%; max-width: 440px; height: 100%; text-align: center;
+  display: flex; flex-direction: column;
+  padding: calc(var(--safe-t) + 22px) 24px calc(var(--safe-b) + 28px);
 }
 .t-top { display: flex; align-items: center; gap: 10px; }
 .t-label { flex: 1; min-width: 0; text-align: left; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-hide { flex: none; height: 34px; padding: 0 14px; font-size: 14px; font-weight: 700; color: var(--text); }
-.t-ring { position: relative; width: 220px; height: 220px; margin: 14px auto 18px; }
+.t-ring { position: relative; width: min(78vw, 340px, 44vh); aspect-ratio: 1; margin: auto; }
 .t-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.t-track { fill: none; stroke: var(--card2); stroke-width: 9; }
-.t-prog { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.5s linear; }
-.t-time { position: absolute; inset: 0; display: grid; place-items: center; font-size: 58px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.t-btns { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; }
-.t-btns button { height: 52px; font-weight: 700; font-size: 17px; }
+.t-track { fill: none; stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 7; }
+.t-prog { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.5s linear; }
+.t-time { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(64px, 22vw, 96px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.t-btns { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; }
+.t-btns button { height: 60px; font-weight: 700; font-size: 19px; }
 #timer.over .t-time { color: var(--accent-2); }
-#timer.over .t-card { animation: pulse 0.5s ease-in-out 2; }
+#timer.over .t-ring { animation: pulse 0.5s ease-in-out 2; }
 @keyframes pulse { 50% { transform: scale(1.04); } }
-@keyframes fade-in { from { opacity: 0; } }
-@keyframes pop-in { from { transform: scale(0.9); opacity: 0; } }
+@keyframes timer-in { from { transform: translateY(24px); opacity: 0; } }
 
 /* ---------- plan */
 .legend-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 10px; }
@@ -763,8 +774,8 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 /* ---------- segmented controls: Glisse's, as wide as the card (the kit's data-stretch) */
 .seg { margin-bottom: 12px; }
 
-/* ---------- surfaces: sheets and the rest timer, as Glisse's menu surface */
-.sheet, .t-card {
+/* ---------- surfaces: sheets, as Glisse's menu surface */
+.sheet {
   background: var(--lg-surface);
   -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9);
   box-shadow: inset 0 0 0 0.5px var(--lg-surface-edge), 0 12px 40px var(--lg-shadow);
@@ -776,7 +787,6 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
   transform: translateY(calc(100% + 40px));
 }
 .sheet-bg { background: var(--scrim); }
-.t-card { border-radius: 34px; }
 
 /* ---------- cards and the other boxes on the page: Liquid Glass.
    Tinted with the card colour, so on the black background a box looks as a card
