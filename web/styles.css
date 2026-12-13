@@ -440,10 +440,13 @@ svg text { font-family: inherit; }
 }
 
 /* ---------- settings */
-.theme-field { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
-.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.toggle-row label { font-weight: 600; }
-.toggle-row .lg-switch { --lg-on: var(--accent); }
+/* Backup on the left, the light mode switch on the right: headings in line, the switch
+   centred on the 40px buttons, the note across both. */
+.field.split { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: end; }
+.field.split > div > span, .split-end label { display: block; font-weight: 600; margin-bottom: 8px; }
+.field.split > small { grid-column: 1 / -1; }
+.split-end { display: flex; flex-direction: column; align-items: flex-end; }
+.split-end .lg-switch { --lg-on: var(--accent); margin: 7.5px 0; }
 .sample-on { display: flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent-2); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 
 /* ---------- UX polish */

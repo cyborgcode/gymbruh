@@ -36,24 +36,22 @@ function body() {
       <small>Workouts, timers, weight logging and stats all run on your phone with no internet. Open the app online now and then to get updates.</small>
     </div>
 
-    <div class="field">
-      <span>Backup</span>
-      <div class="row">
-        <button class="btn sm" data-act="export">Export</button>
-        <label class="btn sm">Import<input type="file" accept="application/json,.json" id="importFile" hidden></label>
+    <div class="field split">
+      <div>
+        <span>Backup</span>
+        <div class="row">
+          <button class="btn sm" data-act="export">Export</button>
+          <label class="btn sm">Import<input type="file" accept="application/json,.json" id="importFile" hidden></label>
+        </div>
+      </div>
+      <div class="split-end">
+        <label for="lightToggle">Light mode</label>
+        <input type="checkbox" id="lightToggle" data-lg-switch ${state.light ? 'checked' : ''}>
       </div>
       <small>Your workouts are stored only on this phone. Export a backup now and then.</small>
     </div>
 
     <button class="btn danger" data-act="reset">Reset all data</button>
-
-    <div class="field theme-field">
-      <div class="toggle-row">
-        <label for="lightToggle">Light mode</label>
-        <input type="checkbox" id="lightToggle" data-lg-switch ${state.light ? 'checked' : ''}>
-      </div>
-      <small>Teal on white instead of black.</small>
-    </div>
 
     <p class="muted small center">GymBruh · 12-month strength &amp; aesthetics plan</p>`;
 }
