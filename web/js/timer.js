@@ -7,6 +7,9 @@
 import { state, save } from './store.js';
 import { clock, beep, ICON } from './util.js';
 
+const LATE_MAX = 30 * 60;  // seconds: a rest that ended longer ago than this isn't worth telling
+const LATE_SHOW = 15000;   // how long the "Rest ended" pill stays
+
 const R = 52;
 const CIRC = 2 * Math.PI * R;
 const box = () => document.getElementById('timer');
@@ -65,6 +68,7 @@ function adjust(delta) {
 export function setMini(mini) {
   if (!state.timer) return;
   state.timer.mini = mini;
+  drawn = null; // the exercise may have changed meanwhile
   save();
   tick();
 }
@@ -98,7 +102,7 @@ function build(el) {
     const b = ev.target.closest('[data-t]');
     if (!b) return;
     const t = b.dataset.t;
-    if (t === 'x') clearTimer();
+    if (t === 'x' || state.timer?.late) clearTimer();
     else if (t === 'hide') setMini(true);
     else if (t === 'show') setMini(false);
     else adjust(+t);
@@ -121,12 +125,27 @@ export function tick() {
     return;
   }
   const left = (t.end - Date.now()) / 1000;
-  // Ended a while ago (app was in the background): just close.
-  if (left < -1.6) {
-    clearTimer();
+  if (left < -1.6 && !t.late) {
+    // Over. If you were here to see it, it just closes; if you were away (phone locked,
+    // another app), it says so when you're back.
+    if ((t.rang && !t.missed) || left < -LATE_MAX) { clearTimer(); return; }
+    if (document.hidden) return;
+    t.late = Date.now();
+    save();
+  }
+  if (t.late && Date.now() - t.late > LATE_SHOW) { clearTimer(); return; }
+  if (!el.dataset.built) build(el);
+  el.classList.toggle('late', !!t.late);
+  const pill = el.querySelector('.t-mini');
+  pill.setAttribute('aria-label', t.late ? 'Dismiss' : 'Show timer');
+  if (t.late) {
+    el.hidden = false;
+    el.classList.add('mini', 'over');
+    keepAwake(false);
+    el.querySelector('.t-mini-label').textContent = 'Rest ended';
+    el.querySelector('.t-mini-time').textContent = `${clock(-left)} ago`;
     return;
   }
-  if (!el.dataset.built) build(el);
   if (drawn !== t.id) drawPanel(el, t);
   el.hidden = false;
   keepAwake(true);
@@ -142,6 +161,7 @@ export function tick() {
   el.querySelector('.t-prog').style.strokeDashoffset = (CIRC * (1 - remaining)).toFixed(1);
   if (over && !t.rang) {
     t.rang = true;
+    t.missed = document.hidden;
     save();
     beep();
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]);

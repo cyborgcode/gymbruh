@@ -30,14 +30,15 @@ The plan also runs as a web app (in [`web/`](web/)) that you install on your iPh
 
 - **Today:** opens on your next workout as a compact list. Tap **Start**, follow it, then tap **Finish**, which marks every exercise done. The pinned header shows how much is ticked off, and the next exercise is marked **Up next**.
 - **Weights, filled in for you:** each exercise shows today's weight before you start: what you lifted last time, a step heavier if you got to the top of the rep range on every set, lighter in deload and flex weeks, or worked out from your e1RM when the plan gives a %. Did what it says? There's nothing to log. If you used another weight, fix it with **− / +** on the rest timer, or tap the number to type it. It stays empty the first time you do an exercise and in max tests, and bodyweight exercises have nothing to log.
-- **Rest timer:** each exercise has a ⏱ button with its suggested rest time. Tap it after each set: it ticks the set off (the dots under the button) and a full-screen timer counts down, beeps, and closes by itself. After an exercise's last set it also asks for one optional tap, **Got 12 on every set**, which makes next time heavier, and shows what's next. After the workout's last set it goes straight to **Finish**, with all your weights in one list. −15 / +15 adjust it, and **Hide** shrinks it to a small pill so you can keep using the workout. The screen stays on while it runs (where iOS allows it).
+- **Rest timer:** each exercise has a ⏱ button with its suggested rest time. Tap it after each set: it ticks the set off (the dots under the button) and a full-screen timer counts down, beeps, and closes by itself. After an exercise's last set it also asks for one optional tap, **Got 12 on every set**, which makes next time heavier, and shows what's next. After the workout's last set it goes straight to **Finish**, with all your weights in one list. −15 / +15 adjust it, and **Hide** shrinks it to a small pill so you can keep using the workout. The screen stays on while it runs (where iOS allows it), and if it ended while your phone was locked or you were in another app, it tells you when you're back (**Rest ended 0:40 ago**).
+- **Swap for today:** machine taken? Open the exercise, tap **Swap for today** and pick a similar one on other equipment. It changes this workout only, with its own weights; a main lift's sets of 1-5 become 6-8, and there's no swap in max tests. The list follows the plan's rules: no squats, deadlifts or hip thrusts.
 - **Help & safety nets:** a one-time "How it works" card, a **Terms** guide (RIR, RPE, %, e1RM, supersets, deloads) one tap away, **Undo** after skipping, discarding or deleting, and a finish screen that shows which weights went up since last time.
 - **Plan:** every week and session of the year, showing which are done, skipped or next.
 - **History:** a calendar with your workout days marked A/B/C, plus duration and volume for each workout.
 - **Stats:** opens on muscle balance (radar, plus a front and back muscle map you can tap, compared with the previous period or, for the current week, the same days of last week), with fatigue and strength trends (e1RM of the main lifts) one tap away. Below it: totals, week streak, rest days, a 26-week activity heatmap, weekly charts (workouts, duration, volume, reps) and planned vs done weekly sets per muscle. Tap a bar or a heatmap square to see that week or day.
 - **Look:** iOS 26 Liquid Glass, using [Glisse](https://github.com/0kzh/glisse)'s own glass. The tab bar floats as a glass capsule: tap a tab, or hold the bar and slide along it. The selection lifts into a lens that follows your finger and opens the tab you let go on. Buttons are glass capsules with a lit rim; they grow under your finger and spring back, and the main action is filled in teal. The Week / 30d / 90d switches in Stats work like the tab bar, and sheets are frosted glass.
 - **Settings:** start at any week, offline status, export/import, reset, and light mode. The app is teal on black, or teal on white in light mode.
-- **Works offline and stays private:** after the first open with internet, everything (workouts, timers, weight logging, stats, history) runs with no connection, and Settings → Offline shows "Ready to use offline". Your data is stored only on your phone. Use Settings → Export for a backup.
+- **Works offline and stays private:** after the first open with internet, everything (workouts, timers, weight logging, stats, history) runs with no connection, and Settings → Offline shows "Ready to use offline". Your data is stored only on your phone. About once a month the finish screen offers a one-tap backup; Settings → Export does it any time.
 
 **Install on iPhone:** open the site in Safari → **Share** → **Add to Home Screen**.
 
@@ -335,6 +336,8 @@ Example: 75 kg, 180 cm, age 20, male. $BMR = 750 + 1125 - 100 + 5 = 1780$ kcal a
 
 ## Substitutions (still no squats or deadlifts)
 
+In the app: open an exercise and tap **Swap for today**.
+
 | If you can't do… | Use instead |
 |---|---|
 | Leg Press | Single-leg leg press · dumbbell reverse lunge · high-box step-up |
@@ -343,7 +346,7 @@ Example: 75 kg, 180 cm, age 20, male. $BMR = 750 + 1125 - 100 + 5 = 1780$ kcal a
 | Pull-up | Assisted pull-up · band-assisted pull-up · lat pulldown |
 | Bench Press | Dumbbell bench press · machine chest press |
 | Dips | Machine dip · decline dumbbell press · close-grip push-up |
-| Leg curls | Assisted Nordic curl · Swiss-ball leg curl · slider leg curl |
+| Seated Leg Curl | Standing cable leg curl · Swiss-ball leg curl · slider leg curl |
 | 45° Back Extension | Reverse hyperextension · cable pull-through |
 | Ab wheel | Barbell rollout · stability-ball rollout · TRX fallout |
 | Hanging leg raise | Captain's chair leg raise · lying leg raise |

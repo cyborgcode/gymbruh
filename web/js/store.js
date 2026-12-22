@@ -12,6 +12,8 @@ const blank = () => ({
   hideInstall: false,
   sample: false, // true while sample data is loaded
   light: false,  // light mode (Settings)
+  backedUp: 0,   // when you last exported a backup, and last said "Not now"
+  backupLater: 0,
 });
 
 export const state = (() => {

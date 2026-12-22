@@ -555,6 +555,13 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .terms { margin: 0; display: grid; gap: 12px; }
 .terms dt { font-weight: 700; color: var(--accent-2); }
 .terms dd { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
+/* Finish screen, about once a month. */
+.backup-ask { text-align: left; background: var(--accent-soft); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }
+.backup-ask p { margin: 0; font-size: 15px; line-height: 1.4; }
+.backup-ask .row { display: flex; gap: 8px; margin-top: 12px; }
+.backup-ask .btn { flex: 1; }
+.backup-ask .ok { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-2); }
+.backup-ask .ok .ic { width: 18px; height: 18px; }
 /* Finish: the weights at a glance. */
 .review { display: grid; margin: 0 0 16px; }
 .rv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 78px; gap: 10px; align-items: center; min-height: 52px; border-top: 1px solid var(--line); }
@@ -661,7 +668,15 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .sd-ctl b { min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
 .sd-toggle { height: 34px; background: var(--card); color: var(--text); }
 .sd-toggle.on { background: var(--accent-soft); color: var(--accent-2); }
-.btn.close-btn { margin-top: 10px; width: 100%; min-height: 44px; }
+.x-end { display: flex; gap: 8px; margin-top: 10px; }
+.x-end .btn { flex: 1; min-height: 44px; padding: 0 10px; }
+.swap-note { margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+/* Swap sheet: one tap per alternative. */
+.swap-row { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; border-top: 1px solid var(--line); color: var(--text); }
+.swap-row:first-child { border-top: 0; }
+.swap-row b { display: block; font-size: 16px; }
+.swap-row .ic { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.swap-row:active { opacity: 0.6; }
 .cue .link.sm { display: inline; padding: 0; font-size: 14px; white-space: nowrap; }
 
 /* Superset: an orange glow down the left edge (the bar, blurred into light), cut off

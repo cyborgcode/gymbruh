@@ -7,7 +7,8 @@ import {
 import { startTimer, clearTimer, setMini, timerPanel } from './timer.js';
 import { todaysWeights, topReps, stepBy, weightText, loggedText, noWeight } from './weights.js';
 import { weekStrip, openWorkout } from './stats.js';
-import { openSettings, sampleBanner } from './settings.js';
+import { openSettings, sampleBanner, backupDue, exportData } from './settings.js';
+import { liveSession, swapOptions } from './swap.js';
 
 const KIND = { deload: 'Deload', test: 'Test week', final: 'Final assessment', flex: 'Flex week' };
 const rerender = () => window.dispatchEvent(new Event('rerender'));
@@ -168,9 +169,9 @@ function skipSession(id) {
 // tap ⏱ for a rest timer, and Finish marks the whole session done.
 function renderWorkout(root) {
   const a = state.active;
-  const s = plan.byId[a.sid];
+  const changed = matchPlan(a, plan.byId[a.sid]);
+  const s = liveSession();
   const m = monthOf(s);
-  const changed = matchPlan(a, s);
   a.log = s.ex.map((x, i) => x.sets.map((_, k) => (a.log && a.log[i] && a.log[i][k]) || { w: '' }));
   a.done = a.done || {};
   a.top = a.top || {};
@@ -230,6 +231,7 @@ function renderWorkout(root) {
     else if (act === 'collapse') collapseRow(row);
     else if (act === 'step') stepWeight(s, +row.dataset.ex, b.dataset.k, +b.dataset.d);
     else if (act === 'use') writeWeight(s, +row.dataset.ex, 'all', fmtW(+b.dataset.w));
+    else if (act === 'swap') swapSheet(root, s, +row.dataset.ex);
     else if (act === 'per' || act === 'same') switchMode(s, row, act === 'per');
     else if (act === 'finish') finishSheet(root, s);
     else if (act === 'terms') openTerms();
@@ -273,19 +275,21 @@ function matchPlan(a, s) {
   if (a.names && a.names.join('|') === names.join('|')) return false;
   if (!a.names) {
     const fits = Array.isArray(a.log) && a.log.length === s.ex.length && s.ex.every((x, i) => a.log[i]?.length === x.sets.length);
-    if (!fits) { a.log = null; a.done = {}; a.per = {}; a.top = {}; }
+    if (!fits) { a.log = null; a.done = {}; a.per = {}; a.top = {}; a.swap = {}; }
   } else {
     const from = names.map((n) => a.names.indexOf(n));
-    const old = { log: a.log || [], done: a.done || {}, per: a.per || {}, top: a.top || {} };
+    const old = { log: a.log || [], done: a.done || {}, per: a.per || {}, top: a.top || {}, swap: a.swap || {} };
     a.log = from.map((j) => (j >= 0 ? old.log[j] : null));
     a.done = {};
     a.per = {};
     a.top = {};
+    a.swap = {};
     from.forEach((j, i) => {
       if (j < 0) return;
       if (old.done[j] != null) a.done[i] = old.done[j];
       if (old.per[j] != null) a.per[i] = old.per[j];
       if (old.top[j]) a.top[i] = true;
+      if (old.swap[j]) a.swap[i] = old.swap[j];
     });
   }
   a.names = names;
@@ -293,8 +297,8 @@ function matchPlan(a, s) {
 }
 
 // Fill the empty boxes with today's weights, once: what you clear stays clear.
-function fillWeights(a, s) {
-  s.ex.forEach((x, i) => todaysWeights(x, s).forEach((w, k) => {
+function fillWeights(a, s, only = null) {
+  s.ex.forEach((x, i) => (only == null || only === i) && todaysWeights(x, s).forEach((w, k) => {
     if (w != null && a.log[i][k].w === '') Object.assign(a.log[i][k], { w: fmtW(w), auto: true });
   }));
   a.filled = true;
@@ -433,14 +437,15 @@ function glideTo(root, key) {
 
 const fmtW = (v) => fmt1(Math.round(v * 10) / 10);
 
+const target = (t) => `${t.pct ?? ''}/${t.reps}`; // what a set asks for
+
 // Per-set mode: on when the sets have different targets (top set + back-offs)
 // or different weights were logged; otherwise one weight covers all sets.
 function perMode(x, i) {
   const a = state.active;
   if (a.per && a.per[i] != null) return a.per[i];
-  const pcts = new Set(x.sets.map((t) => t.pct ?? 0));
   const typed = new Set(a.log[i].map((e) => e.w).filter((w) => w !== ''));
-  return pcts.size > 1 || typed.size > 1;
+  return new Set(x.sets.map(target)).size > 1 || typed.size > 1;
 }
 
 function stepper(k, value, ph, small, label) {
@@ -499,7 +504,7 @@ function exRow(x, i, open = false) {
   const inf = info(x);
   const log = state.active.log[i];
   const primary = Object.entries(inf.muscles).find(([, f]) => f === 1)?.[0] || '';
-  const eyebrow = x.slot === 'M' ? `Main lift · ${primary}` : x.slot === 'X' ? 'Abs' : primary;
+  const eyebrow = x.was ? `Swapped · ${x.slot === 'X' ? 'Abs' : primary}` : x.slot === 'M' ? `Main lift · ${primary}` : x.slot === 'X' ? 'Abs' : primary;
   return `
     <div class="xrow ${open ? 'open' : ''}" data-ex="${i}">
       <div class="xhead" data-act="toggle">
@@ -512,9 +517,10 @@ function exRow(x, i, open = false) {
       </div>
       <div class="xbody" ${open ? '' : 'hidden'}>
         ${noWeight(x) ? '<p class="bw-note">Bodyweight exercise, nothing to log.</p>' : weightLogger(x, i, inf, plan.byId[state.active.sid])}
+        ${x.was ? `<p class="swap-note">Instead of ${esc(plan.exercises[x.was].name)}, today only.</p>` : ''}
         <p class="cue">${esc(inf.cue)} <button class="link sm" data-act="terms">What do RIR &amp; % mean?</button></p>
         ${setsCtl(x.sets.length)}
-        <button class="btn sm close-btn" data-act="collapse">Close</button>
+        <div class="x-end">${swapOptions(plan.byId[state.active.sid], i).length ? '<button class="btn sm" data-act="swap">Swap for today</button>' : ''}<button class="btn sm" data-act="collapse">Close</button></div>
       </div>
     </div>`;
 }
@@ -537,7 +543,7 @@ function writeWeight(s, i, k, v, src) {
     const was = log[+k].w;
     Object.assign(log[+k], { w: v, auto: false });
     for (let j = +k + 1; j < log.length; j++) {
-      if ((sets[j].pct ?? 0) !== (sets[+k].pct ?? 0) || !(log[j].w === '' || (log[j].auto && log[j].w === was))) break;
+      if (target(sets[j]) !== target(sets[+k]) || !(log[j].w === '' || (log[j].auto && log[j].w === was))) break;
       Object.assign(log[j], { w: v, auto: true });
     }
   }
@@ -561,7 +567,6 @@ function stepWeight(s, i, k, dir) {
 // ---- logging on the rest timer: the phone is in your hand and that screen is open
 // anyway. − / + if you used another weight; after an exercise's last set, one tap if
 // every set got to the top of the range (heavier next time), and what's next.
-const activeSession = () => state.active && plan.byId[state.active.sid];
 
 function topChip(x, i, s, act) {
   const reps = topReps(x, s);
@@ -576,7 +581,7 @@ function topChip(x, i, s, act) {
 
 timerPanel({
   draw(ids) {
-    const s = activeSession(), a = state.active;
+    const s = liveSession(), a = state.active;
     if (!s || !a.filled) return '';
     const rows = ids.filter((i) => s.ex[i] && !noWeight(s.ex[i])).map((i) => {
       const x = s.ex[i], inf = info(x), n = x.sets.length, d = Math.min(n, a.done[i] || 0);
@@ -601,7 +606,7 @@ timerPanel({
     return rows.join('') + next;
   },
   act(b) {
-    const s = activeSession(), i = +b.dataset.ex;
+    const s = liveSession(), i = +b.dataset.ex;
     if (!s) return;
     if (b.dataset.p === 'step') stepWeight(s, i, b.dataset.k, +b.dataset.d);
     else if (b.dataset.p === 'top') { state.active.top[i] = !state.active.top[i]; save(); }
@@ -632,6 +637,48 @@ function switchMode(s, row, per) {
 }
 
 let openMemo = null; // { id: workout start, key: card } — the card you have open
+
+// ---- swap an exercise for today (see swap.js)
+function swapSheet(root, s, i) {
+  document.getElementById('toast')?.classList.remove('show'); // an Undo from the last swap would cover the list
+  const planned = plan.byId[s.id].ex[i];
+  const row = (id, back) => {
+    const inf = plan.exercises[id], last = inf.bw ? null : lastSet(inf);
+    const what = [Object.keys(inf.muscles).join(', '), last && `last ${weightText(inf, last.w)}`, inf.bw && 'bodyweight'].filter(Boolean).join(' · ');
+    return `<button class="swap-row" data-pick="${id}"><span><b>${back ? 'Back to ' : ''}${esc(inf.name)}</b><small>${esc(what)}</small></span>${ICON.chevR}</button>`;
+  };
+  const sh = sheet(`
+    <h3>Swap for today</h3>
+    <p class="muted">Instead of ${esc(info(s.ex[i]).name)}, in this workout only. Your plan stays the same.</p>
+    <div class="swaps">${s.ex[i].was ? row(planned.e, true) : ''}${swapOptions(s, i).map((id) => row(id)).join('')}</div>`);
+  sh.el.onclick = (ev) => {
+    const b = ev.target.closest('[data-pick]');
+    if (!b) return;
+    sh.close();
+    swapTo(root, s, i, b.dataset.pick === planned.e ? null : plan.exercises[b.dataset.pick].name);
+  };
+}
+
+// name: the exercise to do instead, or null for the plan's own. Its weights are filled
+// in afresh; the sets you've already ticked stay ticked.
+function swapTo(root, s, i, name) {
+  const a = state.active;
+  const before = JSON.stringify({ swap: a.swap || {}, log: a.log, per: a.per || {}, top: a.top });
+  a.swap = { ...(a.swap || {}), [i]: name };
+  if (!name) delete a.swap[i];
+  if (a.per) delete a.per[i];
+  delete a.top[i];
+  s.ex[i] = liveSession().ex[i];
+  a.log[i] = s.ex[i].sets.map(() => ({ w: '' }));
+  fillWeights(a, s, i);
+  save();
+  if (openMemo && openMemo.key === String(i)) openMemo = null;
+  root.querySelector(`.xrow[data-ex="${i}"]`).outerHTML = exRow(s.ex[i], i);
+  paint(root, s);
+  toast(name ? `${info(s.ex[i]).name} for today` : `Back to ${info(s.ex[i]).name}`, {
+    undo: () => { if (state.active === a) { Object.assign(a, JSON.parse(before)); save(); rerender(); } },
+  });
+}
 
 function toggleRow(root, row) {
   const wasOpen = row.classList.contains('open');
@@ -748,6 +795,8 @@ function saveWorkout(root, s, sum) {
         ${statBox('Duration', dur(w.dur))}${statBox('Exercises', s.ex.length)}
         ${statBox('Sets', w.sets)}${statBox('Volume', w.vol ? `${kg(w.vol)} kg` : '–')}
       </div>
+      ${backupDue() ? `<div class="backup-ask"><p><b>Save a backup?</b> Your ${state.workouts.length} ${state.workouts.length === 1 ? 'workout is' : 'workouts are'} only on this phone.</p>
+        <div class="row"><button class="btn sm primary" data-act="backup">Save a backup</button><button class="btn sm" data-act="backup-later">Not now</button></div></div>` : ''}
       ${changes.length ? `<div class="changes"><div class="card-title">Weights today</div>${changes.map((c) => {
         const d = c.prev == null ? null : Math.round((c.top - c.prev) * 10) / 10;
         const tag = isEasy(w.kind) ? '<span class="muted">easy week</span>'
@@ -760,7 +809,14 @@ function saveWorkout(root, s, sum) {
       <a class="btn primary big" href="#/stats">See your stats</a>
       <button class="btn ghost" data-act="home">Back to Today</button>
     </section>`;
-  root.onclick = (ev) => { if (ev.target.closest('[data-act="home"]')) rerender(); };
+  root.onclick = async (ev) => {
+    const b = ev.target.closest('[data-act]');
+    if (!b) return;
+    const ask = b.closest('.backup-ask');
+    if (b.dataset.act === 'home') rerender();
+    if (b.dataset.act === 'backup' && await exportData()) ask.innerHTML = `<p class="ok">${ICON.check} Backup saved</p>`;
+    if (b.dataset.act === 'backup-later') { state.backupLater = Date.now(); save(); ask.remove(); }
+  };
   root.oninput = null;
   root.onkeydown = null;
   scroller().scrollTop = 0;

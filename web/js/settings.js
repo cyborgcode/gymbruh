@@ -1,6 +1,6 @@
 // Settings sheet: plan position, offline status, backup, reset, light mode.
 import { state, save, plan, replaceState, BACKUP_KEY } from './store.js';
-import { sheet, toast, dkey, ICON } from './util.js';
+import { sheet, toast, dkey, shortDate, ICON } from './util.js';
 
 const rerender = () => window.dispatchEvent(new Event('rerender'));
 
@@ -48,7 +48,7 @@ function body() {
         <label for="lightToggle">Light mode</label>
         <input type="checkbox" id="lightToggle" data-lg-switch ${state.light ? 'checked' : ''}>
       </div>
-      <small>Your workouts are stored only on this phone. Export a backup now and then.</small>
+      <small id="backupNote">${backupNote()}</small>
     </div>
 
     <button class="btn danger" data-act="reset">Reset all data</button>
@@ -92,7 +92,7 @@ function wire(sh) {
       rerender();
     }
     if (act === 'sample-off') removeSample(sh);
-    if (act === 'export') await exportData();
+    if (act === 'export' && await exportData()) sh.el.querySelector('#backupNote').textContent = backupNote();
     if (act === 'reset') {
       if (!confirm('Delete all workouts and progress on this phone?')) return;
       if (!confirm('Are you sure? This cannot be undone.')) return;
@@ -117,7 +117,7 @@ function wire(sh) {
       if (data.v !== 1 || !Array.isArray(data.workouts)) throw new Error('bad file');
       if (!confirm(`Replace your data with this backup (${data.workouts.length} workouts)?`)) return;
       localStorage.removeItem(BACKUP_KEY);
-      replaceState({ ...data, active: null, timer: null, sample: false });
+      replaceState({ ...data, active: null, timer: null, sample: false, backedUp: Date.now() }); // that file is a backup
       sh.close();
       toast('Backup restored');
       rerender();
@@ -162,17 +162,31 @@ export function sampleBanner() {
     <button class="link" data-act="remove-sample">Remove</button></div>`;
 }
 
-async function exportData() {
+const MONTH = 28 * 864e5;
+const backupNote = () => `Your workouts are stored only on this phone. ${state.backedUp ? `Last backup: ${shortDate(state.backedUp)}.` : 'No backup yet.'}`;
+
+// Time to ask for a backup (on the finish screen)? About once a month: four weeks after
+// the last one, or your first workout, or the last "Not now".
+export function backupDue() {
+  if (state.sample || !state.workouts.length) return false;
+  const since = state.backedUp || Math.min(...state.workouts.map((w) => w.start));
+  return Date.now() - Math.max(since, state.backupLater || 0) >= MONTH;
+}
+
+// Save a copy of everything, through the share sheet or as a download. Resolves to
+// true, or false if you closed the share sheet.
+export async function exportData() {
+  const saved = () => { state.backedUp = Date.now(); save(); return true; };
   const name = `gymbruh-backup-${dkey(new Date())}.json`;
   const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
   const file = new File([blob], name, { type: 'application/json' });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: 'GymBruh backup' });
-      return;
+      return saved();
     }
   } catch (e) {
-    if (e.name === 'AbortError') return;
+    if (e.name === 'AbortError') return false;
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -181,4 +195,5 @@ async function exportData() {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return saved();
 }

@@ -751,6 +751,138 @@ def exercise_id(e):
     return eid
 
 
+# ---------------------------------------------------------------- swaps for a day
+# "Swap for today" in the app: similar exercises on other equipment, best first.
+# These aren't in the plan itself; the last value marks pure bodyweight moves.
+PRESS = {"Chest": 1, "Shoulders": .5, "Triceps": .5}
+PULL = {"Back": 1, "Biceps": .5}
+EXTRAS = {
+    "Dumbbell Bench Press": (PRESS, "Elbows at about 45°, deep stretch at the bottom, press up and slightly in.", False),
+    "Machine Chest Press": (PRESS, "Handles level with mid-chest, shoulder blades back and down.", False),
+    "Incline Machine Press": (PRESS, "Handles level with the upper chest, slow on the way back.", False),
+    "Decline Dumbbell Press": (PRESS, "Slight decline, lower to the lower chest, elbows tucked a little.", False),
+    "Machine Dip": (PRESS, "Lean forward slightly, press down without shrugging.", False),
+    "Seated Dumbbell Shoulder Press": ({"Shoulders": 1, "Triceps": .5}, "Back supported, lower to ear height, press up without arching.", False),
+    "Machine Shoulder Press": ({"Shoulders": 1, "Triceps": .5}, "Handles start at ear height, back flat on the pad.", False),
+    "Dumbbell Fly": ({"Chest": 1}, "Slight bend in the elbows, wide arc, stop at a comfortable stretch.", False),
+    "Incline Dumbbell Fly": ({"Chest": 1}, "Bench at 30°, wide arc, hands meet over the upper chest.", False),
+    "Machine Lateral Raise": ({"Shoulders": 1}, "Push with the elbows, stop at shoulder height.", False),
+    "Dumbbell Reverse Fly": ({"Shoulders": 1}, "Chest on an incline bench, sweep the arms wide, squeeze the rear delts.", False),
+    "Lying Dumbbell Triceps Extension": ({"Triceps": 1}, "Upper arms still, lower the dumbbells beside your head.", False),
+    "Machine Triceps Extension": ({"Triceps": 1}, "Elbows on the pad, full lockout, slow return.", False),
+    "Seated Cable Row": (PULL, "Chest up, pull to the lower ribs, let the shoulder blades stretch forward.", False),
+    "One-Arm Dumbbell Row": (PULL, "Hand and knee on a bench, pull the elbow to your hip.", False),
+    "Assisted Pull-up": (PULL, "Machine or band. Pick the help that lets you hit the reps.", True),
+    "Single-Arm Cable Pulldown": (PULL, "Pull the elbow down to your ribs, full stretch at the top.", False),
+    "Dumbbell Pullover": ({"Back": 1}, "Arms nearly straight, lower behind your head, pull back with the lats.", False),
+    "Cable Curl": ({"Biceps": 1}, "Elbows still, squeeze at the top, slow on the way down.", False),
+    "Machine Biceps Curl": ({"Biceps": 1}, "Upper arms flat on the pad, full stretch at the bottom.", False),
+    "Rope Hammer Curl": ({"Biceps": 1}, "Neutral grip on a low cable, elbows still.", False),
+    "EZ-Bar Reverse Curl": ({"Biceps": 1}, "Palms down, wrists straight, lighter than a normal curl.", False),
+    "Cable Leg Extension": ({"Quads": 1}, "Ankle strap on a low cable, thigh still, squeeze at the top.", False),
+    "Standing Cable Leg Curl": ({"Hamstrings": 1}, "Ankle strap on a low cable, knee still, heel to your glutes.", False),
+    "Swiss-Ball Leg Curl": ({"Hamstrings": 1}, "Heels on the ball, hips up the whole set, pull the ball in.", True),
+    "Slider Leg Curl": ({"Hamstrings": 1}, "Heels on sliders, hips up, slide out slowly and pull back in.", True),
+    "Reverse Hyperextension": ({"Glutes": 1, "Hamstrings": .5}, "Chest on the pad, raise the legs to body height, squeeze the glutes.", False),
+    "Cable Glute Kickback": ({"Glutes": 1, "Hamstrings": .5}, "Ankle strap, push the heel back without arching the lower back.", False),
+    "Leg Press Calf Raise": ({"Calves": 1}, "Balls of the feet on the edge, 2 s pause in the stretch.", False),
+    "Single-Leg Dumbbell Calf Raise": ({"Calves": 1}, "Stand on a step, 2 s pause in the stretch.", False),
+    "Seated Dumbbell Calf Raise": ({"Calves": 1}, "Toes on a plate, dumbbells on your knees, 2 s pause at the bottom.", False),
+    "Captain's Chair Leg Raise": ({"Abs": 1}, "Forearms on the pads, curl the pelvis up. Bend the knees to make it easier.", True),
+    "Lying Leg Raise": ({"Abs": 1}, "Lower back pressed down, lower the legs slowly.", True),
+    "Machine Crunch": ({"Abs": 1}, "Round the spine, bring the ribs to the pelvis.", False),
+    "Weighted Crunch": ({"Abs": 1}, "Plate on your chest, shoulders off the floor, lower back stays down.", False),
+    "Swiss-Ball Rollout": ({"Abs": 1}, "Forearms on the ball, ribs down, roll out without sagging.", True),
+    "Barbell Rollout": ({"Abs": 1}, "Small round plates on a bar, kneel and roll like an ab wheel.", True),
+    "Dead Bug": ({"Abs": 1}, "Lower back pressed down, opposite arm and leg out, slowly.", True),
+    "Russian Twist": ({"Abs": 1}, "Lean back, plate in your hands, turn the ribs and not just the arms.", False),
+    "Hollow Body Rock": ({"Abs": 1}, "Hold the hollow shape and rock without breaking it.", True),
+}
+_CRUNCH = ["Machine Crunch", "Weighted Crunch", "Weighted Decline Crunch"]
+_RAISE = ["Captain's Chair Leg Raise", "Lying Leg Raise"]
+_ROLL = ["Swiss-Ball Rollout", "Barbell Rollout"]
+_TRI = ["Lying Dumbbell Triceps Extension", "Machine Triceps Extension", "EZ-Bar Skull Crusher"]
+_SIDE = ["Dumbbell Lateral Raise", "Machine Lateral Raise"]
+_LAT = ["Single-Arm Cable Pulldown", "Assisted Pull-up", "Dumbbell Pullover"]
+_INCLINE = ["Incline Dumbbell Press (30°)", "Incline Machine Press", "Incline Barbell Press (30°)"]
+SWAPS = {
+    "Barbell Bench Press": ["Dumbbell Bench Press", "Machine Chest Press"],
+    "Standing Overhead Press": ["Seated Dumbbell Shoulder Press", "Machine Shoulder Press"],
+    "Barbell Row": ["Chest-Supported Row (T-bar or dumbbell)", "Seated Cable Row", "One-Arm Dumbbell Row"],
+    PULLUP_Q1["name"]: ["Assisted Pull-up", "Neutral-Grip Lat Pulldown"],
+    PULLUP["name"]: ["Neutral-Grip Lat Pulldown", "Lat Pulldown (wide grip)", "Assisted Pull-up"],
+    "Leg Press": ["Dumbbell Reverse Lunge", "High-Box Dumbbell Step-up", "Dumbbell Walking Lunge"],
+    "Incline Dumbbell Press (30°)": _INCLINE, "Incline Barbell Press (30°)": _INCLINE,
+    "Low-Incline Barbell Press (15-30°)": _INCLINE[:2],
+    "Weighted Dips": ["Machine Dip", "Decline Dumbbell Press"],
+    "Pec Deck Fly": ["Cable Crossover", "Dumbbell Fly"],
+    "Cable Crossover": ["Pec Deck Fly", "Dumbbell Fly"],
+    "Low-to-High Cable Fly": ["Incline Dumbbell Fly", "Pec Deck Fly"],
+    "Cable Lateral Raise": _SIDE, "Cable Y-Raise": _SIDE, "Lean-Away Cable Lateral Raise": _SIDE,
+    "Dumbbell Lateral Raise": ["Cable Lateral Raise", "Machine Lateral Raise"],
+    "Rope Triceps Pushdown": _TRI, "Straight-Bar Triceps Pushdown": _TRI, "Single-Arm Cable Pushdown": _TRI,
+    "Overhead Rope Triceps Extension": _TRI,
+    "EZ-Bar Skull Crusher": ["Lying Dumbbell Triceps Extension", "Machine Triceps Extension", "Rope Triceps Pushdown"],
+    "Lat Pulldown (wide grip)": _LAT, "Wide-Grip Lat Pulldown": _LAT, "Neutral-Grip Lat Pulldown": _LAT,
+    "Straight-Arm Cable Pulldown": ["Dumbbell Pullover", "Single-Arm Cable Pulldown"],
+    "Chest-Supported Row (T-bar or dumbbell)": ["Machine Chest-Supported Row", "Seated Cable Row", "One-Arm Dumbbell Row"],
+    "Machine Chest-Supported Row": ["Chest-Supported Row (T-bar or dumbbell)", "Seated Cable Row", "One-Arm Dumbbell Row"],
+    "Face Pull": ["Reverse Pec Deck", "Dumbbell Reverse Fly"],
+    "Reverse Pec Deck": ["Rear-Delt Cable Fly", "Dumbbell Reverse Fly", "Face Pull"],
+    "Rear-Delt Cable Fly": ["Reverse Pec Deck", "Dumbbell Reverse Fly"],
+    "Incline Dumbbell Curl": ["Cable Curl", "EZ-Bar Curl", "Machine Biceps Curl"],
+    "EZ-Bar Curl": ["Cable Curl", "Incline Dumbbell Curl", "Machine Biceps Curl"],
+    "Hammer Curl": ["Rope Hammer Curl", "EZ-Bar Reverse Curl"],
+    "Bayesian Cable Curl": ["Incline Dumbbell Curl", "Machine Biceps Curl"],
+    "Preacher Curl": ["Machine Biceps Curl", "Cable Curl", "Incline Dumbbell Curl"],
+    "Dumbbell Walking Lunge": ["Dumbbell Reverse Lunge", "High-Box Dumbbell Step-up"],
+    "Dumbbell Reverse Lunge": ["High-Box Dumbbell Step-up", "Dumbbell Walking Lunge"],
+    "Deficit Dumbbell Reverse Lunge": ["Dumbbell Reverse Lunge", "High-Box Dumbbell Step-up", "Dumbbell Walking Lunge"],
+    "High-Box Dumbbell Step-up": ["Dumbbell Reverse Lunge", "Dumbbell Walking Lunge"],
+    "Leg Extension": ["Cable Leg Extension", "Dumbbell Reverse Lunge", "High-Box Dumbbell Step-up"],
+    "Seated Leg Curl": ["Standing Cable Leg Curl", "Swiss-Ball Leg Curl", "Slider Leg Curl"],
+    "45° Back Extension": ["Reverse Hyperextension", "Cable Glute Kickback"],
+    "Standing Calf Raise": ["Leg Press Calf Raise", "Single-Leg Dumbbell Calf Raise"],
+    "Seated Calf Raise": ["Seated Dumbbell Calf Raise", "Leg Press Calf Raise"],
+    "Hanging Knee Raise": _RAISE, "Hanging Leg Raise (straight legs)": _RAISE,
+    "Toes-to-Bar (or Hanging Leg Raise)": _RAISE, "Weighted Hanging Leg Raise": _RAISE,
+    "Reverse Crunch": ["Lying Leg Raise", "Captain's Chair Leg Raise"],
+    "Incline Reverse Crunch": ["Reverse Crunch", "Lying Leg Raise"],
+    "Cable Crunch": _CRUNCH, "Weighted Cable Crunch": _CRUNCH, "Heavy Cable Crunch": _CRUNCH,
+    "Weighted Decline Crunch": ["Weighted Cable Crunch", "Machine Crunch", "Weighted Crunch"],
+    "Kneeling Ab Wheel Rollout": _ROLL, "Ab Wheel Rollout (kneeling, full range)": _ROLL,
+    "Ab Wheel Rollout (from feet, shortened range)": _ROLL, "Ab Wheel Rollout (from feet)": _ROLL,
+    "Plank Shoulder Tap": ["Dead Bug"], "Renegade Row": ["Plank Shoulder Tap", "Dead Bug"],
+    "Cable Woodchopper (high to low)": ["Russian Twist", "Dead Bug"],
+    "Dragon Flag Negative": ["Lying Leg Raise", "Hollow Body Rock"],
+    "Dragon Flag": ["Lying Leg Raise", "Hollow Body Rock"],
+    "L-Sit Hold (dip bars or parallettes)": ["Hollow Body Hold"],
+    # Side planks, the hollow hold and the suitcase carry need nothing that can be taken.
+}
+# "Not in this plan" (README), and exercises since taken out of it.
+NOT_ALLOWED = re.compile(r"squat|deadlift|\brdl\b|romanian|good morning|hip thrust|glute bridge|rack pull|nordic|"
+                         r"lying leg curl|overhead cable triceps|pallof|treadmill|bike|rower", re.I)
+
+
+def add_swaps(sessions):
+    """Give each exercise its swaps (by id), and check every session has one left to offer."""
+    for name, (muscles, cue, bw) in EXTRAS.items():
+        EXERCISES[exercise_id(ex(name, "C", muscles, cue))]["bw"] = bw
+    by_name = {}
+    for eid, e in EXERCISES.items():
+        by_name.setdefault(e["name"], eid)
+    for name in {*EXTRAS, *SWAPS, *(n for names in SWAPS.values() for n in names)}:
+        assert name in by_name, f"swap for an unknown exercise: {name}"
+        assert not NOT_ALLOWED.search(name), f"not allowed in this plan: {name}"
+    for e in EXERCISES.values():
+        e["swaps"] = [by_name[n] for n in SWAPS.get(e["name"], []) if n != e["name"]]
+    for s in sessions:
+        here = {EXERCISES[x["e"]]["name"] for x in s["ex"]}
+        for x in s["ex"]:
+            left = [i for i in EXERCISES[x["e"]]["swaps"] if EXERCISES[i]["name"] not in here]
+            assert left or not EXERCISES[x["e"]]["swaps"], (s["id"], EXERCISES[x["e"]]["name"], "no swap left")
+
+
 def estimate_minutes(exs):
     total, seen = 10.0, set()  # 10 min warm-up
     for x in exs:
@@ -777,6 +909,7 @@ def app_plan():
         if m.get("flex"):
             for day in "ABC":
                 sessions.append(app_session(m, 0, day, m["flex"], "flex"))
+    add_swaps(sessions)
     months = [dict(n=m["n"], title=m["title"], quarter=m["q"], weeks=list(WEEK[m["n"]]), goal=m["goal"],
                    technique=m["technique"], nutrition=m["nutrition"], base=m["base"],
                    planned={k: round(v, 1) for k, v in weekly_volume(m).items()}) for m in MONTHS]
