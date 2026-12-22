@@ -66,12 +66,12 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 
 | # | Exercise | Sets × Reps | Effort | Rest | Coaching cues |
 |---|---|---|---|---|---|
-| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3-4 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
-| 2 | Deficit Dumbbell Reverse Lunge | 3×6-8 | RIR 2 | 2 min | Front foot on a 5-10 cm plate for a deeper stretch. |
+| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3-4 min | Feet shoulder-width, mid-platform, both hips flat on the pad. Lower until they're about to lift off. Never lock the knees. Hips twisting? One leg at a time, lighter. |
+| 2 | Deficit Dumbbell Reverse Lunge | 3×6-8 | RIR 2 | 2 min | Front foot on a 5-10 cm plate for a deeper stretch. Weaker leg first, then the same reps with the other. |
 | 3 | Leg Extension | 2×10-12 | RIR 2 | 60 s | 1 s squeeze at the top, 3 s on the way down. |
 | 4 | Seated Leg Curl | 2×10-12 | RIR 2 | 60 s | Lean your torso forward a little for a bigger stretch. |
 | 5 | Standing Calf Raise | 2×10-12 | RIR 2 | 60 s | 2 s pause in the full stretch at the bottom. |
-| 6 | 45° Back Extension | 3×6-8 | RIR 2 | 2 min | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 6 | 45° Back Extension | 3×6-8 | RIR 2 | 2 min | Hinge at the hips with a long spine and your chest lifted, never rounded. Squeeze the glutes to rise until your body is one straight line, and hold it 2 s. Hold a plate once 3×12 is easy. |
 | 7 | Seated Calf Raise | 2×10-12 | RIR 2 | 60 s | 2 s pause at the bottom, 1 s squeeze at the top. |
 | 8a | Abs: Dragon Flag | 3×3-5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full rep: lower under control, raise back up as one rigid piece. |
 | 8b | Abs: L-Sit Hold (dip bars or parallettes) | 3×10-15 s (tuck OK) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Shoulders pushed down, legs straight (tuck if needed). |

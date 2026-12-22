@@ -16,6 +16,8 @@ const kindBadge = (k) => (KIND[k] ? `<span class="badge ${k}">${KIND[k]}</span>`
 const tagCls = (x) => (x.slot === 'M' ? 'm' : x.slot === 'X' ? 'x' : '');
 const restLabel = (sec) => (sec < 60 ? `${sec}s` : clock(sec));
 const WARMUP = '5 min easy bike or rower, a few mobility drills, then ramp-up sets before each main lift.';
+const DRILLS = ['Band pull-aparts ×15', 'Scapular push-ups ×10', 'Cat-cow ×8', 'Leg swings ×10/side',
+  'Upper-back extensions on a foam roller ×10', 'Wall slides ×10'];
 
 // ------------------------------------------------------------------ Today
 export function renderToday(root) {
@@ -203,7 +205,13 @@ function renderWorkout(root) {
       <div class="row"><button class="btn sm primary" data-act="finish">Finish it</button><button class="btn sm" data-act="discard">Discard</button></div></div>` : ''}
     ${s.note ? `<p class="note">${kindBadge(s.kind)} ${esc(s.note)}</p>` : ''}
     ${s.technique && !s.technique.startsWith('None') ? `<details class="note"><summary>This month: ${esc(m.title)}</summary>${esc(s.technique)}</details>` : ''}
-    <details class="note warm"><summary>Warm-up · 10 min</summary>${WARMUP} <button class="link sm" data-act="terms">What are ramp-up sets?</button></details>
+    <details class="note warm"><summary>Warm-up · 10 min</summary>
+      <ol class="wu">
+        <li>5 min easy bike or rower</li>
+        <li>Mobility, one round:<ul>${DRILLS.map((d) => `<li>${d}</li>`).join('')}</ul>
+          <small>Foam roller: across your shoulder blades, hands behind your head, hips on the floor. Lean back over it, breathe out, come up.</small></li>
+        <li>Ramp-up sets before each main lift. <button class="link sm" data-act="terms">What are they?</button></li>
+      </ol></details>
     ${showTip ? `<div class="tip"><p>Tap ${ICON.timer} after each set: it starts your rest and ticks the set off. The weight is filled in for you: fix it on the timer if you used another.
       <button class="link sm" data-act="terms">What do RIR &amp; % mean?</button></p>
       <button class="icon-btn sm" data-act="hide-tip" aria-label="Hide tip">${ICON.x}</button></div>` : ''}
@@ -795,6 +803,7 @@ function saveWorkout(root, s, sum) {
         ${statBox('Duration', dur(w.dur))}${statBox('Exercises', s.ex.length)}
         ${statBox('Sets', w.sets)}${statBox('Volume', w.vol ? `${kg(w.vol)} kg` : '–')}
       </div>
+      ${s.day === 'A' ? '<div class="stretch"><b>Before you go: chest stretch, 30 s per side</b><small>Forearm on a door frame, then step through until you feel it across your chest.</small></div>' : ''}
       ${backupDue() ? `<div class="backup-ask"><p><b>Save a backup?</b> Your ${state.workouts.length} ${state.workouts.length === 1 ? 'workout is' : 'workouts are'} only on this phone.</p>
         <div class="row"><button class="btn sm primary" data-act="backup">Save a backup</button><button class="btn sm" data-act="backup-later">Not now</button></div></div>` : ''}
       ${changes.length ? `<div class="changes"><div class="card-title">Weights today</div>${changes.map((c) => {

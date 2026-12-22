@@ -64,6 +64,7 @@ Tue/Thu/Sat or Sun/Tue/Thu work just as well. Keep at least one rest day between
 | 2. Main lifts | 20-30 min | 2 heavy compound lifts (1 on Legs day) |
 | 3. Accessories | 25-40 min | Straight sets, one exercise at a time |
 | 4. Abs | 8-10 min | 2 exercises, done as a superset |
+| 5. Push days only | 1 min | Chest stretch, 30 s per side: forearm on a door frame, step through until you feel it across your chest |
 
 **Total: about 1 h to 1 h 30** (Push and Pull days in the strength months are the longest).
 
@@ -215,7 +216,8 @@ Every session has **2 ab exercises done as a superset**, about **6 hard sets per
 ## Warm-up (10 min)
 
 1. **Get warm:** 5 min easy bike, rower or incline walk. It's only to raise your body temperature, so keep it easy.
-2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, leg swings ×10/side, glute bridges ×10, wall slides ×10.
+2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, leg swings ×10/side, upper-back extensions on a foam roller ×10, wall slides ×10.
+   - *Upper-back extensions:* roller across your shoulder blades, hands behind your head, hips on the floor. Lean back over it and breathe out, then come up.
 3. **Ramp-up sets, first main lift:** 40-50% ×8 → 60-70% ×5 → 80-85% ×2-3 → working sets.
 4. **Ramp-up sets, second main lift:** 60% ×5 → 80% ×3 → working sets.
 
@@ -311,7 +313,7 @@ In the app: open an exercise and tap **Swap for today**.
 
 | If you can't do… | Use instead |
 |---|---|
-| Leg Press | Single-leg leg press · dumbbell reverse lunge · high-box step-up |
+| Leg Press | Single-leg leg press (also if your hips twist) · dumbbell reverse lunge · high-box step-up |
 | Barbell Row | Chest-supported T-bar row · seal row · machine row |
 | Standing Overhead Press | Seated dumbbell shoulder press · machine shoulder press |
 | Pull-up | Assisted pull-up · band-assisted pull-up · lat pulldown |

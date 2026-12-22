@@ -65,12 +65,12 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 
 | # | Exercise | Sets × Reps | Effort | Rest | Coaching cues |
 |---|---|---|---|---|---|
-| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
-| 2 | Dumbbell Reverse Lunge | 3×6-8 | RIR 2 | 2 min | Step back, keep the front shin close to vertical. Easier on the knees than forward lunges. |
+| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3 min | Feet shoulder-width, mid-platform, both hips flat on the pad. Lower until they're about to lift off. Never lock the knees. Hips twisting? One leg at a time, lighter. |
+| 2 | Dumbbell Reverse Lunge | 3×6-8 | RIR 2 | 2 min | Step back, keep the front shin close to vertical. Easier on the knees than forward lunges. Weaker leg first, then the same reps with the other. |
 | 3 | Leg Extension | 3×10-12 | RIR 1-2 | 60-75 s | 1 s squeeze at the top, 3 s on the way down. |
 | 4 | Seated Leg Curl | 3×10-12 | RIR 1-2 | 60-75 s | Lean your torso forward a little for a bigger stretch. |
 | 5 | Seated Calf Raise | 3×10-12 | RIR 1-2 | 60-75 s | 2 s pause at the bottom, 1 s squeeze at the top. |
-| 6 | 45° Back Extension | 3×6-8 | RIR 2 | 2 min | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 6 | 45° Back Extension | 3×6-8 | RIR 2 | 2 min | Hinge at the hips with a long spine and your chest lifted, never rounded. Squeeze the glutes to rise until your body is one straight line, and hold it 2 s. Hold a plate once 3×12 is easy. |
 | 7 | Standing Calf Raise | 3×10-12 | RIR 1-2 | 60-75 s | 2 s pause in the full stretch at the bottom. |
 | 8a | Abs: Incline Reverse Crunch | 3×12 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Head at the top of an incline bench, curl the hips up and over. |
 | 8b | Abs: Weighted Side Plank | 3×30 s/side + 5 kg | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on the top hip, body in one straight line. |

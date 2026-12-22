@@ -557,6 +557,16 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .terms { margin: 0; display: grid; gap: 12px; }
 .terms dt { font-weight: 700; color: var(--accent-2); }
 .terms dd { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
+/* Warm-up: the steps, with the mobility drills. */
+.wu { margin: 0; padding-left: 20px; }
+.wu li + li { margin-top: 8px; }
+.wu ul { margin: 4px 0 6px; padding-left: 16px; }
+.wu ul li + li { margin-top: 2px; }
+.wu small { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
+/* Finish screen, Push days. */
+.stretch { text-align: left; background: var(--card); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }
+.stretch b { display: block; font-size: 15px; }
+.stretch small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
 /* Finish screen, about once a month. */
 .backup-ask { text-align: left; background: var(--accent-soft); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }
 .backup-ask p { margin: 0; font-size: 15px; line-height: 1.4; }

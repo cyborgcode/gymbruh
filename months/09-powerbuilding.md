@@ -54,7 +54,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 |---|---|---|---|---|---|
 | 1 | **Barbell Row** (main) | Main-lift table | Main-lift table | 3 min (top set), 2 min (back-offs) | Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs. |
 | 2 | **Weighted Pull-up** (main) | Main-lift table | Main-lift table | 3 min (top set), 2 min (back-offs) | Load with a dip belt. The % covers bodyweight + added weight (see the pull-up formula in the README). |
-| 3 | Wide-Grip Lat Pulldown | 3×8-10 | RIR 1 | 90 s | Width builder. Pull the elbows down and out, squeeze the lats at the bottom. |
+| 3 | Chest-Supported Row (T-bar or dumbbell) | 3×8-10 | RIR 1 | 90 s | Chest on the pad, squeeze the shoulder blades. No load on the lower back. |
 | 4 | Straight-Arm Cable Pulldown | 3×12-15 | RIR 1 | 60 s | Arms nearly straight, sweep the bar down to your thighs. Isolates the lats for width. |
 | 5 | Bayesian Cable Curl | 3×12-15 | RIR 1 | 60 s | Face away from a low cable with the arm behind the body for a full stretch. |
 | 6 | Rear-Delt Cable Fly | 3×12-15 | RIR 1 | 60 s | Cross the cables, sweep the arms wide at shoulder height. |
@@ -66,11 +66,11 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 
 | # | Exercise | Sets × Reps | Effort | Rest | Coaching cues |
 |---|---|---|---|---|---|
-| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3 min (top set), 2 min (back-offs) | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
-| 2 | High-Box Dumbbell Step-up | 3×8-10 | RIR 1 | 90 s | Box a bit above knee height for more glute. Control the way down. |
+| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 3 min (top set), 2 min (back-offs) | Feet shoulder-width, mid-platform, both hips flat on the pad. Lower until they're about to lift off. Never lock the knees. Hips twisting? One leg at a time, lighter. |
+| 2 | High-Box Dumbbell Step-up | 3×8-10 | RIR 1 | 90 s | Box a bit above knee height for more glute. Control the way down. Weaker leg first, then the same reps with the other. |
 | 3 | Leg Extension | 3×12-15 | RIR 1 | 60 s | 1 s squeeze at the top, 3 s on the way down. |
 | 4 | Seated Calf Raise | 3×12-15 | RIR 1 | 60 s | 2 s pause at the bottom, 1 s squeeze at the top. |
-| 5 | 45° Back Extension | 3×8-10 | RIR 1 | 90 s | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 5 | 45° Back Extension | 3×8-10 | RIR 1 | 90 s | Hinge at the hips with a long spine and your chest lifted, never rounded. Squeeze the glutes to rise until your body is one straight line, and hold it 2 s. Hold a plate once 3×12 is easy. |
 | 6 | Seated Leg Curl | 3×12-15 | RIR 1 | 60 s | Lean your torso forward a little for a bigger stretch. |
 | 7 | Standing Calf Raise | 3×12-15 | RIR 1 | 60 s | 2 s pause in the full stretch at the bottom. |
 | 8a | Abs: Dragon Flag Negative | 3×5 (5 s down) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Grip the bench behind your head, body rigid, lower over 5 s. |

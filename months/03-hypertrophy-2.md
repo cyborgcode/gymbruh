@@ -52,7 +52,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 |---|---|---|---|---|---|
 | 1 | **Barbell Row** (main) | Main-lift table | Main-lift table | 2 min | Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs. |
 | 2 | **Pull-up (add weight once 3×10 is easy)** (main) | Main-lift table | Main-lift table | 2 min | Dead hang to chin over the bar. Can't hit the reps? Use the assisted machine or a band. |
-| 3 | Lat Pulldown (wide grip) | 4×8-10 | RIR 1-2 | 90 s | Chest up, drive the elbows down to your ribs, control the way up. |
+| 3 | Machine Chest-Supported Row | 4×8-10 | RIR 1-2 | 90 s | Full stretch forward, squeeze at the back. |
 | 4 | Face Pull | 3×10-15 | RIR 1 | 60 s | Pull to your forehead, thumbs back, squeeze the rear delts. |
 | 5 | Incline Dumbbell Curl | 3×10-15 | RIR 1 | 60 s | Arms hang behind the body for a big stretch. No swinging. |
 | 6 | Dumbbell Lateral Raise | 3×10-15 | RIR 1 | 60 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
@@ -64,11 +64,11 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 
 | # | Exercise | Sets × Reps | Effort | Rest | Coaching cues |
 |---|---|---|---|---|---|
-| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 2 min | Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees. |
-| 2 | Dumbbell Walking Lunge | 4×8-10 | RIR 1-2 | 90 s | Long stride, slight forward lean, back knee lightly touches the floor. |
+| 1 | **Leg Press** (main) | Main-lift table | Main-lift table | 2 min | Feet shoulder-width, mid-platform, both hips flat on the pad. Lower until they're about to lift off. Never lock the knees. Hips twisting? One leg at a time, lighter. |
+| 2 | Dumbbell Walking Lunge | 4×8-10 | RIR 1-2 | 90 s | Long stride, slight forward lean, back knee lightly touches the floor. Weaker leg first, then the same reps with the other. |
 | 3 | Leg Extension | 3×10-15 | RIR 1 | 60 s | 1 s squeeze at the top, 3 s on the way down. |
 | 4 | Standing Calf Raise | 3×10-15 | RIR 1 | 60 s | 2 s pause in the full stretch at the bottom. |
-| 5 | 45° Back Extension | 4×8-10 | RIR 1-2 | 90 s | Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy. |
+| 5 | 45° Back Extension | 4×8-10 | RIR 1-2 | 90 s | Hinge at the hips with a long spine and your chest lifted, never rounded. Squeeze the glutes to rise until your body is one straight line, and hold it 2 s. Hold a plate once 3×12 is easy. |
 | 6 | Seated Leg Curl | 3×10-15 | RIR 1 | 60 s | Lean your torso forward a little for a bigger stretch. |
 | 7 | Seated Calf Raise | 3×10-15 | RIR 1 | 60 s | 2 s pause at the bottom, 1 s squeeze at the top. |
 | 8a | Abs: Reverse Crunch | 3×15 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Curl the hips off the bench toward your chest, lower slowly. |

@@ -27,7 +27,8 @@ def ex(name, slot, muscles, cue, spec=False, abs_rx=None, extra=0):
 BENCH = ex("Barbell Bench Press", "M", {"Chest": 1, "Triceps": .5, "Shoulders": .5},
            "Shoulder blades squeezed and down, feet planted, bar to mid-chest, press up and slightly back.")
 LEGPRESS = ex("Leg Press", "M", {"Quads": 1, "Glutes": .5},
-              "Feet shoulder-width, mid-platform. Lower until your hips are about to lift off the pad. Never lock the knees.")
+              "Feet shoulder-width, mid-platform, both hips flat on the pad. Lower until they're about to lift off. "
+              "Never lock the knees. Hips twisting? One leg at a time, lighter.")
 ROW = ex("Barbell Row", "M", {"Back": 1, "Biceps": .5},
          "Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs.")
 OHP = ex("Standing Overhead Press", "M", {"Shoulders": 1, "Triceps": .5},
@@ -55,7 +56,14 @@ SKULL = ex("EZ-Bar Skull Crusher", "I", {"Triceps": 1}, "Lower the bar behind yo
 DIPS_W = ex("Weighted Dips", "C", {"Chest": 1, "Triceps": .5, "Shoulders": .5},
             "Lean forward slightly to work the chest. Only go as deep as your shoulders are comfortable.")
 BACK_EXT = ex("45° Back Extension", "C", {"Glutes": 1, "Hamstrings": .5},
-              "Round slightly over the pad and squeeze the glutes to rise. Hold a plate once 3×12 is easy.")
+              "Hinge at the hips with a long spine and your chest lifted, never rounded. Squeeze the glutes to rise until "
+              "your body is one straight line, and hold it 2 s. Hold a plate once 3×12 is easy.")
+# Every month's Pull day has one of these besides the barbell row, for the upper back.
+CHEST_ROW = ex("Chest-Supported Row (T-bar or dumbbell)", "C", {"Back": 1, "Biceps": .5},
+               "Chest on the pad, squeeze the shoulder blades. No load on the lower back.")
+MACHINE_ROW = ex("Machine Chest-Supported Row", "C", {"Back": 1, "Biceps": .5}, "Full stretch forward, squeeze at the back.")
+# One leg at a time shows which one is weaker: it sets the reps.
+WEAKER_FIRST = " Weaker leg first, then the same reps with the other."
 NEUTRAL_PD = ex("Neutral-Grip Lat Pulldown", "C", {"Back": 1, "Biceps": .5},
                 "Close neutral handle, pull to the upper chest, lean back slightly.")
 
@@ -81,8 +89,7 @@ Q1 = {
     ],
     "B": [
         ("1", ROW), ("2", PULLUP_Q1),
-        ("3", ex("Lat Pulldown (wide grip)", "C", {"Back": 1, "Biceps": .5},
-                 "Chest up, drive the elbows down to your ribs, control the way up.", spec=True)),
+        ("3", MACHINE_ROW),
         ("4", FACE_PULL), ("5", INC_CURL),
         ("6", DB_LAT), ("7", HAMMER),
         ("8a", ex("Kneeling Ab Wheel Rollout", "X", {"Abs": 1},
@@ -95,7 +102,7 @@ Q1 = {
     "C": [
         ("1", LEGPRESS),
         ("2", ex("Dumbbell Walking Lunge", "C", {"Quads": 1, "Glutes": .5},
-                 "Long stride, slight forward lean, back knee lightly touches the floor.")),
+                 "Long stride, slight forward lean, back knee lightly touches the floor." + WEAKER_FIRST)),
         ("3", LEG_EXT), ("4", CALF_ST),
         ("5", BACK_EXT), ("6", SEATED_CURL), ("7", CALF_SE),
         ("8a", ex("Reverse Crunch", "X", {"Abs": 1},
@@ -124,8 +131,7 @@ Q2 = {
     ],
     "B": [
         ("1", ROW), ("2", PULLUP),
-        ("3", ex("Chest-Supported Row (T-bar or dumbbell)", "C", {"Back": 1, "Biceps": .5},
-                 "Chest on the pad, squeeze the shoulder blades. No load on the lower back.")),
+        ("3", CHEST_ROW),
         ("4", ex("Reverse Pec Deck", "I", {"Shoulders": 1}, "Arms long, sweep wide, squeeze the rear delts.")),
         ("5", HAMMER),
         ("6", DB_LAT), ("7", EZ_CURL),
@@ -139,7 +145,7 @@ Q2 = {
     "C": [
         ("1", LEGPRESS),
         ("2", ex("Dumbbell Reverse Lunge", "C", {"Quads": 1, "Glutes": .5},
-                 "Step back, keep the front shin close to vertical. Easier on the knees than forward lunges.")),
+                 "Step back, keep the front shin close to vertical. Easier on the knees than forward lunges." + WEAKER_FIRST)),
         ("3", LEG_EXT), ("4", SEATED_CURL), ("5", CALF_SE),
         ("6", BACK_EXT), ("7", CALF_ST),
         ("8a", ex("Incline Reverse Crunch", "X", {"Abs": 1},
@@ -171,8 +177,7 @@ Q3 = {
     ],
     "B": [
         ("1", ROW), ("2", PULLUP),
-        ("3", ex("Wide-Grip Lat Pulldown", "C", {"Back": 1, "Biceps": .5},
-                 "Width builder. Pull the elbows down and out, squeeze the lats at the bottom.", spec=True)),
+        ("3", dict(CHEST_ROW, spec=True)),
         ("4", ex("Straight-Arm Cable Pulldown", "I", {"Back": 1},
                   "Arms nearly straight, sweep the bar down to your thighs. Isolates the lats for width.", spec=True)),
         ("5", ex("Bayesian Cable Curl", "I", {"Biceps": 1},
@@ -188,7 +193,7 @@ Q3 = {
     "C": [
         ("1", LEGPRESS),
         ("2", ex("High-Box Dumbbell Step-up", "C", {"Quads": 1, "Glutes": .5},
-                 "Box a bit above knee height for more glute. Control the way down.")),
+                 "Box a bit above knee height for more glute. Control the way down." + WEAKER_FIRST)),
         ("3", LEG_EXT), ("4", CALF_SE),
         ("5", BACK_EXT), ("6", SEATED_CURL), ("7", CALF_ST),
         ("8a", ex("Dragon Flag Negative", "X", {"Abs": 1},
@@ -215,7 +220,7 @@ Q4 = {
         ("1", ROW), ("2", PULLUP),
         ("3", NEUTRAL_PD),
         ("4", FACE_PULL), ("5", INC_CURL),
-        ("6", ex("Machine Chest-Supported Row", "C", {"Back": 1, "Biceps": .5}, "Full stretch forward, squeeze at the back.")),
+        ("6", MACHINE_ROW),
         ("7", EZ_CURL), ("8", DB_LAT),
         ("9a", ex("Ab Wheel Rollout (from feet)", "X", {"Abs": 1},
                   "Full range from the feet if you've earned it. Otherwise kneeling with a 3 s pause.",
@@ -227,7 +232,7 @@ Q4 = {
     "C": [
         ("1", LEGPRESS),
         ("2", ex("Deficit Dumbbell Reverse Lunge", "C", {"Quads": 1, "Glutes": .5},
-                 "Front foot on a 5-10 cm plate for a deeper stretch.")),
+                 "Front foot on a 5-10 cm plate for a deeper stretch." + WEAKER_FIRST)),
         ("3", LEG_EXT), ("4", SEATED_CURL), ("5", CALF_ST),
         ("6", BACK_EXT), ("7", CALF_SE),
         ("8a", ex("Dragon Flag", "X", {"Abs": 1}, "Full rep: lower under control, raise back up as one rigid piece.",
@@ -773,6 +778,7 @@ EXTRAS = {
     "Seated Cable Row": (PULL, "Chest up, pull to the lower ribs, let the shoulder blades stretch forward.", False),
     "One-Arm Dumbbell Row": (PULL, "Hand and knee on a bench, pull the elbow to your hip.", False),
     "Assisted Pull-up": (PULL, "Machine or band. Pick the help that lets you hit the reps.", True),
+    "Lat Pulldown (wide grip)": (PULL, "Chest up, drive the elbows down to your ribs, control the way up.", False),
     "Single-Arm Cable Pulldown": (PULL, "Pull the elbow down to your ribs, full stretch at the top.", False),
     "Dumbbell Pullover": ({"Back": 1}, "Arms nearly straight, lower behind your head, pull back with the lats.", False),
     "Cable Curl": ({"Biceps": 1}, "Elbows still, squeeze at the top, slow on the way down.", False),
@@ -809,7 +815,7 @@ SWAPS = {
     "Barbell Bench Press": ["Dumbbell Bench Press", "Machine Chest Press"],
     "Standing Overhead Press": ["Seated Dumbbell Shoulder Press", "Machine Shoulder Press"],
     "Barbell Row": ["Chest-Supported Row (T-bar or dumbbell)", "Seated Cable Row", "One-Arm Dumbbell Row"],
-    PULLUP_Q1["name"]: ["Assisted Pull-up", "Neutral-Grip Lat Pulldown"],
+    PULLUP_Q1["name"]: ["Assisted Pull-up", "Lat Pulldown (wide grip)", "Neutral-Grip Lat Pulldown"],
     PULLUP["name"]: ["Neutral-Grip Lat Pulldown", "Lat Pulldown (wide grip)", "Assisted Pull-up"],
     "Leg Press": ["Dumbbell Reverse Lunge", "High-Box Dumbbell Step-up", "Dumbbell Walking Lunge"],
     "Incline Dumbbell Press (30°)": _INCLINE, "Incline Barbell Press (30°)": _INCLINE,
@@ -823,7 +829,7 @@ SWAPS = {
     "Rope Triceps Pushdown": _TRI, "Straight-Bar Triceps Pushdown": _TRI, "Single-Arm Cable Pushdown": _TRI,
     "Overhead Rope Triceps Extension": _TRI,
     "EZ-Bar Skull Crusher": ["Lying Dumbbell Triceps Extension", "Machine Triceps Extension", "Rope Triceps Pushdown"],
-    "Lat Pulldown (wide grip)": _LAT, "Wide-Grip Lat Pulldown": _LAT, "Neutral-Grip Lat Pulldown": _LAT,
+    "Neutral-Grip Lat Pulldown": _LAT,
     "Straight-Arm Cable Pulldown": ["Dumbbell Pullover", "Single-Arm Cable Pulldown"],
     "Chest-Supported Row (T-bar or dumbbell)": ["Machine Chest-Supported Row", "Seated Cable Row", "One-Arm Dumbbell Row"],
     "Machine Chest-Supported Row": ["Chest-Supported Row (T-bar or dumbbell)", "Seated Cable Row", "One-Arm Dumbbell Row"],

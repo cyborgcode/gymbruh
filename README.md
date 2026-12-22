@@ -64,6 +64,7 @@ Tue/Thu/Sat or Sun/Tue/Thu work just as well. Keep at least one rest day between
 | 2. Main lifts | 20-30 min | 2 heavy compound lifts (1 on Legs day) |
 | 3. Accessories | 25-40 min | Straight sets, one exercise at a time |
 | 4. Abs | 8-10 min | 2 exercises, done as a superset |
+| 5. Push days only | 1 min | Chest stretch, 30 s per side: forearm on a door frame, step through until you feel it across your chest |
 
 **Total: about 1 h to 1 h 30** (Push and Pull days in the strength months are the longest).
 
@@ -108,9 +109,9 @@ The five main lifts stay the same all year so you can track your strength. Acces
 
 | Quarter | Day A: Push | Day B: Pull | Day C: Legs |
 |---|---|---|---|
-| **Q1**<br>Build the Base: Foundation & Hypertrophy | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Pec Deck Fly<br>7a. Hanging Knee Raise<br>7b. Cable Crunch | 1. Barbell Row<br>2. Pull-up (add weight once 3×10 is easy)<br>3. Lat Pulldown (wide grip)<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Dumbbell Lateral Raise<br>7. Hammer Curl<br>8a. Kneeling Ab Wheel Rollout<br>8b. Plank Shoulder Tap | 1. Leg Press<br>2. Dumbbell Walking Lunge<br>3. Leg Extension<br>4. Standing Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Seated Calf Raise<br>8a. Reverse Crunch<br>8b. Side Plank |
+| **Q1**<br>Build the Base: Foundation & Hypertrophy | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Pec Deck Fly<br>7a. Hanging Knee Raise<br>7b. Cable Crunch | 1. Barbell Row<br>2. Pull-up (add weight once 3×10 is easy)<br>3. Machine Chest-Supported Row<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Dumbbell Lateral Raise<br>7. Hammer Curl<br>8a. Kneeling Ab Wheel Rollout<br>8b. Plank Shoulder Tap | 1. Leg Press<br>2. Dumbbell Walking Lunge<br>3. Leg Extension<br>4. Standing Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Seated Calf Raise<br>8a. Reverse Crunch<br>8b. Side Plank |
 | **Q2**<br>Get Strong: Strength | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Barbell Press (30°)<br>4. Cable Lateral Raise<br>5. Straight-Bar Triceps Pushdown<br>6. Cable Crossover<br>7. EZ-Bar Skull Crusher<br>8a. Hanging Leg Raise (straight legs)<br>8b. Weighted Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4. Reverse Pec Deck<br>5. Hammer Curl<br>6. Dumbbell Lateral Raise<br>7. EZ-Bar Curl<br>8a. Ab Wheel Rollout (kneeling, full range)<br>8b. Suitcase Carry | 1. Leg Press<br>2. Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Seated Calf Raise<br>6. 45° Back Extension<br>7. Standing Calf Raise<br>8a. Incline Reverse Crunch<br>8b. Weighted Side Plank |
-| **Q3**<br>Build the Look: Hypertrophy & Aesthetics | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Y-Raise<br>5. Overhead Rope Triceps Extension<br>6. Low-to-High Cable Fly<br>7. Single-Arm Cable Pushdown<br>8. Lean-Away Cable Lateral Raise<br>9a. Toes-to-Bar (or Hanging Leg Raise)<br>9b. Weighted Decline Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Wide-Grip Lat Pulldown<br>4. Straight-Arm Cable Pulldown<br>5. Bayesian Cable Curl<br>6. Rear-Delt Cable Fly<br>7. Preacher Curl<br>8a. Ab Wheel Rollout (from feet, shortened range)<br>8b. Cable Woodchopper (high to low) | 1. Leg Press<br>2. High-Box Dumbbell Step-up<br>3. Leg Extension<br>4. Seated Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Standing Calf Raise<br>8a. Dragon Flag Negative<br>8b. Hollow Body Hold |
+| **Q3**<br>Build the Look: Hypertrophy & Aesthetics | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Y-Raise<br>5. Overhead Rope Triceps Extension<br>6. Low-to-High Cable Fly<br>7. Single-Arm Cable Pushdown<br>8. Lean-Away Cable Lateral Raise<br>9a. Toes-to-Bar (or Hanging Leg Raise)<br>9b. Weighted Decline Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4. Straight-Arm Cable Pulldown<br>5. Bayesian Cable Curl<br>6. Rear-Delt Cable Fly<br>7. Preacher Curl<br>8a. Ab Wheel Rollout (from feet, shortened range)<br>8b. Cable Woodchopper (high to low) | 1. Leg Press<br>2. High-Box Dumbbell Step-up<br>3. Leg Extension<br>4. Seated Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Standing Calf Raise<br>8a. Dragon Flag Negative<br>8b. Hollow Body Hold |
 | **Q4**<br>Peak & Reveal: Strength Peak & Definition | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Low-Incline Barbell Press (15-30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Weighted Dips<br>7. EZ-Bar Skull Crusher<br>8a. Weighted Hanging Leg Raise<br>8b. Heavy Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Neutral-Grip Lat Pulldown<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Machine Chest-Supported Row<br>7. EZ-Bar Curl<br>8. Dumbbell Lateral Raise<br>9a. Ab Wheel Rollout (from feet)<br>9b. Renegade Row | 1. Leg Press<br>2. Deficit Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Standing Calf Raise<br>6. 45° Back Extension<br>7. Seated Calf Raise<br>8a. Dragon Flag<br>8b. L-Sit Hold (dip bars or parallettes) |
 
 ## The five main lifts
@@ -233,7 +234,8 @@ Every session has **2 ab exercises done as a superset**, about **6 hard sets per
 ## Warm-up (10 min)
 
 1. **Get warm:** 5 min easy bike, rower or incline walk. It's only to raise your body temperature, so keep it easy.
-2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, leg swings ×10/side, glute bridges ×10, wall slides ×10.
+2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, leg swings ×10/side, upper-back extensions on a foam roller ×10, wall slides ×10.
+   - *Upper-back extensions:* roller across your shoulder blades, hands behind your head, hips on the floor. Lean back over it and breathe out, then come up.
 3. **Ramp-up sets, first main lift:** 40-50% ×8 → 60-70% ×5 → 80-85% ×2-3 → working sets.
 4. **Ramp-up sets, second main lift:** 60% ×5 → 80% ×3 → working sets.
 
@@ -340,7 +342,7 @@ In the app: open an exercise and tap **Swap for today**.
 
 | If you can't do… | Use instead |
 |---|---|
-| Leg Press | Single-leg leg press · dumbbell reverse lunge · high-box step-up |
+| Leg Press | Single-leg leg press (also if your hips twist) · dumbbell reverse lunge · high-box step-up |
 | Barbell Row | Chest-supported T-bar row · seal row · machine row |
 | Standing Overhead Press | Seated dumbbell shoulder press · machine shoulder press |
 | Pull-up | Assisted pull-up · band-assisted pull-up · lat pulldown |
