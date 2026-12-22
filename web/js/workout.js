@@ -1,10 +1,11 @@
 // Today, the live workout, the Plan tab and session previews.
-import { state, save, plan, info, nextSession, monthOf, lastSet, bestE1rm, workouts } from './store.js';
+import { state, save, plan, info, nextSession, monthOf, lastSet, bestE1rm, isEasy, workouts } from './store.js';
 import {
-  esc, ICON, clock, dur, kg, num, firstInt, isHold, roundDown, fmt1, sheet, toast, unlockAudio,
+  esc, ICON, clock, dur, kg, num, firstInt, isHold, fmt1, sheet, toast, unlockAudio,
   dateStr, sameDay, daysBetween, scroller,
 } from './util.js';
-import { startTimer, clearTimer } from './timer.js';
+import { startTimer, clearTimer, setMini, timerPanel } from './timer.js';
+import { todaysWeights, topReps, stepBy, weightText, loggedText, noWeight } from './weights.js';
 import { weekStrip, openWorkout } from './stats.js';
 import { openSettings, sampleBanner } from './settings.js';
 
@@ -75,7 +76,7 @@ function introCard() {
       <div class="card-title">How it works</div>
       <ol>
         <li><b>Start</b> today's workout. Warm up for about 10 minutes, then work down the list.</li>
-        <li>Tap <b>${ICON.timer}</b> after each set: it starts your rest and ticks the set off. Tap an exercise to log a weight if you want to.</li>
+        <li>Tap <b>${ICON.timer}</b> after each set: it starts your rest and ticks the set off. Today's weight is filled in for you; if you used another, fix it there with − / +.</li>
         <li>Tap <b>Finish</b>. Everything is marked done and your stats update.</li>
       </ol>
       <div class="row"><button class="btn sm primary" data-act="intro-ok">Got it</button><button class="btn sm" data-act="terms">What do RIR &amp; % mean?</button></div>
@@ -172,7 +173,8 @@ function renderWorkout(root) {
   const changed = matchPlan(a, s);
   a.log = s.ex.map((x, i) => x.sets.map((_, k) => (a.log && a.log[i] && a.log[i][k]) || { w: '' }));
   a.done = a.done || {};
-  if (changed) save();
+  a.top = a.top || {};
+  if (changed || !a.filled) { fillWeights(a, s); save(); }
   const hoursOpen = (Date.now() - a.start) / 3.6e6;
   // Keep the card you had open (e.g. after a look at your stats).
   const openKey = openMemo && openMemo.id === a.start ? openMemo.key : null;
@@ -201,7 +203,7 @@ function renderWorkout(root) {
     ${s.note ? `<p class="note">${kindBadge(s.kind)} ${esc(s.note)}</p>` : ''}
     ${s.technique && !s.technique.startsWith('None') ? `<details class="note"><summary>This month: ${esc(m.title)}</summary>${esc(s.technique)}</details>` : ''}
     <details class="note warm"><summary>Warm-up · 10 min</summary>${WARMUP} <button class="link sm" data-act="terms">What are ramp-up sets?</button></details>
-    ${showTip ? `<div class="tip"><p>Tap ${ICON.timer} after each set: it starts your rest and ticks the set off. Tap a card to log a weight (optional).
+    ${showTip ? `<div class="tip"><p>Tap ${ICON.timer} after each set: it starts your rest and ticks the set off. The weight is filled in for you: fix it on the timer if you used another.
       <button class="link sm" data-act="terms">What do RIR &amp; % mean?</button></p>
       <button class="icon-btn sm" data-act="hide-tip" aria-label="Hide tip">${ICON.x}</button></div>` : ''}
     ${rows}
@@ -216,13 +218,18 @@ function renderWorkout(root) {
     const row = b.closest('.xrow');
     if (act === 'rest') {
       unlockAudio();
-      startTimer(+b.dataset.sec, tickOff(root, s, b.dataset.keys.split(',').map(Number)));
+      const idx = b.dataset.keys.split(',').map(Number);
+      const last = progress(s).next;
+      const label = tickOff(root, s, idx);
+      // That was the workout's last set: there's no rest to time, so go straight to Finish.
+      if (last && !progress(s).next) { clearTimer(); finishSheet(root, s); }
+      else startTimer(+b.dataset.sec, label, idx);
     } else if (act === 'sets') setDone(root, s, row, b.dataset.d);
     else if (act === 'hide-tip') { state.hideTip = true; save(); b.closest('.tip').remove(); }
     else if (act === 'toggle') toggleRow(root, row);
     else if (act === 'collapse') collapseRow(row);
-    else if (act === 'step') stepWeight(s, row, b.dataset.k, +b.dataset.d);
-    else if (act === 'use') writeWeight(s, row, 'all', fmtW(+b.dataset.w), null);
+    else if (act === 'step') stepWeight(s, +row.dataset.ex, b.dataset.k, +b.dataset.d);
+    else if (act === 'use') writeWeight(s, +row.dataset.ex, 'all', fmtW(+b.dataset.w));
     else if (act === 'per' || act === 'same') switchMode(s, row, act === 'per');
     else if (act === 'finish') finishSheet(root, s);
     else if (act === 'terms') openTerms();
@@ -243,7 +250,7 @@ function renderWorkout(root) {
     let v = inp.value.replace(/[^\d.,]/g, '').replace(/([.,]\d*)[.,]/g, '$1').slice(0, 5);
     if (num(v) > 999) v = '999';
     if (v !== inp.value) inp.value = v;
-    writeWeight(s, inp.closest('.xrow'), inp.dataset.k, v, inp);
+    writeWeight(s, +inp.closest('.xrow').dataset.ex, inp.dataset.k, v, inp);
   };
 
   // Keyboard "next"/"done": jump to the next set's box, or close the keyboard.
@@ -266,21 +273,31 @@ function matchPlan(a, s) {
   if (a.names && a.names.join('|') === names.join('|')) return false;
   if (!a.names) {
     const fits = Array.isArray(a.log) && a.log.length === s.ex.length && s.ex.every((x, i) => a.log[i]?.length === x.sets.length);
-    if (!fits) { a.log = null; a.done = {}; a.per = {}; }
+    if (!fits) { a.log = null; a.done = {}; a.per = {}; a.top = {}; }
   } else {
     const from = names.map((n) => a.names.indexOf(n));
-    const old = { log: a.log || [], done: a.done || {}, per: a.per || {} };
+    const old = { log: a.log || [], done: a.done || {}, per: a.per || {}, top: a.top || {} };
     a.log = from.map((j) => (j >= 0 ? old.log[j] : null));
     a.done = {};
     a.per = {};
+    a.top = {};
     from.forEach((j, i) => {
       if (j < 0) return;
       if (old.done[j] != null) a.done[i] = old.done[j];
       if (old.per[j] != null) a.per[i] = old.per[j];
+      if (old.top[j]) a.top[i] = true;
     });
   }
   a.names = names;
   return true;
+}
+
+// Fill the empty boxes with today's weights, once: what you clear stays clear.
+function fillWeights(a, s) {
+  s.ex.forEach((x, i) => todaysWeights(x, s).forEach((w, k) => {
+    if (w != null && a.log[i][k].w === '') Object.assign(a.log[i][k], { w: fmtW(w), auto: true });
+  }));
+  a.filled = true;
 }
 
 // ---- exercise cards: what it trains, glanceable chips, a round timer.
@@ -294,9 +311,9 @@ function timerButton(sec, keys, n) {
     <span class="tround-ic">${ICON.timer}</span><small>${restLabel(sec)}</small>${dots(n)}</button>`;
 }
 
-function chips(rx) {
+function chips(rx, meta) {
   const [main, ...rest] = rx.split(' · ');
-  return `<b class="xc main">${esc(main.replace(/×/g, ' × '))}</b>${rest.map((c) => `<span class="xc">${esc(c)}</span>`).join('')}`;
+  return `<b class="xc main">${esc(main.replace(/×/g, ' × '))}</b><span class="xmeta">${meta}</span>${rest.map((c) => `<span class="xc">${esc(c)}</span>`).join('')}`;
 }
 
 function supersetHead(s, members) {
@@ -347,8 +364,8 @@ function paint(root, s) {
     const val = row.querySelector('.sd-val');
     if (val) {
       val.textContent = `${b.d} of ${b.n}`;
-      row.querySelector('[data-d="-1"]').disabled = b.d <= 0;
-      row.querySelector('[data-d="1"]').disabled = b.d >= b.n;
+      row.querySelector('[data-act="sets"][data-d="-1"]').disabled = b.d <= 0;
+      row.querySelector('[data-act="sets"][data-d="1"]').disabled = b.d >= b.n;
     }
     const tog = row.querySelector('.sd-toggle');
     if (tog) {
@@ -414,7 +431,6 @@ function glideTo(root, key) {
   s.scrollTo({ top: Math.max(0, s.scrollTop + r.top - top - 10), behavior: 'smooth' });
 }
 
-const STEP = 2.5;
 const fmtW = (v) => fmt1(Math.round(v * 10) / 10);
 
 // Per-set mode: on when the sets have different targets (top set + back-offs)
@@ -427,31 +443,27 @@ function perMode(x, i) {
   return pcts.size > 1 || typed.size > 1;
 }
 
-function suggestions(x, inf) {
-  const last = lastSet(inf.name);
-  const best = x.slot === 'M' && inf.lift !== 'pullup' ? bestE1rm(inf.lift) : null;
-  return { last: last ? last.w : null, best, perSet: x.sets.map((t) => (t.pct && best ? roundDown(t.pct * best) : null)) };
-}
-
 function stepper(k, value, ph, small, label) {
   return `
     <div class="stepper ${small ? 'sm' : ''}">
-      <button class="stp" data-act="step" data-k="${k}" data-d="-${STEP}" aria-label="Minus ${STEP} kg">−</button>
+      <button class="stp" data-act="step" data-k="${k}" data-d="-1" aria-label="Less weight">−</button>
       <label class="kgbox"><input class="in" data-k="${k}" inputmode="decimal" autocomplete="off" enterkeyhint="done"
         placeholder="${esc(ph || '–')}" value="${esc(value)}" aria-label="${esc(label)}">${small ? '' : '<span>kg</span>'}</label>
-      <button class="stp" data-act="step" data-k="${k}" data-d="${STEP}" aria-label="Plus ${STEP} kg">+</button>
+      <button class="stp" data-act="step" data-k="${k}" data-d="1" aria-label="More weight">+</button>
     </div>`;
 }
 
-// Grey numbers are suggestions only; white numbers are what gets saved.
-function weightLogger(x, i, inf) {
+// The boxes start filled with today's weights; what they show is what gets saved.
+function weightLogger(x, i, inf, s) {
   const log = state.active.log[i];
-  const sg = suggestions(x, inf);
+  const today = todaysWeights(x, s);
+  const last = lastSet(inf);
+  const pctOf = x.sets.some((t) => t.pct) && inf.lift !== 'pullup' ? bestE1rm(inf.lift) : null;
   const n = x.sets.length;
   const added = inf.lift === 'pullup' ? ' · added weight' : '';
   if (perMode(x, i)) {
     const rows = x.sets.map((t, k) => {
-      const ph = sg.perSet[k] != null ? fmtW(sg.perSet[k]) : sg.last != null ? fmtW(sg.last) : '';
+      const ph = today[k] != null ? fmtW(today[k]) : '';
       return `
         <div class="wrow">
           <span class="set-n">${k + 1}</span>
@@ -463,14 +475,17 @@ function weightLogger(x, i, inf) {
       <div class="wlog">
         <div class="wl-head"><span>Weight per set <small>kg${added}</small></span>${n > 1 ? '<button class="link sm" data-act="same">Same for all</button>' : ''}</div>
         ${rows}
-        ${sg.best ? `<p class="ex-hint">Grey numbers are suggestions from your e1RM of ${Math.round(sg.best)} kg. Tap − or + to use one.</p>` : ''}
+        ${pctOf ? `<p class="ex-hint">Filled in from your e1RM of ${Math.round(pctOf)} kg.</p>` : ''}
       </div>`;
   }
-  const sugg = sg.perSet.find((v) => v != null);
-  const ph = sugg != null ? fmtW(sugg) : sg.last != null ? fmtW(sg.last) : '';
+  const sugg = today.find((v) => v != null) ?? null;
+  const ph = sugg != null ? fmtW(sugg) : '';
+  // Only when there's a choice to make.
   const chips = [];
-  if (sg.last != null) chips.push(`<button class="chip" data-act="use" data-w="${sg.last}">Last ${fmtW(sg.last)} kg</button>`);
-  if (sugg != null && sugg !== sg.last) chips.push(`<button class="chip" data-act="use" data-w="${sugg}">Suggested ${fmtW(sugg)} kg</button>`);
+  if (last && last.w !== sugg) {
+    chips.push(`<button class="chip" data-act="use" data-w="${last.w}">Last ${weightText(inf, last.w)}</button>`);
+    if (sugg != null) chips.push(`<button class="chip" data-act="use" data-w="${sugg}">Today ${weightText(inf, sugg)}</button>`);
+  }
   return `
     <div class="wlog">
       <div class="wl-head"><span>Weight <small>${n > 1 ? `same for all ${n} sets` : 'kg'}${added}</small></span></div>
@@ -491,12 +506,12 @@ function exRow(x, i, open = false) {
         <div class="grow">
           <div class="xeyebrow"><span class="xtag ${tagCls(x)}">${x.label}</span>${esc(eyebrow)}${x.spec ? ' <span class="star">★ V-taper</span>' : ''}${x.group ? '' : ` ${stateTags}`}</div>
           <div class="xname">${esc(inf.name)}</div>
-          <div class="xchips">${chips(x.rx)}<span class="xmeta">${metaHtml(log, lastSet(inf.name))}</span></div>
+          <div class="xchips">${chips(x.rx, noWeight(x) ? '' : metaHtml(inf, log))}</div>
         </div>
         ${x.group ? `<span class="tround solo">${dots(x.sets.length)}</span>` : timerButton(x.rest, i, x.sets.length)}
       </div>
       <div class="xbody" ${open ? '' : 'hidden'}>
-        ${inf.bw ? '<p class="bw-note">Bodyweight exercise, nothing to log.</p>' : weightLogger(x, i, inf)}
+        ${noWeight(x) ? '<p class="bw-note">Bodyweight exercise, nothing to log.</p>' : weightLogger(x, i, inf, plan.byId[state.active.sid])}
         <p class="cue">${esc(inf.cue)} <button class="link sm" data-act="terms">What do RIR &amp; % mean?</button></p>
         ${setsCtl(x.sets.length)}
         <button class="btn sm close-btn" data-act="collapse">Close</button>
@@ -504,50 +519,104 @@ function exRow(x, i, open = false) {
     </div>`;
 }
 
-function metaHtml(log, last) {
-  const typed = log.map((e) => num(e.w)).filter((w) => w != null);
-  const parts = [];
-  if (typed.length) {
-    const lo = Math.min(...typed), hi = Math.max(...typed);
-    parts.push(`<span class="today-w">Today ${lo === hi ? fmt1(hi) : `${fmt1(lo)}-${fmt1(hi)}`} kg</span>`);
-  }
-  if (last) parts.push(`<span>Last ${fmt1(last.w)} kg</span>`);
-  return parts.join('');
+// Today's weight, and what it was last time if that's less.
+function metaHtml(inf, log) {
+  const now = loggedText(inf, log);
+  const last = lastSet(inf);
+  const top = Math.max(...log.map((e) => num(e.w) ?? -1));
+  if (!now) return last ? `<span>Last ${weightText(inf, last.w)}</span>` : '';
+  return `<span class="today-w">${now}</span>${last && top > last.w ? `<span>↑ from ${weightText(inf, last.w)}</span>` : ''}`;
 }
 
-// Save a weight. 'all' sets every set; a single set also fills the empty
-// (or auto-filled) sets below it, so what you see in white is what's saved.
-function writeWeight(s, row, k, v, src) {
-  const i = +row.dataset.ex, log = state.active.log[i], sets = s.ex[i].sets;
+// Save a weight. 'all' sets every set; a single set also carries down to the sets
+// below it with the same target and weight, unless you've set those yourself.
+function writeWeight(s, i, k, v, src) {
+  const log = state.active.log[i], sets = s.ex[i].sets;
   if (k === 'all') log.forEach((e) => { e.w = v; e.auto = false; });
   else {
-    const kk = +k;
-    log[kk].w = v;
-    log[kk].auto = false;
-    // Only copy down into sets with the same target (never top set -> back-offs).
-    for (let j = kk + 1; j < log.length; j++) {
-      if ((sets[j].pct ?? 0) !== (sets[kk].pct ?? 0)) break;
-      if (log[j].w !== '' && !log[j].auto) break;
-      log[j].w = v;
-      log[j].auto = v !== '';
+    const was = log[+k].w;
+    Object.assign(log[+k], { w: v, auto: false });
+    for (let j = +k + 1; j < log.length; j++) {
+      if ((sets[j].pct ?? 0) !== (sets[+k].pct ?? 0) || !(log[j].w === '' || (log[j].auto && log[j].w === was))) break;
+      Object.assign(log[j], { w: v, auto: true });
     }
   }
   save();
+  const row = document.querySelector(`#view .xrow[data-ex="${i}"]`); // not there while you're on another tab
+  if (!row) return;
   row.querySelectorAll('.in').forEach((el) => {
-    if (el === src) return;
-    el.value = el.dataset.k === 'all' ? log[0].w : log[+el.dataset.k].w;
+    if (el !== src) el.value = el.dataset.k === 'all' ? log[0].w : log[+el.dataset.k].w;
   });
-  row.querySelector('.xmeta').innerHTML = metaHtml(log, lastSet(info(s.ex[i]).name));
+  row.querySelector('.xmeta').innerHTML = metaHtml(info(s.ex[i]), log);
 }
 
-// − / +: the first tap on an empty box takes the suggestion, then steps 2.5 kg.
-function stepWeight(s, row, k, d) {
-  const log = state.active.log[+row.dataset.ex];
-  const inp = row.querySelector(`.in[data-k="${k}"]`);
-  const cur = num(k === 'all' ? log[0].w : log[+k].w);
-  const base = num(inp.placeholder);
-  const v = cur == null ? (base ?? Math.max(0, d)) : Math.max(0, Math.min(999, cur + d));
-  writeWeight(s, row, k, fmtW(v), null);
+// − / +: the first tap on an empty box takes the suggestion, if there is one.
+function stepWeight(s, i, k, dir) {
+  const inf = info(s.ex[i]);
+  const cur = num(state.active.log[i][k === 'all' ? 0 : +k].w);
+  const v = cur != null ? stepBy(inf, cur, dir) : todaysWeights(s.ex[i], s)[k === 'all' ? 0 : +k] ?? stepBy(inf, 0, dir);
+  writeWeight(s, i, k, fmtW(v));
+}
+
+// ---- logging on the rest timer: the phone is in your hand and that screen is open
+// anyway. − / + if you used another weight; after an exercise's last set, one tap if
+// every set got to the top of the range (heavier next time), and what's next.
+const activeSession = () => state.active && plan.byId[state.active.sid];
+
+function topChip(x, i, s, act) {
+  const reps = topReps(x, s);
+  if (reps == null) return '';
+  const a = state.active, inf = info(x), on = !!a.top[i];
+  const w = Math.max(...a.log[i].map((e) => num(e.w) ?? -1));
+  if (w < 0) return ''; // no weight, nothing to raise
+  if (act === 'data-act') return `<button class="chip topchip" data-act="top" data-ex="${i}" aria-pressed="${on}">${on ? '✓ ' : ''}All ${reps}</button>`;
+  return `<button class="chip topchip" data-p="top" data-ex="${i}" aria-pressed="${on}">${on
+    ? `✓ Next time ${weightText(inf, stepBy(inf, w, 1))}` : `Got ${reps} on every set`}</button>`;
+}
+
+timerPanel({
+  draw(ids) {
+    const s = activeSession(), a = state.active;
+    if (!s || !a.filled) return '';
+    const rows = ids.filter((i) => s.ex[i] && !noWeight(s.ex[i])).map((i) => {
+      const x = s.ex[i], inf = info(x), n = x.sets.length, d = Math.min(n, a.done[i] || 0);
+      const k = perMode(x, i) ? Math.max(0, d - 1) : 'all';
+      const w = num(a.log[i][k === 'all' ? 0 : k].w);
+      const name = ids.length > 1 ? `<div class="tl-name">${esc(inf.name)}</div>` : '';
+      const data = `data-ex="${i}" data-k="${k}"`;
+      return `<div class="tl-row">${name}${w == null
+        ? `<button class="btn tl-add" data-p="open" ${data}>${inf.lift === 'pullup' ? 'Add weight' : 'Set weight'}</button>`
+        : `<div class="tl-step">
+            <button class="stp" data-p="step" ${data} data-d="-1" aria-label="Less weight">−</button>
+            <button class="tl-w" data-p="open" ${data} aria-label="Type the weight">${weightText(inf, w)}</button>
+            <button class="stp" data-p="step" ${data} data-d="1" aria-label="More weight">+</button>
+          </div>`}${d >= n ? topChip(x, i, s) : ''}</div>`;
+    });
+    const p = progress(s);
+    let next = '';
+    if (p.next && ids.every((i) => (a.done[i] || 0) >= s.ex[i].sets.length)) {
+      const x = s.ex[+p.next.key], w = loggedText(info(x), a.log[+p.next.key]);
+      next = `<div class="tl-next">Next: <b>${esc(info(x).name)}</b>${w ? ` · ${w}` : ''}</div>`;
+    }
+    return rows.join('') + next;
+  },
+  act(b) {
+    const s = activeSession(), i = +b.dataset.ex;
+    if (!s) return;
+    if (b.dataset.p === 'step') stepWeight(s, i, b.dataset.k, +b.dataset.d);
+    else if (b.dataset.p === 'top') { state.active.top[i] = !state.active.top[i]; save(); }
+    else if (b.dataset.p === 'open') { setMini(true); openCard(i); }
+  },
+});
+
+// Show an exercise's card, opened, to type its weight.
+function openCard(i) {
+  if (location.hash !== '#/today') { openMemo = { id: state.active.start, key: String(i) }; location.hash = '#/today'; return; }
+  const root = document.getElementById('view');
+  const row = root.querySelector(`.xrow[data-ex="${i}"]`);
+  if (!row) return;
+  if (!row.classList.contains('open')) toggleRow(root, row);
+  row.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 function switchMode(s, row, per) {
@@ -595,16 +664,17 @@ function summarize(s) {
   let sets = 0, vol = 0, reps = 0, logged = 0;
   const ex = s.ex.map((x, i) => {
     const inf = info(x);
+    const top = !!a.top?.[i]; // got to the top of the range on every set
     const done = x.sets.map((t, k) => {
       const w = num(a.log[i][k].w);
-      const r = isHold(t.reps) ? null : firstInt(t.reps) || null;
+      const r = isHold(t.reps) ? null : (top && topReps(x, s)) || firstInt(t.reps) || null;
       sets += 1;
       if (r) reps += r;
       if (w != null) logged += 1;
       if (w && r) vol += w * r;
       return { w, r };
     });
-    return { n: inf.name, lift: inf.lift || null, m: inf.muscles, sets: done };
+    return { n: inf.name, lift: inf.lift || null, m: inf.muscles, sets: done, ...(top ? { top } : {}) };
   });
   const durSec = Math.min(Math.round((Date.now() - a.start) / 1000), 4 * 3600);
   return { ex, sets, vol: Math.round(vol), reps, logged, dur: durSec };
@@ -612,25 +682,37 @@ function summarize(s) {
 
 const statBox = (label, value) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
 
+// Finish: one look at the weights. They're already filled in, so usually it's one tap.
 function finishSheet(root, s) {
-  const sum = summarize(s);
-  const p = progress(s);
+  const a = state.active, p = progress(s);
+  const list = s.ex.map((x, i) => ({ x, i, inf: info(x) })).filter((e) => !noWeight(e.x));
+  const row = ({ x, i, inf }) => {
+    const w = loggedText(inf, a.log[i]);
+    return `<div class="rv-row"><span class="rv-name">${esc(inf.name)}</span>
+      <button class="rv-w ${w ? '' : 'none'}" data-act="fix" data-ex="${i}" aria-label="Change the weight">${w || 'Add kg'}</button>
+      ${topChip(x, i, s, 'data-act') || '<i></i>'}</div>`;
+  };
+  const eg = list.map(({ x, i, inf }) => (loggedText(inf, a.log[i]) ? topReps(x, s) : null)).find((r) => r != null);
   const sh = sheet(`
     <h3>Finish workout?</h3>
-    <p class="muted">${p.next
-      ? `${p.full} of ${p.list.length} ticked off. Finishing marks all ${s.ex.length} exercises as done.`
-      : 'Everything is ticked off. Nice work.'}</p>
-    <div class="stat-grid">
-      ${statBox('Duration', dur(sum.dur))}${statBox('Exercises', s.ex.length)}
-      ${statBox('Sets', sum.sets)}${statBox('Volume', sum.vol ? `${kg(sum.vol)} kg` : '–')}
-    </div>
+    <p class="muted">${p.next ? `${p.full} of ${p.list.length} ticked off. Finishing marks all ${s.ex.length} exercises as done.` : 'Everything is ticked off. Nice work.'}
+      ${eg ? `Got ${eg} reps on every set? Tap <b>All ${eg}</b> and next time starts heavier.` : ''}</p>
+    <div class="review">${list.map(row).join('')}</div>
     <button class="btn primary big" data-act="save">${ICON.check}<span>Finish &amp; save</span></button>
     <button class="btn ghost" data-act="close">Keep going</button>`);
   sh.el.onclick = (ev) => {
     const b = ev.target.closest('[data-act]');
     if (!b) return;
+    const act = b.dataset.act, i = +b.dataset.ex;
+    if (act === 'top') {
+      a.top[i] = !a.top[i];
+      save();
+      b.outerHTML = topChip(s.ex[i], i, s, 'data-act');
+      return;
+    }
     sh.close();
-    if (b.dataset.act === 'save') saveWorkout(root, s, sum);
+    if (act === 'save') saveWorkout(root, s, summarize(s));
+    else if (act === 'fix') openCard(i);
   };
 }
 
@@ -640,7 +722,7 @@ function saveWorkout(root, s, sum) {
   const changes = sum.ex.map((x) => {
     const top = Math.max(...x.sets.map((st) => st.w || 0));
     if (!top) return null;
-    const prev = lastSet(x.n);
+    const prev = lastSet({ name: x.n, lift: x.lift });
     const best = Math.max(0, ...state.workouts.flatMap((w) => w.ex.filter((e) => e.n === x.n).flatMap((e) => e.sets.map((st) => st.w || 0))));
     return { n: x.n, top, prev: prev ? prev.w : null, pr: best > 0 && top > best };
   }).filter(Boolean);
@@ -668,7 +750,8 @@ function saveWorkout(root, s, sum) {
       </div>
       ${changes.length ? `<div class="changes"><div class="card-title">Weights today</div>${changes.map((c) => {
         const d = c.prev == null ? null : Math.round((c.top - c.prev) * 10) / 10;
-        const tag = c.pr ? '<span class="pr">New best</span>'
+        const tag = isEasy(w.kind) ? '<span class="muted">easy week</span>'
+          : c.pr ? '<span class="pr">New best</span>'
           : d == null ? '<span class="muted">first time</span>'
           : d > 0 ? `<span class="up">↑ ${fmt1(d)} kg</span>` : d < 0 ? `<span class="down">↓ ${fmt1(-d)} kg</span>` : '<span class="muted">same as last</span>';
         return `<div class="chg"><span>${esc(c.n)}</span><b>${fmt1(c.top)} kg</b>${tag}</div>`;

@@ -2,7 +2,8 @@
 // down, beeps, and closes by itself. "Hide" shrinks it to a small pill (tap
 // the pill to bring it back) so a long timer never blocks the workout. It
 // stores an end timestamp, so it keeps counting if iOS backgrounds or closes
-// the app, and keeps the screen awake while it runs.
+// the app, and keeps the screen awake while it runs. Under the ring it shows
+// the set's weight (from workout.js), so logging needs no other screen.
 import { state, save } from './store.js';
 import { clock, beep, ICON } from './util.js';
 
@@ -25,10 +26,22 @@ async function keepAwake(on) {
   } catch (e) { lock = null; } finally { pending = false; }
 }
 
-export function startTimer(sec, label = 'Rest') {
+// What's under the ring: draw(ids) returns markup for the exercises just done, and
+// act(button) handles a tap on one of its [data-p] buttons.
+let panel = null, drawn = null;
+export const timerPanel = (p) => { panel = p; };
+function drawPanel(el, t) {
+  drawn = t.id;
+  const html = (panel && t.ex && panel.draw(t.ex)) || '';
+  el.querySelector('.t-log').innerHTML = html;
+  el.classList.toggle('logging', !!html);
+}
+
+// ex: the exercises (by position) whose set you just did.
+export function startTimer(sec, label = 'Rest', ex = null) {
   // Close the keyboard first, otherwise it can cover the timer buttons.
   if (document.activeElement && document.activeElement.matches('input, select')) document.activeElement.blur();
-  state.timer = { end: Date.now() + sec * 1000, total: sec, label, rang: false, mini: false };
+  state.timer = { end: Date.now() + sec * 1000, total: sec, label, rang: false, mini: false, ex, id: Date.now() };
   save();
   tick();
 }
@@ -49,7 +62,7 @@ function adjust(delta) {
   tick();
 }
 
-function setMini(mini) {
+export function setMini(mini) {
   if (!state.timer) return;
   state.timer.mini = mini;
   save();
@@ -67,6 +80,7 @@ function build(el) {
         </svg>
         <div class="t-time"></div>
       </div>
+      <div class="t-log"></div>
       <div class="t-btns">
         <button data-t="-15" aria-label="Minus 15 seconds">−15</button>
         <button data-t="x" class="t-skip">Skip</button>
@@ -75,6 +89,12 @@ function build(el) {
     </div>
     <button class="t-mini" data-t="show" aria-label="Show timer">${ICON.timer}<span class="t-mini-label"></span><b class="t-mini-time"></b></button>`;
   el.onclick = (ev) => {
+    const p = ev.target.closest('[data-p]');
+    if (p) {
+      panel.act(p);
+      if (state.timer) drawPanel(el, state.timer);
+      return;
+    }
     const b = ev.target.closest('[data-t]');
     if (!b) return;
     const t = b.dataset.t;
@@ -107,6 +127,7 @@ export function tick() {
     return;
   }
   if (!el.dataset.built) build(el);
+  if (drawn !== t.id) drawPanel(el, t);
   el.hidden = false;
   keepAwake(true);
   const over = left <= 0;

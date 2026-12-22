@@ -262,6 +262,23 @@ details.note[open] summary { margin-bottom: 6px; }
 .t-track { fill: none; stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 7; }
 .t-prog { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.5s linear; }
 .t-time { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(64px, 22vw, 96px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+/* Under the ring: the set's weight, one tap after the last set, and what's next. */
+.t-log { display: grid; gap: 14px; margin-bottom: 22px; }
+.t-log:empty { display: none; }
+#timer.logging .t-ring { width: min(70vw, 300px, 36vh); }
+#timer.logging .t-time { font-size: clamp(52px, 19vw, 84px); }
+/* Two weights (the abs pair that's both weighted): a smaller ring, so it fits a small phone. */
+#timer.logging:has(.tl-row + .tl-row) .t-ring { width: min(56vw, 240px, 25vh); }
+#timer.logging:has(.tl-row + .tl-row) .t-time { font-size: clamp(40px, 14vw, 62px); }
+.tl-row { display: grid; gap: 10px; justify-items: center; }
+.tl-name { font-size: 14px; font-weight: 600; color: var(--muted); }
+.tl-step { display: grid; grid-template-columns: 52px minmax(150px, auto) 52px; align-items: center; }
+.tl-step .stp { height: 52px; font-size: 26px; font-weight: 500; line-height: 1; }
+.tl-w { height: 52px; font-size: 26px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.topchip { height: 44px; padding: 0 20px; font-size: 16px; }
+.topchip[aria-pressed="true"] { --g-fill: var(--lg-fill); --g-lit: color-mix(in srgb, var(--lg-fill) 85%, #000); --g-hover: var(--lg-fill); color: var(--accent-ink); font-weight: 700; }
+.tl-next { font-size: 15px; color: var(--muted); }
+.tl-next b { color: var(--text); }
 .t-btns { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; }
 .t-btns button { height: 60px; font-weight: 700; font-size: 19px; }
 #timer.over .t-time { color: var(--accent-2); }
@@ -538,6 +555,14 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .terms { margin: 0; display: grid; gap: 12px; }
 .terms dt { font-weight: 700; color: var(--accent-2); }
 .terms dd { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
+/* Finish: the weights at a glance. */
+.review { display: grid; margin: 0 0 16px; }
+.rv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 78px; gap: 10px; align-items: center; min-height: 52px; border-top: 1px solid var(--line); }
+.rv-row:first-child { border-top: 0; }
+.rv-name { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.rv-w { min-height: 44px; font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
+.rv-w.none { color: var(--accent-2); }
+.rv-row .topchip { height: 36px; padding: 0; font-size: 14px; }
 .changes { text-align: left; background: var(--card); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }
 .changes .card-title { margin-bottom: 8px; }
 .chg { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
@@ -569,7 +594,7 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .xchips .xmeta { display: contents; }
 .xc, .xchips .xmeta span { padding: 4px 9px; border-radius: 8px; background: var(--card2); color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.25; }
 .xc.main { color: var(--text); font-size: 15px; font-weight: 800; }
-.xchips .xmeta .today-w { background: var(--accent-soft); color: var(--accent-2); }
+.xchips .xmeta .today-w { background: var(--accent-soft); color: var(--accent-2); font-size: 15px; font-weight: 800; }
 .tround { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--accent-2); }
 .tround-ic { width: 48px; height: 48px; display: grid; place-items: center; }
 .tround-ic .ic { width: 22px; height: 22px; }

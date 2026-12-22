@@ -735,7 +735,7 @@ def app_session(m, k, day, wk, kind):
 
 EXERCISES = {}
 # Pure bodyweight moves: the app shows no weight logger for these.
-BODYWEIGHT = re.compile(r"^(Hanging Knee Raise|Hanging Leg Raise \(straight|Toes-to-Bar|Reverse Crunch|"
+BODYWEIGHT = re.compile(r"^(Hanging Knee Raise|Plank Shoulder Tap|Hanging Leg Raise \(straight|Toes-to-Bar|Reverse Crunch|"
                         r"Incline Reverse Crunch|Side Plank|Hollow Body Hold|Dragon Flag|L-Sit|"
                         r"Kneeling Ab Wheel|Ab Wheel Rollout)")
 
