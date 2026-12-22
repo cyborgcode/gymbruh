@@ -297,12 +297,37 @@ const HOP_RISE = [
 ];
 const HOP_LAND = .15;""")
 
+# refraction.ts: the rim light, for speed only (the pictures are the same, byte for
+# byte). rimMap worked out every pixel of a glass, though only its outline is lit, so a
+# row now skips from one side to the other. And paintRim is in two steps, rimOf (measure
+# the glass, draw its rim) and lay it on, so a page with many can measure them all before
+# it changes any: changing one makes the browser work out the page's styles again before
+# it can measure the next.
+rim = cut(1890, 2014, '// src/internal/refraction.ts', '}')
+rim = swap(rim, """	for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+		const x = (column + .5) / columns * width - halfWidth;
+		const y = (row + .5) / rows * height - halfHeight;""", """	const side = Math.ceil((Math.max(corner, 2 * RIM_WIDTH) + 1) / width * columns);
+	for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+		const y = (row + .5) / rows * height - halfHeight;
+		if (column === side && column < columns - side && halfHeight - Math.abs(y) > 2 * RIM_WIDTH) column = columns - side;
+		const x = (column + .5) / columns * width - halfWidth;""")
+rim = swap(rim, """function paintRim(element) {""", """function rimOf(element) {""")
+rim = swap(rim, """	element.style.setProperty("--lg-rim", url);
+	element.setAttribute("data-rim", "");
+}""", """	return url;
+}
+function paintRim(element, url = rimOf(element)) {
+	if (!url) return;
+	element.style.setProperty("--lg-rim", url);
+	element.setAttribute("data-rim", "");
+}""")
+
 parts = [
     cut(23, 106, '// src/internal/spring.ts', '}'),
     press,
     cut(218, 239, '// src/internal/svg.ts', '}'),
     cut(240, 1103, '// src/internal/lens.ts', '}'),
-    cut(1890, 2014, '// src/internal/refraction.ts', '}'),
+    rim,
     cut(2015, 2040, 'const repaints', '}'),
     cut(2041, 2072, 'function whenIdle', 'const refractsBackdrop'),
     cut(2172, 2355, 'const SELECTION_PROPERTIES', '}'),
@@ -336,9 +361,11 @@ js = f"""/*
  * handlers, and the effects of Menu, Slider and Switch are functions
  * (attachMenu, attachSlider, attachSwitch) of the refs they read. For speed,
  * attach() paints the bar once per frame and steps its label lens's bend in
- * twentieths. And a tab bar's tap is an iPhone's: a quick tap lifts the
- * selection into the lens, carries it to the tab and sets it down, on its own,
- * after the page the tap opens has drawn; the lens follows the finger only once
+ * twentieths, rimMap skips a glass's unlit middle, and paintRim's measuring
+ * (rimOf) can be done apart from its painting. And a tab bar's tap is an
+ * iPhone's: a quick tap lifts the selection into the lens, carries it to the
+ * tab and sets it down, on its own, after the page the tap opens has drawn; the
+ * lens follows the finger only once
  * a press is held or moves. Nothing else. (Don't shrink a lens filter's region
  * to the lens: Safari then draws the start of the label row inside the lens.)
  *
@@ -350,6 +377,7 @@ js = f"""/*
 export {{
 	presser,
 	paintRim,
+	rimOf,
 	onThemeChange,
 	refractsBackdrop,
 	fitBackdropLens,

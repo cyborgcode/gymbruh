@@ -16,7 +16,7 @@
 // or call the functions below yourself: tabBar, segmentedControl,
 // switchControl, slider, inputField, menu.
 import {
-  presser, paintRim, onThemeChange, refractsBackdrop, fitBackdropLens, fitSelection,
+  presser, paintRim, rimOf, onThemeChange, refractsBackdrop, fitBackdropLens, fitSelection,
   attach, attachMenu, attachSlider, attachSwitch, GLASS, TAB_LENS, SEGMENT_LENS, TRAVEL,
 } from './glisse.js';
 
@@ -72,6 +72,29 @@ function unfit(el) {
 function fitGlass(el) {
   paintRim(el);
   if (settings.bend && refractsBackdrop()) fitBackdropLens(el, GLASS);
+}
+
+// The rim's light and edge come from the theme, so a change of theme repaints them:
+// after the page has been drawn in its new colours (the difference is a hair of light,
+// so nothing waits for it). They're drawn in the same small slices, then all laid on
+// together, so the page is redrawn once.
+let repainting = 0;
+function repaintRims() {
+  const rims = new Map();
+  const left = [...fits];
+  const id = ++repainting; // a newer change of theme starts over
+  const some = () => {
+    if (id !== repainting) return;
+    const until = performance.now() + 8;
+    while (left.length && performance.now() < until) {
+      const [el, how] = left.shift();
+      if (!el.isConnected) continue;
+      if (how === fitGlass) rims.set(el, rimOf(el)); else how(el);
+    }
+    if (left.length) setTimeout(some, 0);
+    else rims.forEach((rim, el) => paintRim(el, rim));
+  };
+  requestAnimationFrame(() => setTimeout(some, 0));
 }
 
 // ---------------------------------------------------------------- the press
@@ -743,8 +766,7 @@ function start() {
   window.addEventListener('blur', () => pressing && pressing.end());
   window.addEventListener('hashchange', follow);
   window.addEventListener('popstate', follow);
-  // The rim's light and edge come from the theme, so a change of theme repaints them.
-  onThemeChange(() => { for (const [el, how] of fits) how(el); });
+  onThemeChange(repaintRims);
   const begin = () => {
     new MutationObserver((records) => {
       for (const record of records) {

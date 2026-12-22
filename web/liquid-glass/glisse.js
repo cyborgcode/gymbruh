@@ -13,9 +13,11 @@
  * handlers, and the effects of Menu, Slider and Switch are functions
  * (attachMenu, attachSlider, attachSwitch) of the refs they read. For speed,
  * attach() paints the bar once per frame and steps its label lens's bend in
- * twentieths. And a tab bar's tap is an iPhone's: a quick tap lifts the
- * selection into the lens, carries it to the tab and sets it down, on its own,
- * after the page the tap opens has drawn; the lens follows the finger only once
+ * twentieths, rimMap skips a glass's unlit middle, and paintRim's measuring
+ * (rimOf) can be done apart from its painting. And a tab bar's tap is an
+ * iPhone's: a quick tap lifts the selection into the lens, carries it to the
+ * tab and sets it down, on its own, after the page the tap opens has drawn; the
+ * lens follows the finger only once
  * a press is held or moves. Nothing else. (Don't shrink a lens filter's region
  * to the lens: Safari then draws the start of the label row inside the lens.)
  *
@@ -1140,9 +1142,11 @@ function rimMap({ width, height, radius }, shine, density, edge = [
 	const halfHeight = height / 2;
 	const corner = clamp$2(radius, 0, Math.min(halfWidth, halfHeight));
 	const half = .5 / density;
+	const side = Math.ceil((Math.max(corner, 2 * RIM_WIDTH) + 1) / width * columns);
 	for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
-		const x = (column + .5) / columns * width - halfWidth;
 		const y = (row + .5) / rows * height - halfHeight;
+		if (column === side && column < columns - side && halfHeight - Math.abs(y) > 2 * RIM_WIDTH) column = columns - side;
+		const x = (column + .5) / columns * width - halfWidth;
 		const depth = -distance(x, y, halfWidth, halfHeight, corner);
 		if (depth < -half || depth > 2 * RIM_WIDTH) continue;
 		const qx = Math.abs(x) - halfWidth + corner;
@@ -1200,7 +1204,7 @@ function parseColour(context, colour) {
 }
 const rims = /* @__PURE__ */ new Map();
 let palette;
-function paintRim(element) {
+function rimOf(element) {
 	const style = getComputedStyle(element);
 	const shape = shapeOf(element, style);
 	palette ??= document.createElement("canvas").getContext("2d");
@@ -1231,6 +1235,10 @@ function paintRim(element) {
 		url = `url("${canvas.toDataURL()}")`;
 		rims.set(key, url);
 	}
+	return url;
+}
+function paintRim(element, url = rimOf(element)) {
+	if (!url) return;
 	element.style.setProperty("--lg-rim", url);
 	element.setAttribute("data-rim", "");
 }
@@ -2265,6 +2273,7 @@ function attachSwitch({ ref, bedRef, insetRef, fillRef, insetFillRef, thumbRef, 
 export {
 	presser,
 	paintRim,
+	rimOf,
 	onThemeChange,
 	refractsBackdrop,
 	fitBackdropLens,

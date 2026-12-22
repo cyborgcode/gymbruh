@@ -103,10 +103,14 @@ function wire(sh) {
     }
   };
 
+  // The knob slides first and the page changes as it lands: redrawing the whole page is
+  // the heaviest thing the app does, and done at once it held the knob still.
+  let landing;
   sh.el.querySelector('#lightToggle').onchange = (ev) => {
     state.light = ev.target.checked;
     save();
-    applyAppearance();
+    clearTimeout(landing);
+    landing = setTimeout(applyAppearance, KNOB_SLIDE);
   };
 
   sh.el.querySelector('#importFile').onchange = async (ev) => {
@@ -127,6 +131,8 @@ function wire(sh) {
   };
 }
 
+const KNOB_SLIDE = 200; // ms
+
 // Light or dark: Glisse's glass and the app's colours follow data-theme on <html>.
 // The page's head does the same before anything is drawn (index.html), so the app
 // opens in the right one; iOS reads the status bar's style when the app opens.
@@ -137,6 +143,9 @@ export function applyAppearance() {
   meta('theme-color', light ? '#f2f2f7' : '#000000');
   meta('color-scheme', light ? 'light' : 'dark');
   meta('apple-mobile-web-app-status-bar-style', light ? 'default' : 'black');
+  // Everything changes at once. Buttons and fields fade when pressed, and would fade
+  // to their new colour too, behind the rest of the page.
+  document.getAnimations?.().forEach((a) => { if (a.transitionProperty && !a.currentTime) a.finish(); });
 }
 
 export function removeSample(sh) {
