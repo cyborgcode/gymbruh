@@ -57,6 +57,9 @@ html[data-theme="light"] {
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* Hidden is hidden, whatever display a rule gives the element (the minimised timer's
+   once kept a finished rest on the screen). */
+[hidden] { display: none !important; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 /* The content scrolls inside #scroller (the kit's lg-scroller), because iOS won't
    hide the page's scroll indicator but hides an element's. The page itself stays a
@@ -248,7 +251,6 @@ details.note[open] summary { margin-bottom: 6px; }
 }
 #timer.over { --tm: 46%; }
 #timer:not(.mini) { touch-action: none; overscroll-behavior: contain; } /* drags stay on the timer (see timer.js) */
-#timer[hidden] { display: none; }
 .t-card {
   width: 100%; max-width: 440px; height: 100%; text-align: center;
   display: flex; flex-direction: column;

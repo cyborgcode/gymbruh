@@ -122,8 +122,11 @@ export function tick() {
   const t = state.timer;
   if (!t) {
     el.hidden = true;
+    el.classList.remove('mini', 'over', 'late');
     return;
   }
+  // A rest belongs to a workout: without one (discarded, or data replaced) it goes too.
+  if (!state.active) { clearTimer(); return; }
   const left = (t.end - Date.now()) / 1000;
   if (left < -1.6 && !t.late) {
     // Over. If you were here to see it, it just closes; if you were away (phone locked,
