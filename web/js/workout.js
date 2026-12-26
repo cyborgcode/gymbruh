@@ -4,7 +4,7 @@ import {
   esc, ICON, clock, dur, kg, num, firstInt, isHold, fmt1, sheet, toast, unlockAudio,
   dateStr, sameDay, daysBetween, scroller,
 } from './util.js';
-import { startTimer, clearTimer, setMini, timerPanel } from './timer.js';
+import { startTimer, clearTimer, setMini, tapHidden, timerPanel } from './timer.js';
 import { todaysWeights, topReps, stepBy, weightText, loggedText, noWeight } from './weights.js';
 import { weekStrip, openWorkout } from './stats.js';
 import { openSettings, sampleBanner, backupDue, exportData } from './settings.js';
@@ -192,14 +192,16 @@ function renderWorkout(root) {
   const showTip = state.workouts.length < 2 && !state.hideTip;
 
   root.innerHTML = `
-    <header class="top sticky wk-head">
-      <div class="grow"><div class="eyebrow">${esc(s.title)} · Month ${s.month}</div><h1 class="h2 clamp2">${esc(s.dayName)}</h1></div>
+    <header class="top sticky wk-head" aria-live="off">
+      <button class="wk-rest" data-act="timer"></button>
+      <div class="grow"><div class="eyebrow"><span class="wk-when">${esc(s.title)} · Month ${s.month}</span><span class="wk-rl"></span></div><h1 class="h2 clamp2">${esc(s.dayName)}</h1></div>
       <div class="wk-side">
         <div class="elapsed" id="elapsed">${clock((Date.now() - a.start) / 1000)}</div>
+        <div class="wk-rt"></div>
         <small class="wk-count"></small>
         <button class="btn sm primary wk-finish" data-act="finish">${ICON.check}<span>Finish</span></button>
       </div>
-      <div class="wk-bar" aria-hidden="true"><i></i></div>
+      <div class="wk-bar" aria-hidden="true"><i></i><b></b></div>
     </header>
     ${hoursOpen >= 5 ? `<div class="stale"><p>This workout was started ${Math.floor(hoursOpen)} hours ago. Finished it?</p>
       <div class="row"><button class="btn sm primary" data-act="finish">Finish it</button><button class="btn sm" data-act="discard">Discard</button></div></div>` : ''}
@@ -226,6 +228,7 @@ function renderWorkout(root) {
     if (!b) return;
     const act = b.dataset.act;
     const row = b.closest('.xrow');
+    if (act === 'timer') { tapHidden(); return; }
     if (act === 'rest') {
       unlockAudio();
       const idx = b.dataset.keys.split(',').map(Number);

@@ -340,7 +340,6 @@ select { flex: 1; height: 40px; color: var(--text); border: 0; padding: 0 14px; 
 #toast span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #toast button { flex: none; color: var(--accent-2); font-weight: 700; padding: 4px 2px; }
 #toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-body:has(#timer.mini:not([hidden])) #toast { bottom: calc(var(--tab) + var(--safe-b) + 74px - var(--lg-viewport-bottom, 0px)); }
 body.typing #toast { bottom: 16px; }
 
 /* ---------- stats & history */
@@ -494,28 +493,24 @@ svg text { font-family: inherit; }
 /* Keep an opened exercise clear of the pinned header and the tab bar. */
 .xrow { scroll-margin-top: 120px; scroll-margin-bottom: calc(var(--tab) + var(--safe-b) + 20px); }
 /* While typing: no tab bar, header scrolls normally (iOS moves pinned UI around the keyboard). */
-body.typing #tabbar, body.typing #timer.mini { display: none; }
+body.typing #tabbar { display: none; }
 body.typing .top.sticky { position: relative; }
 .stale { background: rgba(255, 159, 10, 0.12); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
 .stale p { margin: 0 0 10px; color: var(--warn); font-size: 14px; font-weight: 600; }
 .stale .row { display: flex; gap: 8px; }
 .stale .btn { flex: 1; }
-/* Minimised timer: a small pill above the tab bar; tap to open it again. */
+/* Hidden timer on the other tabs: a small pill at the top right, beside the title
+   and under the small line above it. */
 .t-mini { display: none; }
-#timer.mini {
-  inset: auto 0 calc(var(--tab) + var(--safe-b) + 12px - var(--lg-viewport-bottom, 0px)) 0; padding: 0 12px; background: none;
-  backdrop-filter: none; -webkit-backdrop-filter: none; display: flex; justify-content: flex-end; pointer-events: none; animation: none;
-}
+#timer.mini { inset: calc(var(--lg-viewport-top, 0px) + var(--safe-t) + var(--top-pad) + 20px) 16px auto auto; background: none; animation: none; }
 #timer.mini .t-card { display: none; }
 #timer.mini .t-mini {
-  pointer-events: auto; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px;
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
   color: var(--text); font-size: 15px; font-weight: 600;
 }
 #timer.mini .t-mini .ic { width: 18px; height: 18px; color: var(--accent-2); }
-#timer.mini .t-mini b { font-size: 18px; font-variant-numeric: tabular-nums; color: var(--accent-2); }
+#timer.mini .t-mini b { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-2); }
 #timer.mini.over .t-mini b, #timer.mini.over .t-mini .ic { color: var(--accent-ink); }
-body:has(#timer.mini:not([hidden])) #view { padding-bottom: calc(var(--tab) + var(--safe-b) + 90px); }
-body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab) + var(--safe-b) + 84px); }
 
 /* ---------- weight logger: − / + steppers, one-tap chips, optional per-set */
 .wlog { margin: 2px 0 4px; }
@@ -647,6 +642,19 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .wk-head.all .wk-finish { display: inline-flex; }
 .wk-bar { flex-basis: 100%; height: 4px; border-radius: 2px; background: var(--card2); overflow: hidden; }
 .wk-bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--accent); transition: width 0.35s ease; }
+/* A hidden rest takes over the header (js/timer.js): which set, the time left, and the
+   bar running out. It keeps the header's height, and a tap anywhere opens the timer. */
+.wk-rl, .wk-rt, .wk-rest, .wk-bar b { display: none; }
+.wk-head.resting .wk-when, .wk-head.resting .elapsed, .wk-head.resting .wk-bar i, .wk-head.all .wk-rt { display: none; }
+.wk-head.resting .wk-rl { display: inline; color: var(--accent-2); }
+.wk-head.resting:not(.all) .wk-rt { display: block; margin: -4px 0 4px; height: 25.2px; line-height: 25.2px; font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--accent-2); }
+.wk-head.late:not(.all) .wk-rt { font-size: 22px; }
+.wk-head.over:not(.late) .wk-rt { animation: pulse 0.5s ease-in-out 2; }
+.wk-head.resting .wk-rest { display: block; position: absolute; inset: 0; }
+.wk-head.resting .wk-finish { z-index: 1; }
+.wk-head.resting .wk-bar { height: 6px; margin: -1px 0; border-radius: 3px; }
+.wk-head.resting .wk-bar b { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: transform 0.5s linear; }
+.wk-head.over:not(.late) .wk-bar b { transition-duration: 0.25s; }
 .xrow, .ssgroup { scroll-margin-top: 120px; }
 
 /* First workouts only: a short tip you can close. */

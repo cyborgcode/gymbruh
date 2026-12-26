@@ -39,6 +39,7 @@ function route() {
   // Dot on the Today tab while a workout is in progress.
   tabbar.querySelector('[data-tab="today"]').classList.toggle('live', !!state.active);
   renderedDay = dkey(new Date());
+  tick(); // a hidden rest shows in the workout's header, or a pill on the other tabs
 }
 let renderedDay = '';
 

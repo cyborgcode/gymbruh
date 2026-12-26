@@ -1,6 +1,7 @@
 // Rest timer popup. Tap an exercise's ⏱ button: the overlay opens, counts
-// down, beeps, and closes by itself. "Hide" shrinks it to a small pill (tap
-// the pill to bring it back) so a long timer never blocks the workout. It
+// down, beeps, and closes by itself. "Hide" moves it into the workout's header
+// (tap that to bring it back; a small pill at the top on the other tabs) so a
+// long timer never blocks the workout. It
 // stores an end timestamp, so it keeps counting if iOS backgrounds or closes
 // the app, and keeps the screen awake while it runs. Under the dial it shows
 // the set's weight (from workout.js), so logging needs no other screen.
@@ -82,6 +83,36 @@ export function setMini(mini) {
   tick();
 }
 
+// A tap on the hidden timer: opens it again, or dismisses "Rest ended".
+export function tapHidden() {
+  if (state.timer?.late) clearTimer(); else setMini(false);
+}
+
+// Where a hidden rest shows: in the workout's header (its markup is in workout.js), where
+// the progress bar becomes the rest running out, or as a pill on the other tabs. part is
+// how much of the rest is left, 1 to 0. With no rest to show, the header is its own again.
+function drawHidden(el, rest) {
+  const head = document.querySelector('.wk-head');
+  if (head) {
+    head.classList.toggle('resting', !!rest);
+    head.classList.toggle('over', !!rest?.over);
+    head.classList.toggle('late', !!rest?.late);
+  }
+  if (!rest) return;
+  el.hidden = !!head;
+  const action = rest.late ? 'Dismiss' : 'Show timer';
+  if (head) {
+    head.querySelector('.wk-rl').textContent = head.classList.contains('all') ? `${rest.label} · ${rest.time}` : rest.label; // Finish has the time's place
+    head.querySelector('.wk-rt').textContent = rest.time;
+    head.querySelector('.wk-bar b').style.transform = `translateX(${((rest.part - 1) * 100).toFixed(2)}%)`;
+    head.querySelector('.wk-rest').setAttribute('aria-label', action);
+  } else {
+    el.querySelector('.t-mini').setAttribute('aria-label', action);
+    el.querySelector('.t-mini-label').textContent = rest.label.split(' · ')[0];
+    el.querySelector('.t-mini-time').textContent = rest.time;
+  }
+}
+
 function build(el) {
   el.innerHTML = `
     <div class="t-card" data-theme="dark" role="timer">
@@ -105,9 +136,9 @@ function build(el) {
     const b = ev.target.closest('[data-t]');
     if (!b) return;
     const t = b.dataset.t;
-    if (t === 'x' || state.timer?.late) clearTimer();
+    if (t === 'x') clearTimer();
     else if (t === 'hide') setMini(true);
-    else if (t === 'show') setMini(false);
+    else if (t === 'show') tapHidden();
     else adjust(+t);
   };
   // Full screen, the timer keeps a finger's drag to itself: otherwise it reaches the
@@ -140,6 +171,7 @@ export function tick() {
   if (!t) {
     el.hidden = true;
     el.classList.remove('mini', 'over', 'late');
+    drawHidden(el, null);
     return;
   }
   // A rest belongs to a workout: without one (discarded, or data replaced) it goes too.
@@ -156,25 +188,26 @@ export function tick() {
   if (t.late && Date.now() - t.late > LATE_SHOW) { clearTimer(); return; }
   if (!el.dataset.built) build(el);
   el.classList.toggle('late', !!t.late);
-  const pill = el.querySelector('.t-mini');
-  pill.setAttribute('aria-label', t.late ? 'Dismiss' : 'Show timer');
   if (t.late) {
-    el.hidden = false;
     el.classList.add('mini', 'over');
     keepAwake(false);
-    el.querySelector('.t-mini-label').textContent = 'Rest ended';
-    el.querySelector('.t-mini-time').textContent = `${clock(-left)} ago`;
+    drawHidden(el, { label: 'Rest ended', time: `${clock(-left)} ago`, part: 0, over: true, late: true });
     return;
   }
   if (drawn !== t.id) drawPanel(el, t);
-  el.hidden = false;
   keepAwake(true);
   const over = left <= 0;
   el.classList.toggle('over', over);
   el.classList.toggle('mini', !!t.mini);
   el.querySelector('.t-label').textContent = over ? 'Rest done' : t.label;
-  el.querySelector('.t-mini-label').textContent = over ? 'Done' : t.label.split(' · ')[0];
-  el.querySelector('.t-mini-time').textContent = over ? 'Go!' : clock(Math.ceil(left));
+  if (t.mini) {
+    drawHidden(el, over ? { label: 'Rest done', time: 'Go!', part: 1, over }
+      : { label: t.label.split(' · ').slice(0, 2).join(' · '), time: clock(Math.ceil(left)), part: Math.min(1, (left * 1000) / (t.end - t.id)) }); // t.id: when it started
+    if (!over && left < 0.5) setTimeout(tick, left * 1000 + 5); // rings on time here too
+  } else {
+    el.hidden = false;
+    drawHidden(el, null);
+  }
   if (over) {
     setHands(el, 0);
     setTime(el, 'Go!');
