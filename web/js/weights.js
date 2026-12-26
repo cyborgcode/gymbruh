@@ -9,7 +9,7 @@ const mean = (rx) => { const m = rx.match(/(\d+)(?:-(\d+))?%/); return m ? (+m[1
 const snap = (w) => roundDown(w, w < 10 ? 1 : 2.5);
 const isTest = (x, s) => x.slot === 'M' && (s.kind === 'test' || s.kind === 'final');
 
-const isCarry = (reps) => /^\d+(-\d+)?\s*m\b/.test(reps); // "20 m/side"
+export const isCarry = (reps) => /^\d+(-\d+)?\s*m\b/.test(reps); // "20 m/side"
 
 // Nothing to log: a bodyweight exercise, or a weighted one's bodyweight weeks.
 export const noWeight = (x) => info(x).bw || /\(bodyweight\)/.test(x.sets[0].reps);

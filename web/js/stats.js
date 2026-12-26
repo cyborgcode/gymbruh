@@ -3,9 +3,9 @@ import { state, save, plan, workouts, nextSession } from './store.js';
 import { sampleBanner } from './settings.js';
 import {
   esc, ICON, MON, MONTH_LONG, DOW1, dur, kg, clock, sod, sow, addDays, dkey, fromKey, daysBetween,
-  timeStr, dateStr, shortDate, sheet, seg, e1rm, fmt1, toast, scroller,
+  timeStr, dateStr, shortDate, sheet, e1rm, fmt1, toast, scroller,
 } from './util.js';
-import { redraw } from './glass.js';
+import { redraw, segmentedHTML as seg } from './glass.js'; // its buttons carry data-seg / data-val
 import { bodyMap } from './bodymap.js';
 
 const GROUPS = {

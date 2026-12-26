@@ -1,6 +1,7 @@
-// Settings sheet: plan position, offline status, backup, reset, light mode.
+// Settings sheet: plan position, offline status, Duet, backup, reset, light mode.
 import { state, save, plan, replaceState, BACKUP_KEY } from './store.js';
-import { sheet, toast, dkey, shortDate, ICON } from './util.js';
+import { sheet, toast, dkey, shortDate, timeStr, ICON } from './util.js';
+import { connect, connected, connection, disconnect, upToDate } from './sync.js';
 
 const rerender = () => window.dispatchEvent(new Event('rerender'));
 
@@ -36,6 +37,14 @@ function body() {
       <small>Workouts, timers, weight logging and stats all run on your phone with no internet. Open the app online now and then to get updates.</small>
     </div>
 
+    <div class="field">
+      <div class="switch-head">
+        <label for="duetToggle">Connect to Duet</label>
+        <input type="checkbox" id="duetToggle" data-lg-switch ${connected() ? 'checked' : ''}>
+      </div>
+      <div id="duetInfo">${duetInfo()}</div>
+    </div>
+
     <div class="field split">
       <div>
         <span>Backup</span>
@@ -54,6 +63,27 @@ function body() {
     <button class="btn danger" data-act="reset">Reset all data</button>
 
     <p class="muted small center">GymBruh · 12-month strength &amp; aesthetics plan</p>`;
+}
+
+// What Duet can see, and how to add it there. The key is shown as dots: it opens your workouts.
+function duetInfo(busy) {
+  if (busy) return '<small>Connecting…</small>';
+  if (!connected()) return "<small>Lets Claude's Duet read your plan, workouts and weights. It puts a private copy online, and it can't change anything here.</small>";
+  const { at, address } = connection();
+  const row = (what, label, value) => `<div class="copy-row"><div><b>${label}</b><span class="one-line">${value}</span></div>
+    <button class="btn sm" data-act="copy" data-what="${what}" aria-label="Copy the ${label.toLowerCase()}">Copy</button></div>`;
+  const day = dkey(at) === dkey(new Date()) ? 'today' : shortDate(at);
+  return `
+    <div class="offline-status ${upToDate() ? 'ok' : ''}">${upToDate() ? ICON.check : ICON.info}<span>${upToDate() ? `Up to date · sent ${day} at ${timeStr(at)}` : 'New workouts are sent when you have internet'}</span></div>
+    ${row('address', 'Address', address.replace('https://', ''))}
+    ${row('key', 'Key', 'gb_••••••••••••')}
+    <ol class="steps">
+      <li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Claude's connectors</a>, then <b>Add</b> → <b>Add custom connector</b>.</li>
+      <li>Paste the address, then <b>Continue</b>.</li>
+      <li>For the sign-in, choose <b>API key</b>, paste the key, and send it as <b>Authorization: Bearer</b>.</li>
+      <li>Tap <b>Add</b>, then ask “What's my next workout?”</li>
+    </ol>
+    <small>Anyone with the key can read your workouts, so keep it to yourself. Turning this off deletes the online copy and ends the key.</small>`;
 }
 
 // Is a complete offline copy of this version stored on the phone?
@@ -76,6 +106,7 @@ async function showOfflineStatus(sh) {
 
 function wire(sh) {
   showOfflineStatus(sh);
+  wireDuet(sh);
   sh.el.onclick = async (ev) => {
     const b = ev.target.closest('[data-act]');
     if (!b) return;
@@ -93,9 +124,17 @@ function wire(sh) {
     }
     if (act === 'sample-off') removeSample(sh);
     if (act === 'export' && await exportData()) sh.el.querySelector('#backupNote').textContent = backupNote();
+    if (act === 'copy') {
+      const what = b.dataset.what;
+      try {
+        await navigator.clipboard.writeText(connection()[what]);
+        toast(what === 'key' ? 'Key copied' : 'Address copied');
+      } catch (e) { toast("Couldn't copy it"); }
+    }
     if (act === 'reset') {
-      if (!confirm('Delete all workouts and progress on this phone?')) return;
+      if (!confirm(`Delete all workouts and progress on this phone${connected() ? ', and the copy for Duet' : ''}?`)) return;
       if (!confirm('Are you sure? This cannot be undone.')) return;
+      if (connected()) disconnect();
       localStorage.removeItem(BACKUP_KEY);
       replaceState({});
       sh.close();
@@ -129,6 +168,42 @@ function wire(sh) {
       toast('That file is not a GymBruh backup');
     }
   };
+}
+
+// Turning Duet on needs internet, for the first copy; if that fails the switch goes back.
+function wireDuet(sh) {
+  const toggle = sh.el.querySelector('#duetToggle');
+  const draw = (busy) => {
+    sh.el.querySelector('#duetInfo').innerHTML = duetInfo(busy);
+    sh.el.querySelector('#backupNote').textContent = backupNote();
+  };
+  const turn = (on) => { toggle.checked = on; toggle.dispatchEvent(new Event('change')); };
+  let busy = false;
+  toggle.onchange = async () => {
+    if (busy || toggle.checked === connected()) return;
+    if (!toggle.checked) {
+      const gone = disconnect();
+      draw();
+      toast(await gone ? 'Off. The online copy is deleted' : "Off. The online copy goes when you're online");
+      return;
+    }
+    if (state.sample) { turn(false); toast('Remove the sample data first'); return; }
+    busy = true;
+    draw(true);
+    let error = null;
+    await connect().catch((e) => { error = e; });
+    busy = false;
+    draw();
+    if (error) {
+      toast(navigator.onLine ? "Couldn't connect. Try again later" : 'You need internet to turn this on');
+      turn(false);
+    } else toggle.onchange(); // switched back while it was connecting
+  };
+  const synced = () => {
+    if (!sh.el.isConnected) window.removeEventListener('synced', synced);
+    else if (!busy) draw();
+  };
+  window.addEventListener('synced', synced);
 }
 
 const KNOB_SLIDE = 200; // ms
@@ -172,7 +247,7 @@ export function sampleBanner() {
 }
 
 const MONTH = 28 * 864e5;
-const backupNote = () => `Your workouts are stored only on this phone. ${state.backedUp ? `Last backup: ${shortDate(state.backedUp)}.` : 'No backup yet.'}`;
+const backupNote = () => `${connected() ? "Duet's copy can't bring your workouts back: a backup can." : 'Your workouts are stored only on this phone.'} ${state.backedUp ? `Last backup: ${shortDate(state.backedUp)}.` : 'No backup yet.'}`;
 
 // Time to ask for a backup (on the finish screen)? About once a month: four weeks after
 // the last one, or your first workout, or the last "Not now".

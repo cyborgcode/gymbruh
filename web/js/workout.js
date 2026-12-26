@@ -9,6 +9,7 @@ import { todaysWeights, topReps, stepBy, weightText, loggedText, noWeight } from
 import { weekStrip, openWorkout } from './stats.js';
 import { openSettings, sampleBanner, backupDue, exportData } from './settings.js';
 import { liveSession, swapOptions } from './swap.js';
+import { connected } from './sync.js';
 
 const KIND = { deload: 'Deload', test: 'Test week', final: 'Final assessment', flex: 'Flex week' };
 const rerender = () => window.dispatchEvent(new Event('rerender'));
@@ -808,7 +809,7 @@ function saveWorkout(root, s, sum) {
         ${statBox('Sets', w.sets)}${statBox('Volume', w.vol ? `${kg(w.vol)} kg` : '–')}
       </div>
       ${s.day === 'A' ? '<div class="stretch"><b>Before you go: chest stretch, 30 s per side</b><small>Forearm on a door frame, then step through until you feel it across your chest.</small></div>' : ''}
-      ${backupDue() ? `<div class="backup-ask"><p><b>Save a backup?</b> Your ${state.workouts.length} ${state.workouts.length === 1 ? 'workout is' : 'workouts are'} only on this phone.</p>
+      ${backupDue() ? `<div class="backup-ask"><p><b>Save a backup?</b> Your ${state.workouts.length} ${state.workouts.length === 1 ? 'workout is' : 'workouts are'} only on this phone${connected() ? " (Duet's copy can't bring them back)" : ''}.</p>
         <div class="row"><button class="btn sm primary" data-act="backup">Save a backup</button><button class="btn sm" data-act="backup-later">Not now</button></div></div>` : ''}
       ${changes.length ? `<div class="changes"><div class="card-title">Weights today</div>${changes.map((c) => {
         const d = c.prev == null ? null : Math.round((c.top - c.prev) * 10) / 10;

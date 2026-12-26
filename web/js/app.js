@@ -6,6 +6,7 @@ import { tick } from './timer.js';
 import { ICON, dkey, toast, scroller } from './util.js';
 import { removeSample, applyAppearance } from './settings.js';
 import { initGlass, tabBar } from './glass.js';
+import { startSync } from './sync.js';
 
 applyAppearance();
 
@@ -152,6 +153,7 @@ async function boot() {
   }
   route();
   tick();
+  startSync();
   setInterval(() => { tick(); updateElapsed(); }, 500);
 }
 

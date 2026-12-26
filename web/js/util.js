@@ -1,4 +1,5 @@
 // Small shared helpers: formatting, dates, icons, toast, bottom sheet, beep.
+// The server uses them too (server/tools.js), so nothing here may need a page on import.
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -152,9 +153,6 @@ export function sheet(html) {
 // The app scrolls inside #scroller, not the page: iOS shows the page's own scroll
 // indicator whatever CSS says, but hides an element's. Scroll through this.
 export const scroller = () => document.getElementById('scroller');
-
-// A segmented control (Glisse's, see glass.js). The buttons carry data-seg / data-val.
-export { segmentedHTML as seg } from './glass.js';
 
 // ---- sound: iOS only plays audio after a user gesture has unlocked the context
 let actx;

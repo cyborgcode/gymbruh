@@ -461,6 +461,19 @@ svg text { font-family: inherit; }
 }
 
 /* ---------- settings */
+/* A setting with its switch on the right (Connect to Duet). */
+.switch-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.switch-head label { font-weight: 600; }
+.switch-head .lg-switch { --lg-on: var(--accent); flex: none; }
+.copy-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.copy-row > div { min-width: 0; }
+.copy-row b, .copy-row span { display: block; }
+.copy-row b { font-size: 14px; }
+.copy-row span { color: var(--muted); font-size: 14px; }
+.copy-row .btn { flex: none; }
+.steps { margin: 14px 0 10px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
+.steps li + li { margin-top: 6px; }
+.steps a { color: var(--accent-2); font-weight: 600; }
 /* Backup on the left, the light mode switch on the right: headings in line, the switch
    centred on the 40px buttons, the note across both. */
 .field.split { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: end; }

@@ -30,6 +30,7 @@ export function save() {
   } catch (e) {
     console.warn('Could not save', e);
   }
+  window.dispatchEvent(new Event('saved')); // see sync.js
 }
 
 // Replace all data; light mode is a preference and is kept.
