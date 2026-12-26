@@ -2,16 +2,15 @@
 // down, beeps, and closes by itself. "Hide" shrinks it to a small pill (tap
 // the pill to bring it back) so a long timer never blocks the workout. It
 // stores an end timestamp, so it keeps counting if iOS backgrounds or closes
-// the app, and keeps the screen awake while it runs. Under the ring it shows
+// the app, and keeps the screen awake while it runs. Under the dial it shows
 // the set's weight (from workout.js), so logging needs no other screen.
 import { state, save } from './store.js';
 import { clock, beep, ICON } from './util.js';
+import { dialHTML, setHands, setTime, digits } from './dial.js';
 
 const LATE_MAX = 30 * 60;  // seconds: a rest that ended longer ago than this isn't worth telling
 const LATE_SHOW = 15000;   // how long the "Rest ended" pill stays
 
-const R = 52;
-const CIRC = 2 * Math.PI * R;
 const box = () => document.getElementById('timer');
 
 // ---- keep the screen on while a timer runs (where the browser supports it)
@@ -29,22 +28,20 @@ async function keepAwake(on) {
   } catch (e) { lock = null; } finally { pending = false; }
 }
 
-// What's under the ring: draw(ids) returns markup for the exercises just done, and
+// What's under the dial: draw(ids) returns markup for the exercises just done, and
 // act(button) handles a tap on one of its [data-p] buttons.
 let panel = null, drawn = null;
 export const timerPanel = (p) => { panel = p; };
 function drawPanel(el, t) {
   drawn = t.id;
-  const html = (panel && t.ex && panel.draw(t.ex)) || '';
-  el.querySelector('.t-log').innerHTML = html;
-  el.classList.toggle('logging', !!html);
+  el.querySelector('.t-log').innerHTML = (panel && t.ex && panel.draw(t.ex)) || '';
 }
 
 // ex: the exercises (by position) whose set you just did.
 export function startTimer(sec, label = 'Rest', ex = null) {
   // Close the keyboard first, otherwise it can cover the timer buttons.
   if (document.activeElement && document.activeElement.matches('input, select')) document.activeElement.blur();
-  state.timer = { end: Date.now() + sec * 1000, total: sec, label, rang: false, mini: false, ex, id: Date.now() };
+  state.timer = { end: Date.now() + sec * 1000, label, rang: false, mini: false, ex, id: Date.now() };
   save();
   tick();
 }
@@ -56,11 +53,23 @@ export function clearTimer() {
   tick();
 }
 
+// −15 / +15: the hands glide to their new place instead of jumping. How far they
+// still are from it, in ms.
+const GLIDE = 400;
+let glide = null;
+function gliding() {
+  const p = glide ? (performance.now() - glide.at) / GLIDE : 1;
+  if (p < 1) return glide.by * (1 - p) ** 3;
+  glide = null;
+  return 0;
+}
+
 function adjust(delta) {
   const t = state.timer;
   if (!t || t.rang) return;
+  const was = t.end + gliding();
   t.end = Math.max(Date.now(), t.end + delta * 1000);
-  t.total = Math.max(5, t.total + delta);
+  glide = { by: was - t.end, at: performance.now() };
   save();
   tick();
 }
@@ -75,15 +84,9 @@ export function setMini(mini) {
 
 function build(el) {
   el.innerHTML = `
-    <div class="t-card" role="timer">
+    <div class="t-card" data-theme="dark" role="timer">
       <div class="t-top"><span class="t-label"></span><button data-t="hide" class="t-hide">Hide</button></div>
-      <div class="t-ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="${R}" class="t-track"/>
-          <circle cx="60" cy="60" r="${R}" class="t-prog" stroke-dasharray="${CIRC.toFixed(1)}"/>
-        </svg>
-        <div class="t-time"></div>
-      </div>
+      <div class="t-face">${dialHTML()}</div>
       <div class="t-log"></div>
       <div class="t-btns">
         <button data-t="-15" aria-label="Minus 15 seconds">−15</button>
@@ -114,6 +117,20 @@ function build(el) {
     if (!el.classList.contains('mini') && ev.cancelable) ev.preventDefault();
   }, { passive: false });
   el.dataset.built = '1';
+}
+
+// Full screen, the hands and the hundredths move with every frame; tick() does the rest
+// twice a second.
+let frame = 0;
+function sweep() {
+  frame = 0;
+  const t = state.timer, el = box();
+  if (!t || t.mini || t.late || t.rang) return;
+  const left = (t.end - Date.now()) / 1000;
+  if (left <= 0) { tick(); return; } // rings on time, not at the next half second
+  setHands(el, Math.max(0, left + gliding() / 1000));
+  setTime(el, digits(left));
+  frame = requestAnimationFrame(sweep);
 }
 
 export function tick() {
@@ -153,15 +170,15 @@ export function tick() {
   el.hidden = false;
   keepAwake(true);
   const over = left <= 0;
-  const time = over ? 'Go!' : clock(Math.ceil(left));
   el.classList.toggle('over', over);
   el.classList.toggle('mini', !!t.mini);
   el.querySelector('.t-label').textContent = over ? 'Rest done' : t.label;
-  el.querySelector('.t-time').textContent = time;
   el.querySelector('.t-mini-label').textContent = over ? 'Done' : t.label.split(' · ')[0];
-  el.querySelector('.t-mini-time').textContent = time;
-  const remaining = over ? 1 : Math.max(0, Math.min(1, left / t.total)); // full ring flashes on "Go!"
-  el.querySelector('.t-prog').style.strokeDashoffset = (CIRC * (1 - remaining)).toFixed(1);
+  el.querySelector('.t-mini-time').textContent = over ? 'Go!' : clock(Math.ceil(left));
+  if (over) {
+    setHands(el, 0);
+    setTime(el, 'Go!');
+  } else if (!t.mini && !frame) sweep();
   if (over && !t.rang) {
     t.rang = true;
     t.missed = document.hidden;

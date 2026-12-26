@@ -1,5 +1,5 @@
-:root {
-  /* Teal on black; light mode is below. */
+:root, [data-theme="dark"] {
+  /* Teal on black; light mode is below. The rest timer is always dark (js/timer.js). */
   --bg: #000000;
   --card: #111113;
   --card2: #1c1c1f;
@@ -236,42 +236,44 @@ details.note[open] summary { margin-bottom: 6px; }
 .complete h1 { margin-bottom: 6px; }
 .complete .stat-grid { margin: 20px 0; text-align: left; }
 
-/* ---------- rest timer: full screen, over a gradient of the accent colour rising from
-   the bottom into the background at the top (so the status bar, the background's
-   colour, matches it). When the rest is over the gradient brightens. --tm is how
-   much accent is in it. */
+/* ---------- rest timer: full screen, the iPhone stopwatch's dial (js/dial.js) on pure
+   black in both modes, so an OLED screen is off around it. */
 #timer {
-  --tm: 30%;
   position: fixed; inset: var(--lg-viewport-top, 0px) 0 calc(0px - var(--lg-viewport-bottom, 0px)) 0; z-index: 40;
-  display: flex; justify-content: center;
-  background:
-    radial-gradient(70% 38% at 50% 44%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%),
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) var(--tm), var(--bg)) 0%, color-mix(in srgb, var(--accent) calc(var(--tm) * 0.4), var(--bg)) 54%, var(--bg) 100%);
+  display: flex; justify-content: center; background: #000;
   animation: timer-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-#timer.over { --tm: 46%; }
+/* The status bar goes black with it. */
+body:has(#timer:not(.mini):not([hidden])) #edge { background-color: #000; }
 #timer:not(.mini) { touch-action: none; overscroll-behavior: contain; } /* drags stay on the timer (see timer.js) */
 .t-card {
-  width: 100%; max-width: 440px; height: 100%; text-align: center;
+  width: 100%; max-width: 440px; height: 100%; text-align: center; color: var(--text);
   display: flex; flex-direction: column;
   padding: calc(var(--safe-t) + 22px) 24px calc(var(--safe-b) + 28px);
 }
 .t-top { display: flex; align-items: center; gap: 10px; }
 .t-label { flex: 1; min-width: 0; text-align: left; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-hide { flex: none; height: 34px; padding: 0 14px; font-size: 14px; font-weight: 700; color: var(--text); }
-.t-ring { position: relative; width: min(78vw, 340px, 44vh); aspect-ratio: 1; margin: auto; }
-.t-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.t-track { fill: none; stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 7; }
-.t-prog { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.5s linear; }
-.t-time { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(64px, 22vw, 96px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-/* Under the ring: the set's weight, one tap after the last set, and what's next. */
+/* The dial is as big as the space between the top row and what's under it allows. */
+.t-face { flex: 1; min-height: 0; margin: 14px -12px; container-type: size; display: grid; place-items: center; }
+.t-dial { --d: min(100cqw, 100cqh); position: relative; width: var(--d); height: var(--d); }
+.d-face, .d-hand { position: absolute; overflow: visible; }
+.d-face { inset: 0; width: 100%; height: 100%; }
+.d-mark { stroke: #48484a; }
+.d-mark.five { stroke: #fff; }
+.d-num { fill: #fff; font-size: 34px; text-anchor: middle; }
+.d-num.sub { font-size: 18.5px; }
+.t-time { position: absolute; left: 0; right: 0; top: 69.75%; transform: translateY(-50%); font-size: max(calc(var(--d) * 0.065), 20px); line-height: 1; color: #fff; font-variant-numeric: tabular-nums; will-change: transform; }
+/* Each hand's box is a little wider than the hand, which keeps its edges smooth as it
+   turns; its origin is the dial's centre (or the small dial's). */
+.d-hand { left: 48%; width: 4%; stroke: var(--accent); fill: var(--accent); will-change: transform; }
+.d-sec { top: -0.5%; height: 61%; transform-origin: 50% 82.787%; }
+.d-min { top: 17.625%; height: 16.5%; transform-origin: 50% 87.879%; }
+.d-min circle { stroke: none; }
+.d-pin { fill: #000; }
+/* Under the dial: the set's weight, one tap after the last set, and what's next. */
 .t-log { display: grid; gap: 14px; margin-bottom: 22px; }
 .t-log:empty { display: none; }
-#timer.logging .t-ring { width: min(70vw, 300px, 36vh); }
-#timer.logging .t-time { font-size: clamp(52px, 19vw, 84px); }
-/* Two weights (the abs pair that's both weighted): a smaller ring, so it fits a small phone. */
-#timer.logging:has(.tl-row + .tl-row) .t-ring { width: min(56vw, 240px, 25vh); }
-#timer.logging:has(.tl-row + .tl-row) .t-time { font-size: clamp(40px, 14vw, 62px); }
 .tl-row { display: grid; gap: 10px; justify-items: center; }
 .tl-name { font-size: 14px; font-weight: 600; color: var(--muted); }
 .tl-step { display: grid; grid-template-columns: 52px minmax(150px, auto) 52px; align-items: center; }
@@ -283,8 +285,9 @@ details.note[open] summary { margin-bottom: 6px; }
 .tl-next b { color: var(--text); }
 .t-btns { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; }
 .t-btns button { height: 60px; font-weight: 700; font-size: 19px; }
-#timer.over .t-time { color: var(--accent-2); }
-#timer.over .t-ring { animation: pulse 0.5s ease-in-out 2; }
+#timer.over .t-time { color: var(--accent); font-size: max(calc(var(--d) * 0.1), 26px); font-weight: 700; }
+#timer.over .d-mark.five { stroke: var(--accent); }
+#timer.over .t-dial { animation: pulse 0.5s ease-in-out 2; }
 @keyframes pulse { 50% { transform: scale(1.04); } }
 @keyframes timer-in { from { transform: translateY(24px); opacity: 0; } }
 
@@ -725,8 +728,8 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
    press and tab bar. These rules put it on the app's controls and place the
    tab bar.
    ===================================================================== */
+:root, [data-theme="dark"] { --lg-fill: var(--accent); } /* Glisse's accent is the theme's */
 :root {
-  --lg-fill: var(--accent); /* Glisse's accent is the theme's */
   /* The tab bar is Glisse's icon bar, compact and icons only (see #tabbar). */
   --tb-h: 50px;
   /* 21px above the bottom on an iPhone with a home indicator, as iOS's own tab bar */
