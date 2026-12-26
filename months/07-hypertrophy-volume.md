@@ -74,7 +74,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 6 | Seated Leg Curl | 3×12-15 | RIR 1 | 60 s | Lean your torso forward a little for a bigger stretch. |
 | 7 | Standing Calf Raise | 3×12-15 | RIR 1 | 60 s | 2 s pause in the full stretch at the bottom. |
 | 8a | Abs: Dragon Flag Negative | 3×3 (5 s down) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Grip the bench behind your head, body rigid, lower over 5 s. |
-| 8b | Abs: Hollow Body Hold | 3×20 s | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Lower back pressed into the floor, arms and legs long. |
+| 8b | Abs: Weighted Side Plank | 3×30 s/side + 10 kg | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on the top hip, body in one straight line. |
 
 > The two ab exercises (the same number with a letter, e.g. 7a/7b) are a **superset**: do one set of each back to back, then rest. Everything else is straight sets.
 

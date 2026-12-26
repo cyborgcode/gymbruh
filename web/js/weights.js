@@ -9,6 +9,8 @@ const mean = (rx) => { const m = rx.match(/(\d+)(?:-(\d+))?%/); return m ? (+m[1
 const snap = (w) => roundDown(w, w < 10 ? 1 : 2.5);
 const isTest = (x, s) => x.slot === 'M' && (s.kind === 'test' || s.kind === 'final');
 
+const isCarry = (reps) => /^\d+(-\d+)?\s*m\b/.test(reps); // "20 m/side"
+
 // Nothing to log: a bodyweight exercise, or a weighted one's bodyweight weeks.
 export const noWeight = (x) => info(x).bw || /\(bodyweight\)/.test(x.sets[0].reps);
 
@@ -24,7 +26,7 @@ export const stepBy = (inf, w, dir) => {
 // lifts done at a % (their weight comes from your e1RM; pull-ups can't use one, so they ask).
 export function topReps(x, s) {
   if (noWeight(x) || isEasy(s.kind) || isTest(x, s)) return null;
-  if (x.sets.some((t) => (t.pct && info(x).lift !== 'pullup') || t.reps !== x.sets[0].reps || isHold(t.reps) || /^\d+(-\d+)?\s*m\b/.test(t.reps))) return null;
+  if (x.sets.some((t) => (t.pct && info(x).lift !== 'pullup') || t.reps !== x.sets[0].reps || isHold(t.reps) || isCarry(t.reps))) return null;
   const m = x.sets[0].reps.match(/^(\d+)(?:-(\d+))?/);
   return m ? +(m[2] || m[1]) : null;
 }
@@ -49,7 +51,8 @@ export function todaysWeights(x, s) {
     if (easy) return pullup ? (was.w ? null : 0) : snap(was.w * EASY);
     const w = last.top ? stepBy(inf, was.w, 1) : was.w;
     // More reps than last time (a new block): lighter, by the same formula as the e1RM.
-    const reps = isHold(t.reps) ? 0 : firstInt(t.reps);
+    // Seconds and metres aren't reps: a longer hold or carry keeps its weight.
+    const reps = isHold(t.reps) || isCarry(t.reps) ? 0 : firstInt(t.reps);
     if (!was.r || reps <= was.r) return w;
     if (pullup) return was.w ? null : 0;
     return snap((w * (1 + was.r / 30)) / (1 + reps / 30));

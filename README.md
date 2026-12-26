@@ -11,7 +11,7 @@ A 52-week gym program: **3 days a week** (Push / Pull / Legs), **no cardio**, **
 | No deadlifts | The posterior chain is trained with back extensions and leg curls. Rows are unracked from safeties, so you never pull a bar off the floor. |
 | No hip thrusts | Glutes are trained with back extensions, the leg press and lunges or step-ups. |
 | 3 days per week | **Push / Pull / Legs**: Push (chest, shoulders, triceps), Pull (back, rear delts, biceps), Legs (quads, glutes, hamstrings, calves). Side delts get work on Push and Pull days, and abs every session. |
-| Works your abs | 2 ab exercises every session (≈ 18 hard sets a week). They progress from knee raises and planks to dragon flags, ab wheel from the feet and L-sits. |
+| Works your abs | 2 ab exercises every session (≈ 18 hard sets a week). They progress from knee raises and planks to dragon flags, ab wheel from the feet and weighted side planks. |
 | Strength | Five tracked main lifts, percentage-based periodization, two test weeks and a final assessment. |
 | Aesthetics | V-taper focus (upper chest, side delts, lats, arms, abs) with balanced legs, a specialization month and a definition phase. |
 
@@ -109,10 +109,10 @@ The five main lifts stay the same all year so you can track your strength. Acces
 
 | Quarter | Day A: Push | Day B: Pull | Day C: Legs |
 |---|---|---|---|
-| **Q1**<br>Build the Base: Foundation & Hypertrophy | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Pec Deck Fly<br>7a. Hanging Knee Raise<br>7b. Cable Crunch | 1. Barbell Row<br>2. Pull-up (add weight once 3×10 is easy)<br>3. Machine Chest-Supported Row<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Dumbbell Lateral Raise<br>7. Hammer Curl<br>8a. Kneeling Ab Wheel Rollout<br>8b. Plank Shoulder Tap | 1. Leg Press<br>2. Dumbbell Walking Lunge<br>3. Leg Extension<br>4. Standing Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Seated Calf Raise<br>8a. Reverse Crunch<br>8b. Side Plank |
+| **Q1**<br>Build the Base: Foundation & Hypertrophy | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Pec Deck Fly<br>7a. Hanging Knee Raise<br>7b. Cable Crunch | 1. Barbell Row<br>2. Pull-up (add weight once 3×10 is easy)<br>3. Machine Chest-Supported Row<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Dumbbell Lateral Raise<br>7. Hammer Curl<br>8a. Kneeling Ab Wheel Rollout<br>8b. Suitcase Carry | 1. Leg Press<br>2. Dumbbell Walking Lunge<br>3. Leg Extension<br>4. Standing Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Seated Calf Raise<br>8a. Reverse Crunch<br>8b. Side Plank |
 | **Q2**<br>Get Strong: Strength | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Barbell Press (30°)<br>4. Cable Lateral Raise<br>5. Straight-Bar Triceps Pushdown<br>6. Cable Crossover<br>7. EZ-Bar Skull Crusher<br>8a. Hanging Leg Raise (straight legs)<br>8b. Weighted Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4. Reverse Pec Deck<br>5. Hammer Curl<br>6. Dumbbell Lateral Raise<br>7. EZ-Bar Curl<br>8a. Ab Wheel Rollout (kneeling, full range)<br>8b. Suitcase Carry | 1. Leg Press<br>2. Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Seated Calf Raise<br>6. 45° Back Extension<br>7. Standing Calf Raise<br>8a. Incline Reverse Crunch<br>8b. Weighted Side Plank |
-| **Q3**<br>Build the Look: Hypertrophy & Aesthetics | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Y-Raise<br>5. Overhead Rope Triceps Extension<br>6. Low-to-High Cable Fly<br>7. Single-Arm Cable Pushdown<br>8. Lean-Away Cable Lateral Raise<br>9a. Toes-to-Bar (or Hanging Leg Raise)<br>9b. Weighted Decline Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4. Straight-Arm Cable Pulldown<br>5. Bayesian Cable Curl<br>6. Rear-Delt Cable Fly<br>7. Preacher Curl<br>8a. Ab Wheel Rollout (from feet, shortened range)<br>8b. Cable Woodchopper (high to low) | 1. Leg Press<br>2. High-Box Dumbbell Step-up<br>3. Leg Extension<br>4. Seated Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Standing Calf Raise<br>8a. Dragon Flag Negative<br>8b. Hollow Body Hold |
-| **Q4**<br>Peak & Reveal: Strength Peak & Definition | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Low-Incline Barbell Press (15-30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Weighted Dips<br>7. EZ-Bar Skull Crusher<br>8a. Weighted Hanging Leg Raise<br>8b. Heavy Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Neutral-Grip Lat Pulldown<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Machine Chest-Supported Row<br>7. EZ-Bar Curl<br>8. Dumbbell Lateral Raise<br>9a. Ab Wheel Rollout (from feet)<br>9b. Renegade Row | 1. Leg Press<br>2. Deficit Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Standing Calf Raise<br>6. 45° Back Extension<br>7. Seated Calf Raise<br>8a. Dragon Flag<br>8b. L-Sit Hold (dip bars or parallettes) |
+| **Q3**<br>Build the Look: Hypertrophy & Aesthetics | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Incline Dumbbell Press (30°)<br>4. Cable Y-Raise<br>5. Overhead Rope Triceps Extension<br>6. Low-to-High Cable Fly<br>7. Single-Arm Cable Pushdown<br>8. Lean-Away Cable Lateral Raise<br>9a. Toes-to-Bar (or Hanging Leg Raise)<br>9b. Weighted Decline Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Chest-Supported Row (T-bar or dumbbell)<br>4. Straight-Arm Cable Pulldown<br>5. Bayesian Cable Curl<br>6. Rear-Delt Cable Fly<br>7. Preacher Curl<br>8a. Ab Wheel Rollout (from feet, shortened range)<br>8b. Cable Woodchopper (high to low) | 1. Leg Press<br>2. High-Box Dumbbell Step-up<br>3. Leg Extension<br>4. Seated Calf Raise<br>5. 45° Back Extension<br>6. Seated Leg Curl<br>7. Standing Calf Raise<br>8a. Dragon Flag Negative<br>8b. Weighted Side Plank |
+| **Q4**<br>Peak & Reveal: Strength Peak & Definition | 1. Barbell Bench Press<br>2. Standing Overhead Press<br>3. Low-Incline Barbell Press (15-30°)<br>4. Cable Lateral Raise<br>5. Rope Triceps Pushdown<br>6. Weighted Dips<br>7. EZ-Bar Skull Crusher<br>8a. Weighted Hanging Leg Raise<br>8b. Heavy Cable Crunch | 1. Barbell Row<br>2. Weighted Pull-up<br>3. Neutral-Grip Lat Pulldown<br>4. Face Pull<br>5. Incline Dumbbell Curl<br>6. Machine Chest-Supported Row<br>7. EZ-Bar Curl<br>8. Dumbbell Lateral Raise<br>9a. Ab Wheel Rollout (from feet)<br>9b. Suitcase Carry | 1. Leg Press<br>2. Deficit Dumbbell Reverse Lunge<br>3. Leg Extension<br>4. Seated Leg Curl<br>5. Standing Calf Raise<br>6. 45° Back Extension<br>7. Seated Calf Raise<br>8a. Dragon Flag<br>8b. Weighted Side Plank |
 
 ## The five main lifts
 
@@ -224,17 +224,18 @@ Every session has **2 ab exercises done as a superset**, about **6 hard sets per
 
 | Quarter | Flexion (the "six-pack") | Anti-extension | Anti-rotation / lateral |
 |---|---|---|---|
-| Q1 | Hanging knee raise, cable crunch, reverse crunch | Kneeling ab wheel (partial → full range) | Plank shoulder tap, side plank |
+| Q1 | Hanging knee raise, cable crunch, reverse crunch | Kneeling ab wheel (partial → full range) | Suitcase carry, side plank |
 | Q2 | Straight-leg hanging raise, weighted cable crunch, incline reverse crunch | Full-range kneeling ab wheel with a pause | Suitcase carry, weighted side plank |
-| Q3 | Toes-to-bar, weighted decline crunch | Ab wheel from the feet (shortened range), dragon flag negatives, hollow hold | Cable woodchopper |
-| Q4 | Weighted hanging leg raise, heavy cable crunch | Ab wheel from the feet, dragon flags, L-sit | Renegade row |
+| Q3 | Toes-to-bar, weighted decline crunch | Ab wheel from the feet (shortened range), dragon flag negatives | Cable woodchopper, weighted side plank |
+| Q4 | Weighted hanging leg raise, heavy cable crunch | Ab wheel from the feet, dragon flags | Suitcase carry, weighted side plank |
 
 **Visible abs = developed muscle + low body fat.** Abs usually show at about **10-14% body fat (men)** or **18-22% (women)**. The training builds the muscle, and the Month 11-12 calorie deficit brings body fat down so you can see it.
 
 ## Warm-up (10 min)
 
 1. **Get warm:** 5 min easy bike, rower or incline walk. It's only to raise your body temperature, so keep it easy.
-2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, leg swings ×10/side, upper-back extensions on a foam roller ×10, wall slides ×10.
+2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, bird dog ×8/side, leg swings ×10/side, upper-back extensions on a foam roller ×10, wall slides ×10.
+   - *Bird dog:* on hands and knees, reach one arm and the opposite leg out long, hold 2 s. Your back doesn't move.
    - *Upper-back extensions:* roller across your shoulder blades, hands behind your head, hips on the floor. Lean back over it and breathe out, then come up.
 3. **Ramp-up sets, first main lift:** 40-50% ×8 → 60-70% ×5 → 80-85% ×2-3 → working sets.
 4. **Ramp-up sets, second main lift:** 60% ×5 → 80% ×3 → working sets.
@@ -246,7 +247,7 @@ Hard sets per muscle in a normal (non-deload) week of each month. Secondary musc
 | Muscle | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Chest | 9 | 10 | 11 | 11 | 11 | 10 | 11 | 11 | 10 | 10 | 9 | 9 |
-| Back | 10.5 | 12.5 | 13.5 | 13 | 13 | 11 | 15 | 14 | 14 | 16.5 | 15 | 15 |
+| Back | 10.5 | 12.5 | 13.5 | 13 | 13 | 11 | 15 | 14 | 14 | 15 | 13.5 | 13.5 |
 | Shoulders | 15 | 16.5 | 17 | 18 | 18 | 16.5 | 17 | 17.5 | 16.5 | 15 | 16.5 | 16.5 |
 | Biceps | 10.5 | 11.5 | 12 | 12.5 | 12.5 | 11.5 | 12 | 11 | 11.5 | 11 | 12 | 12 |
 | Triceps | 8.5 | 9.5 | 10 | 12.5 | 12.5 | 11.5 | 12 | 11 | 11.5 | 11 | 12 | 12 |

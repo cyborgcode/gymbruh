@@ -60,7 +60,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 7 | EZ-Bar Curl | 2×10-12 | RIR 2 | 60 s | Elbows still, no hip swing, 2-3 s on the way down. |
 | 8 | Dumbbell Lateral Raise | 2×10-12 | RIR 2 | 60 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
 | 9a | Abs: Ab Wheel Rollout (from feet) | 3×5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full range from the feet if you've earned it. Otherwise kneeling with a 3 s pause. |
-| 9b | Abs: Renegade Row | 3×6/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Push-up position on two dumbbells, feet wide. Row one to the hip without the hips twisting. |
+| 9b | Abs: Suitcase Carry | 3×20 m/side (heavy) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Heavy dumbbell in one hand, walk tall and don't lean. |
 
 ## Day C: Legs (quads, glutes, hamstrings, calves)
 
@@ -74,7 +74,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 6 | 45° Back Extension | 3×6-8 | RIR 2 | 2 min | Hinge at the hips with a long spine and your chest lifted, never rounded. Squeeze the glutes to rise until your body is one straight line, and hold it 2 s. Hold a plate once 3×12 is easy. |
 | 7 | Seated Calf Raise | 2×10-12 | RIR 2 | 60 s | 2 s pause at the bottom, 1 s squeeze at the top. |
 | 8a | Abs: Dragon Flag | 3×3-5 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full rep: lower under control, raise back up as one rigid piece. |
-| 8b | Abs: L-Sit Hold (dip bars or parallettes) | 3×10-15 s (tuck OK) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Shoulders pushed down, legs straight (tuck if needed). |
+| 8b | Abs: Weighted Side Plank | 3×30 s/side + 10-15 kg | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Plate on the top hip, body in one straight line. |
 
 > The two ab exercises (the same number with a letter, e.g. 7a/7b) are a **superset**: do one set of each back to back, then rest. Everything else is straight sets.
 

@@ -562,6 +562,7 @@ body:has(#timer.mini:not([hidden])) .xrow { scroll-margin-bottom: calc(var(--tab
 .wu li + li { margin-top: 8px; }
 .wu ul { margin: 4px 0 6px; padding-left: 16px; }
 .wu ul li + li { margin-top: 2px; }
+.wu small + small { margin-top: 4px; }
 .wu small { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
 /* Finish screen, Push days. */
 .stretch { text-align: left; background: var(--card); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }

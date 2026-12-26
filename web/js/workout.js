@@ -16,7 +16,7 @@ const kindBadge = (k) => (KIND[k] ? `<span class="badge ${k}">${KIND[k]}</span>`
 const tagCls = (x) => (x.slot === 'M' ? 'm' : x.slot === 'X' ? 'x' : '');
 const restLabel = (sec) => (sec < 60 ? `${sec}s` : clock(sec));
 const WARMUP = '5 min easy bike or rower, a few mobility drills, then ramp-up sets before each main lift.';
-const DRILLS = ['Band pull-aparts ×15', 'Scapular push-ups ×10', 'Cat-cow ×8', 'Leg swings ×10/side',
+const DRILLS = ['Band pull-aparts ×15', 'Scapular push-ups ×10', 'Cat-cow ×8', 'Bird dog ×8/side', 'Leg swings ×10/side',
   'Upper-back extensions on a foam roller ×10', 'Wall slides ×10'];
 
 // ------------------------------------------------------------------ Today
@@ -209,6 +209,7 @@ function renderWorkout(root) {
       <ol class="wu">
         <li>5 min easy bike or rower</li>
         <li>Mobility, one round:<ul>${DRILLS.map((d) => `<li>${d}</li>`).join('')}</ul>
+          <small>Bird dog: on hands and knees, reach one arm and the opposite leg out long, hold 2 s. Your back doesn't move.</small>
           <small>Foam roller: across your shoulder blades, hands behind your head, hips on the floor. Lean back over it, breathe out, come up.</small></li>
         <li>Ramp-up sets before each main lift. <button class="link sm" data-act="terms">What are they?</button></li>
       </ol></details>

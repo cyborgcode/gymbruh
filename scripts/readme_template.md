@@ -11,7 +11,7 @@ A 52-week gym program: **3 days a week** (Push / Pull / Legs), **no cardio**, **
 | No deadlifts | The posterior chain is trained with back extensions and leg curls. Rows are unracked from safeties, so you never pull a bar off the floor. |
 | No hip thrusts | Glutes are trained with back extensions, the leg press and lunges or step-ups. |
 | 3 days per week | **Push / Pull / Legs**: Push (chest, shoulders, triceps), Pull (back, rear delts, biceps), Legs (quads, glutes, hamstrings, calves). Side delts get work on Push and Pull days, and abs every session. |
-| Works your abs | 2 ab exercises every session (≈ 18 hard sets a week). They progress from knee raises and planks to dragon flags, ab wheel from the feet and L-sits. |
+| Works your abs | 2 ab exercises every session (≈ 18 hard sets a week). They progress from knee raises and planks to dragon flags, ab wheel from the feet and weighted side planks. |
 | Strength | Five tracked main lifts, percentage-based periodization, two test weeks and a final assessment. |
 | Aesthetics | V-taper focus (upper chest, side delts, lats, arms, abs) with balanced legs, a specialization month and a definition phase. |
 
@@ -206,17 +206,18 @@ Every session has **2 ab exercises done as a superset**, about **6 hard sets per
 
 | Quarter | Flexion (the "six-pack") | Anti-extension | Anti-rotation / lateral |
 |---|---|---|---|
-| Q1 | Hanging knee raise, cable crunch, reverse crunch | Kneeling ab wheel (partial → full range) | Plank shoulder tap, side plank |
+| Q1 | Hanging knee raise, cable crunch, reverse crunch | Kneeling ab wheel (partial → full range) | Suitcase carry, side plank |
 | Q2 | Straight-leg hanging raise, weighted cable crunch, incline reverse crunch | Full-range kneeling ab wheel with a pause | Suitcase carry, weighted side plank |
-| Q3 | Toes-to-bar, weighted decline crunch | Ab wheel from the feet (shortened range), dragon flag negatives, hollow hold | Cable woodchopper |
-| Q4 | Weighted hanging leg raise, heavy cable crunch | Ab wheel from the feet, dragon flags, L-sit | Renegade row |
+| Q3 | Toes-to-bar, weighted decline crunch | Ab wheel from the feet (shortened range), dragon flag negatives | Cable woodchopper, weighted side plank |
+| Q4 | Weighted hanging leg raise, heavy cable crunch | Ab wheel from the feet, dragon flags | Suitcase carry, weighted side plank |
 
 **Visible abs = developed muscle + low body fat.** Abs usually show at about **10-14% body fat (men)** or **18-22% (women)**. The training builds the muscle, and the Month 11-12 calorie deficit brings body fat down so you can see it.
 
 ## Warm-up (10 min)
 
 1. **Get warm:** 5 min easy bike, rower or incline walk. It's only to raise your body temperature, so keep it easy.
-2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, leg swings ×10/side, upper-back extensions on a foam roller ×10, wall slides ×10.
+2. **Mobility (one round):** band pull-aparts ×15, scapular push-ups ×10, cat-cow ×8, bird dog ×8/side, leg swings ×10/side, upper-back extensions on a foam roller ×10, wall slides ×10.
+   - *Bird dog:* on hands and knees, reach one arm and the opposite leg out long, hold 2 s. Your back doesn't move.
    - *Upper-back extensions:* roller across your shoulder blades, hands behind your head, hips on the floor. Lean back over it and breathe out, then come up.
 3. **Ramp-up sets, first main lift:** 40-50% ×8 → 60-70% ×5 → 80-85% ×2-3 → working sets.
 4. **Ramp-up sets, second main lift:** 60% ×5 → 80% ×3 → working sets.

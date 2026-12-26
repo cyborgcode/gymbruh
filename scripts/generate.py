@@ -62,6 +62,9 @@ BACK_EXT = ex("45° Back Extension", "C", {"Glutes": 1, "Hamstrings": .5},
 CHEST_ROW = ex("Chest-Supported Row (T-bar or dumbbell)", "C", {"Back": 1, "Biceps": .5},
                "Chest on the pad, squeeze the shoulder blades. No load on the lower back.")
 MACHINE_ROW = ex("Machine Chest-Supported Row", "C", {"Back": 1, "Biceps": .5}, "Full stretch forward, squeeze at the back.")
+# The sides of the trunk, twice a week all year (in months 7-9 the Pull day's is the woodchopper).
+CARRY = ex("Suitcase Carry", "X", {"Abs": 1}, "Heavy dumbbell in one hand, walk tall and don't lean.")
+SIDE_PLANK_W = ex("Weighted Side Plank", "X", {"Abs": 1}, "Plate on the top hip, body in one straight line.")
 # One leg at a time shows which one is weaker: it sets the reps.
 WEAKER_FIRST = " Weaker leg first, then the same reps with the other."
 NEUTRAL_PD = ex("Neutral-Grip Lat Pulldown", "C", {"Back": 1, "Biceps": .5},
@@ -95,9 +98,7 @@ Q1 = {
         ("8a", ex("Kneeling Ab Wheel Rollout", "X", {"Abs": 1},
                   "Ribs down, glutes tight. Roll out only as far as your lower back stays flat.",
                   abs_rx=["3×6-8 (partial range)", "3×8-10", "3×10-12 (full range)"])),
-        ("8b", ex("Plank Shoulder Tap", "X", {"Abs": 1},
-                  "High plank, feet wide. Tap the opposite shoulder slowly without letting the hips rock or twist.",
-                  abs_rx=["3×10/side", "3×12/side", "3×15/side (slow)"])),
+        ("8b", dict(CARRY, abs_rx=["3×20 m/side", "3×25 m/side", "3×30 m/side"])),
     ],
     "C": [
         ("1", LEGPRESS),
@@ -138,9 +139,7 @@ Q2 = {
         ("8a", ex("Ab Wheel Rollout (kneeling, full range)", "X", {"Abs": 1},
                   "Full extension, ribs down, glutes tight, no sagging.",
                   abs_rx=["3×10", "3×12", "4×10 + 2 s pause at full extension"])),
-        ("8b", ex("Suitcase Carry", "X", {"Abs": 1},
-                  "Heavy dumbbell in one hand, walk tall and don't lean.",
-                  abs_rx=["3×20 m/side", "3×30 m/side", "3×40 m/side"])),
+        ("8b", dict(CARRY, abs_rx=["3×20 m/side", "3×30 m/side", "3×40 m/side"])),
     ],
     "C": [
         ("1", LEGPRESS),
@@ -151,8 +150,7 @@ Q2 = {
         ("8a", ex("Incline Reverse Crunch", "X", {"Abs": 1},
                   "Head at the top of an incline bench, curl the hips up and over.",
                   abs_rx=["3×10", "3×12", "3×15"])),
-        ("8b", ex("Weighted Side Plank", "X", {"Abs": 1}, "Plate on the top hip, body in one straight line.",
-                  abs_rx=["3×30 s/side (bodyweight)", "3×30 s/side + 5 kg", "3×40 s/side + 5-10 kg"])),
+        ("8b", dict(SIDE_PLANK_W, abs_rx=["3×30 s/side (bodyweight)", "3×30 s/side + 5 kg", "3×40 s/side + 5-10 kg"])),
     ],
 }
 
@@ -199,8 +197,7 @@ Q3 = {
         ("8a", ex("Dragon Flag Negative", "X", {"Abs": 1},
                   "Grip the bench behind your head, body rigid, lower over 5 s.",
                   abs_rx=["3×3 (5 s down)", "3×4 (5 s down)", "3×5 (5 s down)"])),
-        ("8b", ex("Hollow Body Hold", "X", {"Abs": 1}, "Lower back pressed into the floor, arms and legs long.",
-                  abs_rx=["3×20 s", "3×30 s", "3×40 s"])),
+        ("8b", dict(SIDE_PLANK_W, abs_rx=["3×30 s/side + 10 kg", "3×40 s/side + 10 kg", "3×45 s/side + 10 kg"])),
     ],
 }
 
@@ -225,9 +222,7 @@ Q4 = {
         ("9a", ex("Ab Wheel Rollout (from feet)", "X", {"Abs": 1},
                   "Full range from the feet if you've earned it. Otherwise kneeling with a 3 s pause.",
                   abs_rx=["3×5", "3×6-8", "3×8"])),
-        ("9b", ex("Renegade Row", "X", {"Abs": 1, "Back": .5},
-                  "Push-up position on two dumbbells, feet wide. Row one to the hip without the hips twisting.",
-                  abs_rx=["3×6/side", "3×8/side", "3×8/side (heavier)"])),
+        ("9b", dict(CARRY, abs_rx=["3×20 m/side (heavy)", "3×30 m/side", "3×40 m/side"])),
     ],
     "C": [
         ("1", LEGPRESS),
@@ -237,8 +232,7 @@ Q4 = {
         ("6", BACK_EXT), ("7", CALF_SE),
         ("8a", ex("Dragon Flag", "X", {"Abs": 1}, "Full rep: lower under control, raise back up as one rigid piece.",
                   abs_rx=["3×3-5", "3×5", "3×5-6"])),
-        ("8b", ex("L-Sit Hold (dip bars or parallettes)", "X", {"Abs": 1}, "Shoulders pushed down, legs straight (tuck if needed).",
-                  abs_rx=["3×10-15 s (tuck OK)", "3×15-20 s", "3×20-30 s"])),
+        ("8b", dict(SIDE_PLANK_W, abs_rx=["3×30 s/side + 10-15 kg", "3×40 s/side + 10-15 kg", "3×45 s/side + 10-15 kg"])),
     ],
 }
 
@@ -740,8 +734,8 @@ def app_session(m, k, day, wk, kind):
 
 EXERCISES = {}
 # Pure bodyweight moves: the app shows no weight logger for these.
-BODYWEIGHT = re.compile(r"^(Hanging Knee Raise|Plank Shoulder Tap|Hanging Leg Raise \(straight|Toes-to-Bar|Reverse Crunch|"
-                        r"Incline Reverse Crunch|Side Plank|Hollow Body Hold|Dragon Flag|L-Sit|"
+BODYWEIGHT = re.compile(r"^(Hanging Knee Raise|Hanging Leg Raise \(straight|Toes-to-Bar|Reverse Crunch|"
+                        r"Incline Reverse Crunch|Side Plank|Dragon Flag|"
                         r"Kneeling Ab Wheel|Ab Wheel Rollout)")
 
 
@@ -858,12 +852,10 @@ SWAPS = {
     "Weighted Decline Crunch": ["Weighted Cable Crunch", "Machine Crunch", "Weighted Crunch"],
     "Kneeling Ab Wheel Rollout": _ROLL, "Ab Wheel Rollout (kneeling, full range)": _ROLL,
     "Ab Wheel Rollout (from feet, shortened range)": _ROLL, "Ab Wheel Rollout (from feet)": _ROLL,
-    "Plank Shoulder Tap": ["Dead Bug"], "Renegade Row": ["Plank Shoulder Tap", "Dead Bug"],
     "Cable Woodchopper (high to low)": ["Russian Twist", "Dead Bug"],
     "Dragon Flag Negative": ["Lying Leg Raise", "Hollow Body Rock"],
     "Dragon Flag": ["Lying Leg Raise", "Hollow Body Rock"],
-    "L-Sit Hold (dip bars or parallettes)": ["Hollow Body Hold"],
-    # Side planks, the hollow hold and the suitcase carry need nothing that can be taken.
+    # Side planks and the suitcase carry need nothing that can be taken.
 }
 # "Not in this plan" (README), and exercises since taken out of it.
 NOT_ALLOWED = re.compile(r"squat|deadlift|\brdl\b|romanian|good morning|hip thrust|glute bridge|rack pull|nordic|"

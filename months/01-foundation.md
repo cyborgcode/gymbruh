@@ -58,7 +58,7 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 6 | Dumbbell Lateral Raise | 3×12-15 | RIR 3 | 60 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
 | 7 | Hammer Curl | 3×12-15 | RIR 3 | 60 s | Neutral grip trains the brachialis for thicker arms. |
 | 8a | Abs: Kneeling Ab Wheel Rollout | 3×6-8 (partial range) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Ribs down, glutes tight. Roll out only as far as your lower back stays flat. |
-| 8b | Abs: Plank Shoulder Tap | 3×10/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | High plank, feet wide. Tap the opposite shoulder slowly without letting the hips rock or twist. |
+| 8b | Abs: Suitcase Carry | 3×20 m/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Heavy dumbbell in one hand, walk tall and don't lean. |
 
 ## Day C: Legs (quads, glutes, hamstrings, calves)
 
