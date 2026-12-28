@@ -254,9 +254,10 @@ body:has(#timer:not(.mini):not([hidden])) #edge { background-color: #000; }
 .t-top { display: flex; align-items: center; gap: 10px; }
 .t-label { flex: 1; min-width: 0; text-align: left; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-hide { flex: none; height: 34px; padding: 0 14px; font-size: 14px; font-weight: 700; color: var(--text); }
-/* The dial is as big as the space between the top row and what's under it allows. */
+/* The dial leaves black around it: four fifths of the width, or less where a short
+   screen has no room for that between the top row and what's under it. */
 .t-face { flex: 1; min-height: 0; margin: 14px -12px; container-type: size; display: grid; place-items: center; }
-.t-dial { --d: min(100cqw, 100cqh); position: relative; width: var(--d); height: var(--d); }
+.t-dial { --d: min(80cqw, 100cqh); position: relative; width: var(--d); height: var(--d); }
 .d-face, .d-hand { position: absolute; overflow: visible; }
 .d-face { inset: 0; width: 100%; height: 100%; }
 .d-mark { stroke: #48484a; }
