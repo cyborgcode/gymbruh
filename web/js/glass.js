@@ -4,9 +4,9 @@
 import { liquidGlass, tabBar as kitTabBar, segmentedHTML as kitSegmented, redraw } from '../liquid-glass/liquid-glass.js';
 
 // The app's glass controls, styled in styles.css (keep the two lists in step).
-const GLASS = '.btn:not(.ghost), .icon-btn, .stp, .chip, .tround-ic, .in, select, .t-hide, .t-btns button, .t-mini, #toast';
+const GLASS = '.btn:not(.ghost), .icon-btn, .stp, .chip, .tround-ic, .in, select, .t-mini, #toast';
 // The ones that take a press, as Glisse's Button does.
-const PRESS = '.btn:not(.ghost), .icon-btn, .stp, .chip, .tround, .t-hide, .t-btns button, .t-mini';
+const PRESS = '.btn:not(.ghost), .icon-btn, .stp, .chip, .tround, .t-mini';
 
 export function initGlass() {
   liquidGlass({

@@ -4,7 +4,7 @@ import {
   esc, ICON, clock, dur, kg, num, firstInt, isHold, fmt1, sheet, toast, unlockAudio,
   dateStr, sameDay, daysBetween, scroller,
 } from './util.js';
-import { startTimer, clearTimer, setMini, tapHidden, timerPanel } from './timer.js';
+import { startTimer, clearTimer, adjustTimer, tapTimer } from './timer.js';
 import { todaysWeights, topReps, stepBy, weightText, loggedText, noWeight } from './weights.js';
 import { weekStrip, openWorkout } from './stats.js';
 import { openSettings, sampleBanner, backupDue, exportData } from './settings.js';
@@ -80,7 +80,8 @@ function introCard() {
       <div class="card-title">How it works</div>
       <ol>
         <li><b>Start</b> today's workout. Warm up for about 10 minutes, then work down the list.</li>
-        <li>Tap <b>${ICON.timer}</b> after each set: it starts your rest and ticks the set off. Today's weight is filled in for you; if you used another, fix it there with − / +.</li>
+        <li>Tap <b>${ICON.timer}</b> after each set: it ticks the set off and your rest runs at the top. Tap it there to skip it or change it.</li>
+        <li>Today's weight is filled in for you. Used another? Tap the exercise and fix it with −&nbsp;/&nbsp;+.</li>
         <li>Tap <b>Finish</b>. Everything is marked done and your stats update.</li>
       </ol>
       <div class="row"><button class="btn sm primary" data-act="intro-ok">Got it</button><button class="btn sm" data-act="terms">What do RIR &amp; % mean?</button></div>
@@ -203,6 +204,11 @@ function renderWorkout(root) {
         <button class="btn sm primary wk-finish" data-act="finish">${ICON.check}<span>Finish</span></button>
       </div>
       <div class="wk-bar" aria-hidden="true"><i></i><b></b></div>
+      <div class="wk-ctl">
+        <button class="btn" data-act="adjust" data-d="-15" aria-label="15 seconds less rest">−15</button>
+        <button class="btn primary" data-act="skip-rest">Skip</button>
+        <button class="btn" data-act="adjust" data-d="15" aria-label="15 seconds more rest">+15</button>
+      </div>
     </header>
     ${hoursOpen >= 5 ? `<div class="stale"><p>This workout was started ${Math.floor(hoursOpen)} hours ago. Finished it?</p>
       <div class="row"><button class="btn sm primary" data-act="finish">Finish it</button><button class="btn sm" data-act="discard">Discard</button></div></div>` : ''}
@@ -216,7 +222,7 @@ function renderWorkout(root) {
           <small>Foam roller: across your shoulder blades, hands behind your head, hips on the floor. Lean back over it, breathe out, come up.</small></li>
         <li>Ramp-up sets before each main lift. <button class="link sm" data-act="terms">What are they?</button></li>
       </ol></details>
-    ${showTip ? `<div class="tip"><p>Tap ${ICON.timer} after each set: it starts your rest and ticks the set off. The weight is filled in for you: fix it on the timer if you used another.
+    ${showTip ? `<div class="tip"><p>Tap ${ICON.timer} after each set: it ticks the set off and your rest runs at the top (tap it to skip or change it). The weight is filled in for you: tap the exercise if you used another.
       <button class="link sm" data-act="terms">What do RIR &amp; % mean?</button></p>
       <button class="icon-btn sm" data-act="hide-tip" aria-label="Hide tip">${ICON.x}</button></div>` : ''}
     ${rows}
@@ -229,15 +235,17 @@ function renderWorkout(root) {
     if (!b) return;
     const act = b.dataset.act;
     const row = b.closest('.xrow');
-    if (act === 'timer') { tapHidden(); return; }
-    if (act === 'rest') {
+    if (act === 'timer') tapTimer();
+    else if (act === 'adjust') adjustTimer(+b.dataset.d);
+    else if (act === 'skip-rest') clearTimer();
+    else if (act === 'rest') {
       unlockAudio();
       const idx = b.dataset.keys.split(',').map(Number);
       const last = progress(s).next;
       const label = tickOff(root, s, idx);
       // That was the workout's last set: there's no rest to time, so go straight to Finish.
       if (last && !progress(s).next) { clearTimer(); finishSheet(root, s); }
-      else startTimer(+b.dataset.sec, label, idx);
+      else startTimer(+b.dataset.sec, label);
     } else if (act === 'sets') setDone(root, s, row, b.dataset.d);
     else if (act === 'hide-tip') { state.hideTip = true; save(); b.closest('.tip').remove(); }
     else if (act === 'toggle') toggleRow(root, row);
@@ -407,21 +415,17 @@ function paint(root, s) {
 }
 
 // ⏱ on an exercise (or a superset: all its members) = one more set done.
-// Returns the timer label, e.g. "Rest · set 2/3 · Bench Press".
+// Returns the rest's label, e.g. "Rest · set 2/3".
 function tickOff(root, s, idx) {
   const a = state.active;
   const before = progress(s).next?.key;
   idx.forEach((i) => { a.done[i] = Math.min(s.ex[i].sets.length, (a.done[i] || 0) + 1); });
   save();
   const p = paint(root, s);
-  // Finished the one you were on: bring the next card into view (behind the timer).
+  // Finished the one you were on: bring the next card into view.
   if (p.next && p.next.key !== before) glideTo(root, p.next.key);
-  if (idx.length > 1) {
-    const rounds = Math.max(...idx.map((i) => s.ex[i].sets.length));
-    return `Rest · round ${Math.max(...idx.map((i) => a.done[i]))}/${rounds} · Superset ${idx.map((i) => s.ex[i].label).join(' + ')}`;
-  }
-  const i = idx[0];
-  return `Rest · set ${a.done[i]}/${s.ex[i].sets.length} · ${info(s.ex[i]).name}`;
+  const most = (f) => Math.max(...idx.map(f));
+  return `Rest · ${idx.length > 1 ? 'round' : 'set'} ${most((i) => a.done[i])}/${most((i) => s.ex[i].sets.length)}`;
 }
 
 function setDone(root, s, row, d) {
@@ -577,55 +581,14 @@ function stepWeight(s, i, k, dir) {
   writeWeight(s, i, k, fmtW(v));
 }
 
-// ---- logging on the rest timer: the phone is in your hand and that screen is open
-// anyway. − / + if you used another weight; after an exercise's last set, one tap if
-// every set got to the top of the range (heavier next time), and what's next.
-
-function topChip(x, i, s, act) {
+// On the finish screen: every set got to the top of the range? One tap, and next time
+// starts heavier.
+function topChip(x, i, s) {
   const reps = topReps(x, s);
-  if (reps == null) return '';
-  const a = state.active, inf = info(x), on = !!a.top[i];
-  const w = Math.max(...a.log[i].map((e) => num(e.w) ?? -1));
-  if (w < 0) return ''; // no weight, nothing to raise
-  if (act === 'data-act') return `<button class="chip topchip" data-act="top" data-ex="${i}" aria-pressed="${on}">${on ? '✓ ' : ''}All ${reps}</button>`;
-  return `<button class="chip topchip" data-p="top" data-ex="${i}" aria-pressed="${on}">${on
-    ? `✓ Next time ${weightText(inf, stepBy(inf, w, 1))}` : `Got ${reps} on every set`}</button>`;
+  const a = state.active, on = !!a.top[i];
+  if (reps == null || !a.log[i].some((e) => num(e.w) != null)) return ''; // no weight, nothing to raise
+  return `<button class="chip topchip" data-act="top" data-ex="${i}" aria-pressed="${on}">${on ? '✓ ' : ''}All ${reps}</button>`;
 }
-
-timerPanel({
-  draw(ids) {
-    const s = liveSession(), a = state.active;
-    if (!s || !a.filled) return '';
-    const rows = ids.filter((i) => s.ex[i] && !noWeight(s.ex[i])).map((i) => {
-      const x = s.ex[i], inf = info(x), n = x.sets.length, d = Math.min(n, a.done[i] || 0);
-      const k = perMode(x, i) ? Math.max(0, d - 1) : 'all';
-      const w = num(a.log[i][k === 'all' ? 0 : k].w);
-      const name = ids.length > 1 ? `<div class="tl-name">${esc(inf.name)}</div>` : '';
-      const data = `data-ex="${i}" data-k="${k}"`;
-      return `<div class="tl-row">${name}${w == null
-        ? `<button class="btn tl-add" data-p="open" ${data}>${inf.lift === 'pullup' ? 'Add weight' : 'Set weight'}</button>`
-        : `<div class="tl-step">
-            <button class="stp" data-p="step" ${data} data-d="-1" aria-label="Less weight">−</button>
-            <button class="tl-w" data-p="open" ${data} aria-label="Type the weight">${weightText(inf, w)}</button>
-            <button class="stp" data-p="step" ${data} data-d="1" aria-label="More weight">+</button>
-          </div>`}${d >= n ? topChip(x, i, s) : ''}</div>`;
-    });
-    const p = progress(s);
-    let next = '';
-    if (p.next && ids.every((i) => (a.done[i] || 0) >= s.ex[i].sets.length)) {
-      const x = s.ex[+p.next.key], w = loggedText(info(x), a.log[+p.next.key]);
-      next = `<div class="tl-next">Next: <b>${esc(info(x).name)}</b>${w ? ` · ${w}` : ''}</div>`;
-    }
-    return rows.join('') + next;
-  },
-  act(b) {
-    const s = liveSession(), i = +b.dataset.ex;
-    if (!s) return;
-    if (b.dataset.p === 'step') stepWeight(s, i, b.dataset.k, +b.dataset.d);
-    else if (b.dataset.p === 'top') { state.active.top[i] = !state.active.top[i]; save(); }
-    else if (b.dataset.p === 'open') { setMini(true); openCard(i); }
-  },
-});
 
 // Show an exercise's card, opened, to type its weight.
 function openCard(i) {
@@ -750,7 +713,7 @@ function finishSheet(root, s) {
     const w = loggedText(inf, a.log[i]);
     return `<div class="rv-row"><span class="rv-name">${esc(inf.name)}</span>
       <button class="rv-w ${w ? '' : 'none'}" data-act="fix" data-ex="${i}" aria-label="Change the weight">${w || 'Add kg'}</button>
-      ${topChip(x, i, s, 'data-act') || '<i></i>'}</div>`;
+      ${topChip(x, i, s) || '<i></i>'}</div>`;
   };
   const eg = list.map(({ x, i, inf }) => (loggedText(inf, a.log[i]) ? topReps(x, s) : null)).find((r) => r != null);
   const sh = sheet(`
@@ -767,7 +730,7 @@ function finishSheet(root, s) {
     if (act === 'top') {
       a.top[i] = !a.top[i];
       save();
-      b.outerHTML = topChip(s.ex[i], i, s, 'data-act');
+      b.outerHTML = topChip(s.ex[i], i, s);
       return;
     }
     sh.close();
