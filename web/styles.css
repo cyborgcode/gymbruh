@@ -698,9 +698,9 @@ body.typing .top.sticky { position: relative; }
 :root, [data-theme="dark"] { --lg-fill: var(--accent); } /* Glisse's accent is the theme's */
 :root {
   /* The tab bar is Glisse's icon bar, compact and icons only (see #tabbar). */
-  --tb-h: 50px;
-  /* 21px above the bottom on an iPhone with a home indicator, as iOS's own tab bar */
-  --tb-gap: max(12px, calc(var(--safe-b) - 13px));
+  --tb-h: 48px;
+  /* 31px above the bottom on an iPhone with a home indicator, as Beeper's dock */
+  --tb-gap: max(12px, calc(var(--safe-b) - 3px));
   /* everything that clears the tab bar uses --tab + --safe-b */
   --tab: calc(var(--tb-gap) + var(--tb-h) - var(--safe-b));
 }
@@ -763,12 +763,12 @@ body.typing .top.sticky { position: relative; }
 /* ---------- tab bar: Glisse's, floating above the home indicator */
 /* --lg-viewport-bottom: iOS 26 can leave pinned elements out of place after the keyboard closes; the kit measures it */
 #tabbar { position: fixed; z-index: 20; left: 0; right: 0; bottom: calc(var(--tb-gap) - var(--lg-viewport-bottom, 0px)); width: max-content; margin: 0 auto;
-  /* Compact and flat: 300 x 50, icons only (24px), smaller than iOS 26's own tab bar
-     (360 x 62) and a little flatter than Glisse's icon bar (296 x 60). As on iOS, the selection is a capsule 4px
-     inside the rim, a little wider than the space between tabs: in Glisse's terms the tabs
-     sit 7px inside the rim and the selection reaches 3px past each tab. The lens grows in
-     proportion. */
-  --tb-w: min(calc(100vw - 42px), 300px);
+  /* Compact and flat: 256 x 48, icons only (24px), the size of Beeper's dock (measured
+     from a screenshot of it); iOS 26's own tab bar is 360 x 62. As on iOS, the selection
+     is a capsule 4px inside the rim, a little wider than the space between tabs: in
+     Glisse's terms the tabs sit 7px inside the rim and the selection reaches 3px past
+     each tab. */
+  --tb-w: min(calc(100vw - 42px), 256px);
   --lg-tab-inset: 7px;
   --lg-thumb-inset: -3px;
   --lg-lens-grow-x: 20px;
