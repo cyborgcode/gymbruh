@@ -49,7 +49,6 @@ DB_LAT = ex("Dumbbell Lateral Raise", "I", {"Shoulders": 1},
 ROPE_PD = ex("Rope Triceps Pushdown", "I", {"Triceps": 1}, "Elbows pinned to your sides, spread the rope at the bottom.")
 # Months 1-3 have no other triceps isolation on Push day: one more set keeps triceps near 10 a week.
 ROPE_PD_Q1 = dict(ROPE_PD, extra=1)
-FACE_PULL = ex("Face Pull", "I", {"Shoulders": 1, "Back": .5}, "Pull to your forehead, thumbs back, squeeze the rear delts.")
 INC_CURL = ex("Incline Dumbbell Curl", "I", {"Biceps": 1}, "Arms hang behind the body for a big stretch. No swinging.")
 EZ_CURL = ex("EZ-Bar Curl", "I", {"Biceps": 1}, "Elbows still, no hip swing, 2-3 s on the way down.")
 SKULL = ex("EZ-Bar Skull Crusher", "I", {"Triceps": 1}, "Lower the bar behind your head, elbows pointing at the ceiling.")
@@ -93,12 +92,12 @@ Q1 = {
     "B": [
         ("1", ROW), ("2", PULLUP_Q1),
         ("3", MACHINE_ROW),
-        ("4", FACE_PULL), ("5", INC_CURL),
-        ("6", DB_LAT), ("7", HAMMER),
-        ("8a", ex("Kneeling Ab Wheel Rollout", "X", {"Abs": 1},
+        ("4", INC_CURL),
+        ("5", DB_LAT), ("6", HAMMER),
+        ("7a", ex("Kneeling Ab Wheel Rollout", "X", {"Abs": 1},
                   "Ribs down, glutes tight. Roll out only as far as your lower back stays flat.",
                   abs_rx=["3×6-8 (partial range)", "3×8-10", "3×10-12 (full range)"])),
-        ("8b", dict(CARRY, abs_rx=["3×20 m/side", "3×25 m/side", "3×30 m/side"])),
+        ("7b", dict(CARRY, abs_rx=["3×20 m/side", "3×25 m/side", "3×30 m/side"])),
     ],
     "C": [
         ("1", LEGPRESS),
@@ -216,13 +215,13 @@ Q4 = {
     "B": [
         ("1", ROW), ("2", PULLUP),
         ("3", NEUTRAL_PD),
-        ("4", FACE_PULL), ("5", INC_CURL),
-        ("6", MACHINE_ROW),
-        ("7", EZ_CURL), ("8", DB_LAT),
-        ("9a", ex("Ab Wheel Rollout (from feet)", "X", {"Abs": 1},
+        ("4", INC_CURL),
+        ("5", MACHINE_ROW),
+        ("6", EZ_CURL), ("7", DB_LAT),
+        ("8a", ex("Ab Wheel Rollout (from feet)", "X", {"Abs": 1},
                   "Full range from the feet if you've earned it. Otherwise kneeling with a 3 s pause.",
                   abs_rx=["3×5", "3×6-8", "3×8"])),
-        ("9b", dict(CARRY, abs_rx=["3×20 m/side (heavy)", "3×30 m/side", "3×40 m/side"])),
+        ("8b", dict(CARRY, abs_rx=["3×20 m/side (heavy)", "3×30 m/side", "3×40 m/side"])),
     ],
     "C": [
         ("1", LEGPRESS),
@@ -827,8 +826,7 @@ SWAPS = {
     "Straight-Arm Cable Pulldown": ["Dumbbell Pullover", "Single-Arm Cable Pulldown"],
     "Chest-Supported Row (T-bar or dumbbell)": ["Machine Chest-Supported Row", "Seated Cable Row", "One-Arm Dumbbell Row"],
     "Machine Chest-Supported Row": ["Chest-Supported Row (T-bar or dumbbell)", "Seated Cable Row", "One-Arm Dumbbell Row"],
-    "Face Pull": ["Reverse Pec Deck", "Dumbbell Reverse Fly"],
-    "Reverse Pec Deck": ["Rear-Delt Cable Fly", "Dumbbell Reverse Fly", "Face Pull"],
+    "Reverse Pec Deck": ["Rear-Delt Cable Fly", "Dumbbell Reverse Fly"],
     "Rear-Delt Cable Fly": ["Reverse Pec Deck", "Dumbbell Reverse Fly"],
     "Incline Dumbbell Curl": ["Cable Curl", "EZ-Bar Curl", "Machine Biceps Curl"],
     "EZ-Bar Curl": ["Cable Curl", "Incline Dumbbell Curl", "Machine Biceps Curl"],
@@ -859,7 +857,7 @@ SWAPS = {
 }
 # "Not in this plan" (README), and exercises since taken out of it.
 NOT_ALLOWED = re.compile(r"squat|deadlift|\brdl\b|romanian|good morning|hip thrust|glute bridge|rack pull|nordic|"
-                         r"lying leg curl|overhead cable triceps|pallof|treadmill|bike|rower", re.I)
+                         r"lying leg curl|overhead cable triceps|pallof|face pull|treadmill|bike|rower", re.I)
 
 
 def add_swaps(sessions):

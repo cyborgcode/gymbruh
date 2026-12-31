@@ -54,13 +54,12 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 1 | **Barbell Row** (main) | Main-lift table | Main-lift table | 2-3 min | Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs. |
 | 2 | **Weighted Pull-up** (main) | Main-lift table | Main-lift table | 2-3 min | Load with a dip belt. The % covers bodyweight + added weight (see the pull-up formula in the README). |
 | 3 | Neutral-Grip Lat Pulldown | 3×12-15 | RIR 1 | 60 s | Close neutral handle, pull to the upper chest, lean back slightly. |
-| 4 | Face Pull | 3×15-20 | RIR 0-1 | 30-45 s | Pull to your forehead, thumbs back, squeeze the rear delts. |
-| 5 | Incline Dumbbell Curl | 3×15-20 | RIR 0-1 | 30-45 s | Arms hang behind the body for a big stretch. No swinging. |
-| 6 | Machine Chest-Supported Row | 3×12-15 | RIR 1 | 60 s | Full stretch forward, squeeze at the back. |
-| 7 | EZ-Bar Curl | 3×15-20 | RIR 0-1 | 30-45 s | Elbows still, no hip swing, 2-3 s on the way down. |
-| 8 | Dumbbell Lateral Raise | 3×15-20 | RIR 0-1 | 30-45 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
-| 9a | Abs: Ab Wheel Rollout (from feet) | 3×8 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full range from the feet if you've earned it. Otherwise kneeling with a 3 s pause. |
-| 9b | Abs: Suitcase Carry | 3×40 m/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Heavy dumbbell in one hand, walk tall and don't lean. |
+| 4 | Incline Dumbbell Curl | 3×15-20 | RIR 0-1 | 30-45 s | Arms hang behind the body for a big stretch. No swinging. |
+| 5 | Machine Chest-Supported Row | 3×12-15 | RIR 1 | 60 s | Full stretch forward, squeeze at the back. |
+| 6 | EZ-Bar Curl | 3×15-20 | RIR 0-1 | 30-45 s | Elbows still, no hip swing, 2-3 s on the way down. |
+| 7 | Dumbbell Lateral Raise | 3×15-20 | RIR 0-1 | 30-45 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
+| 8a | Abs: Ab Wheel Rollout (from feet) | 3×8 | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Full range from the feet if you've earned it. Otherwise kneeling with a 3 s pause. |
+| 8b | Abs: Suitcase Carry | 3×40 m/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Heavy dumbbell in one hand, walk tall and don't lean. |
 
 ## Day C: Legs (quads, glutes, hamstrings, calves)
 

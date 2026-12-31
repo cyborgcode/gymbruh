@@ -53,12 +53,11 @@ Applies to all five main lifts: **Bench Press, Overhead Press** (Push), **Barbel
 | 1 | **Barbell Row** (main) | Main-lift table | Main-lift table | 2 min | Unrack from safeties at knee height so you never pull the bar off the floor. Torso 30-45°, brace, pull to the lower ribs. |
 | 2 | **Pull-up (add weight once 3×10 is easy)** (main) | Main-lift table | Main-lift table | 2 min | Dead hang to chin over the bar. Can't hit the reps? Use the assisted machine or a band. |
 | 3 | Machine Chest-Supported Row | 3×12 | RIR 3 | 90 s | Full stretch forward, squeeze at the back. |
-| 4 | Face Pull | 3×12-15 | RIR 3 | 60 s | Pull to your forehead, thumbs back, squeeze the rear delts. |
-| 5 | Incline Dumbbell Curl | 3×12-15 | RIR 3 | 60 s | Arms hang behind the body for a big stretch. No swinging. |
-| 6 | Dumbbell Lateral Raise | 3×12-15 | RIR 3 | 60 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
-| 7 | Hammer Curl | 3×12-15 | RIR 3 | 60 s | Neutral grip trains the brachialis for thicker arms. |
-| 8a | Abs: Kneeling Ab Wheel Rollout | 3×6-8 (partial range) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Ribs down, glutes tight. Roll out only as far as your lower back stays flat. |
-| 8b | Abs: Suitcase Carry | 3×20 m/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Heavy dumbbell in one hand, walk tall and don't lean. |
+| 4 | Incline Dumbbell Curl | 3×12-15 | RIR 3 | 60 s | Arms hang behind the body for a big stretch. No swinging. |
+| 5 | Dumbbell Lateral Raise | 3×12-15 | RIR 3 | 60 s | Lean forward slightly, pinkies level with thumbs, slow and controlled. |
+| 6 | Hammer Curl | 3×12-15 | RIR 3 | 60 s | Neutral grip trains the brachialis for thicker arms. |
+| 7a | Abs: Kneeling Ab Wheel Rollout | 3×6-8 (partial range) | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Ribs down, glutes tight. Roll out only as far as your lower back stays flat. |
+| 7b | Abs: Suitcase Carry | 3×20 m/side | Strict; stop 1-2 reps (or 5-10 s) short of failure | 45-60 s after the superset | Heavy dumbbell in one hand, walk tall and don't lean. |
 
 ## Day C: Legs (quads, glutes, hamstrings, calves)
 
